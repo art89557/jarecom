@@ -1,16 +1,19 @@
-// Membaca materi satu level, sub-topik demi sub-topik. Tiap sub-topik berisi uraian, poin, dan satu soal cek pemahaman.
+// Membaca materi satu level, sub-topik demi sub-topik. Tiap sub-topik berisi uraian, poin, dan satu soal cek pemahaman,
+// ditambah (jika ada) penjelasan lengkap dan contoh soal bertahap yang bisa dibuka-tutup.
 // Tombol lanjut baru aktif setelah soal cek dijawab benar. Setelah sub-topik terakhir, materi ditandai selesai.
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getLevel } from '../content'
 import { repo } from '../lib'
 import { isUnlocked, levelPct, PASS_SCORE } from '../lib/engine'
 import { getAnsweredCheck, getDoneSubtopics, setAnsweredCheck, setDoneSubtopics } from '../lib/position'
 import { play } from '../lib/sound'
 import { useApp } from '../state'
+import { useFromHere } from '../lib/backlink'
 import { Icon, type IconName } from '../components/icons'
 import { Back, ErrorMsg, Netty, XpBadge } from '../components/ui'
 import { Diagram, MATERI_DIAGRAM } from '../components/Art'
+import { ContohSoalBertahap, PenjelasanLengkap } from '../components/Penjelasan'
 
 /** Halaman membaca materi (/materi/:n). */
 export default function Material() {
@@ -24,15 +27,28 @@ export default function Material() {
   const [picked, setPicked] = useState<number | null>(null) // opsi yang dipilih di soal cek
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [farNote, setFarNote] = useState(false) // sub-topik yang diminta belum terbuka, jadi dibuka di posisi terakhir
+  // ?sub=k (mulai 1): sub-topik yang dipilih dari peta atau tombol "Kembali ke materi".
+  const [params] = useSearchParams()
+  const want = Number(params.get('sub')) || 0
 
-  // Saat halaman dibuka: lanjut dari sub-topik terakhir yang lolos (atau dari awal jika materi sudah selesai).
+  // Saat halaman dibuka:
+  // - Ada ?sub=k dan sub-topik itu sudah pernah dicapai: buka sub-topik k.
+  // - Ada ?sub=k tetapi belum dicapai: buka posisi terakhir dan beri tahu (urutan belajar tetap terjaga).
+  // - Tanpa ?sub: lanjut dari sub-topik terakhir yang lolos (atau dari awal jika materi sudah selesai).
   useEffect(() => {
     if (!user || !lv) return
-    const at = alreadyDone ? 0 : Math.min(getDoneSubtopics(user.id, n), total - 1)
+    const last = alreadyDone ? 0 : Math.min(getDoneSubtopics(user.id, n), total - 1)
+    const reach = alreadyDone ? total - 1 : Math.min(getDoneSubtopics(user.id, n), total - 1)
+    const k = want >= 1 && want <= total ? want - 1 : -1
+    const at = k < 0 ? last : k <= reach ? k : reach
+    setFarNote(k > reach)
     setIdx(at)
     // Cek di sub-topik ini sudah dijawab benar sebelum pindah menu: tampilkan lagi jawabannya, tidak perlu menjawab ulang.
     setPicked(!alreadyDone && getAnsweredCheck(user.id, n) === at ? lv.subtopik[at].cek.benar : null)
-  }, [user, n, lv, total, alreadyDone])
+  }, [user, n, lv, total, alreadyDone, want])
+  // Titipan asal untuk tautan "Coba di Simulasi": kembali tepat ke sub-topik yang sedang dibaca.
+  const fromHere = useFromHere(`Materi Level ${n} · Sub-topik ${idx + 1}`, `/materi/${n}?sub=${idx + 1}`)
 
   // Nomor level tidak ada atau level masih terkunci: kembali ke peta.
   if (!lv) return <Navigate to="/materi" replace />
@@ -43,7 +59,7 @@ export default function Material() {
   // Sub-topik yang sudah pernah dilewati boleh dibuka lagi dan dilewati tanpa menjawab ulang cek pemahaman.
   const reached = alreadyDone ? total : Math.min(getDoneSubtopics(user?.id ?? '', n), total)
   const passedHere = idx < reached
-  const go = (k: number) => { setIdx(k); setPicked(null); window.scrollTo(0, 0) }
+  const go = (k: number) => { setIdx(k); setPicked(null); setFarNote(false); window.scrollTo(0, 0) }
 
   // Pilih jawaban cek pemahaman; setelah benar, pilihan dikunci.
   function pick(i: number) {
@@ -62,7 +78,7 @@ export default function Material() {
       setDoneSubtopics(user.id, n, v)
       // Kirim ke server tanpa menunggu. Jika gagal tidak masalah: posisi sudah aman di perangkat.
       void repo.savePosition(n, v).catch(() => { /* tetap tersimpan di perangkat */ })
-      setIdx(idx + 1); setPicked(null); window.scrollTo(0, 0)
+      setIdx(idx + 1); setPicked(null); setFarNote(false); window.scrollTo(0, 0)
       return
     }
     setBusy(true); setErr('')
@@ -89,15 +105,19 @@ export default function Material() {
           })}
         </nav>
       </div>
+      {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
       <p className="text-base leading-[1.7] md:text-[17px]">{s.uraian}</p>
       {MATERI_DIAGRAM[`${n}-${s.id}`] && (
-        <Diagram k={MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
+        <Diagram k={MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
       )}
       <ul className="card flex flex-col gap-2.5">
         {s.poin.map((p) => (
           <li key={p} className="flex gap-3 text-[15px] leading-relaxed"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />{p}</li>
         ))}
       </ul>
+      {/* Penjelasan tambahan (opsional per sub-topik). `key` membuat bagian ini tertutup lagi saat pindah sub-topik. */}
+      {s.lengkap && <PenjelasanLengkap key={`l-${idx}`} data={s.lengkap} />}
+      {s.contohSoal && <ContohSoalBertahap key={`c-${idx}`} data={s.contohSoal} />}
 
       <section className="mt-2 flex flex-col gap-3" aria-label="Cek pemahaman">
         <div className="flex items-center gap-3">

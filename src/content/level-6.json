@@ -1,7 +1,7 @@
 {
  "level": 6,
  "judul": "IP, Netmask dan Subnetting",
- "sumber": "P-06 IP_Netmask_dan_Subnetting_pptx.pdf (Drive). Banyak slide berisi gambar saja; yang ditulis hanyalah teks yang terbaca.",
+ "sumber": "P-06 IP_Netmask_dan_Subnetting_pptx.pdf (Drive). Slide yang berupa gambar sudah dibaca (skema IP, NetID, netmask, operasi AND, jangkauan network). Analogi dan contoh soal ditambahkan tim, perlu diperiksa dosen.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,28 @@
     ],
     "benar": 0,
     "penjelasan": "IP menjadi label alamat kirim dan terima paket."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "IP Address panjangnya 32 bit. Supaya mudah dibaca, 32 bit itu dibagi menjadi empat bagian 8 bit lalu ditulis dalam desimal, misalnya 131.108.122.204.",
+     "Setiap IP terdiri dari dua bagian. Network ID (NetID) menunjukkan jaringan; semua perangkat dalam satu jaringan memiliki NetID yang sama. Host ID menunjukkan perangkat di jaringan itu; dalam satu jaringan tidak boleh ada Host ID yang sama. Batas kedua bagian ditentukan oleh netmask.",
+     "Router bekerja dengan NetID: untuk meneruskan paket ke jaringan lain, router cukup melihat bagian jaringan dari IP tujuan, tidak perlu mengenal setiap perangkat. Di dalam satu jaringan, perangkat bisa langsung berkomunikasi jika NetID-nya sama."
+    ],
+    "analogi": "NetID seperti nama jalan dan Host ID seperti nomor rumah. Kurir antarkota cukup tahu nama jalannya; nomor rumah baru dipakai setelah sampai di jalan itu.",
+    "istilah": [
+     {
+      "istilah": "NetID",
+      "arti": "bagian IP penanda jaringan"
+     },
+     {
+      "istilah": "Host ID",
+      "arti": "bagian IP penanda perangkat"
+     },
+     {
+      "istilah": "32 bit",
+      "arti": "panjang alamat IPv4, dibagi 4 oktet"
+     }
+    ]
    }
   },
   {
@@ -41,6 +63,29 @@
     ],
     "benar": 1,
     "penjelasan": "DHCP Server membagikan IP otomatis."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "IP dinamis dibagikan otomatis oleh DHCP Server yang biasanya berjalan di router. Perangkat tidak perlu diatur manual; begitu tersambung ke hotspot atau modem, ia langsung mendapat IP. Akibatnya alamat bisa berganti, misalnya setelah modem direstart.",
+     "IP statis dipasang manual, atau dicadangkan khusus oleh router untuk satu perangkat, sehingga tidak berubah walaupun perangkat direstart. IP statis dipakai untuk perangkat yang harus selalu ditemukan di alamat yang sama, seperti server, printer jaringan, CCTV, dan router itu sendiri.",
+     "Hal yang perlu dijaga: IP statis sebaiknya dipilih di luar rentang yang dibagikan DHCP, agar tidak bentrok dengan perangkat lain (IP conflict)."
+    ],
+    "analogi": "IP dinamis seperti nomor antrean di bank: setiap datang dapat nomor baru. IP statis seperti nomor rumah: tetap selama kamu tinggal di sana.",
+    "contoh": "Laptop yang tersambung ke Wi-Fi kampus memakai IP dinamis; printer di ruang dosen diberi IP statis agar semua laptop bisa mencetak ke alamat yang sama.",
+    "istilah": [
+     {
+      "istilah": "DHCP Server",
+      "arti": "layanan pembagi IP otomatis"
+     },
+     {
+      "istilah": "IP conflict",
+      "arti": "dua perangkat memakai IP yang sama sehingga koneksi terganggu"
+     },
+     {
+      "istilah": "Reservasi IP",
+      "arti": "router selalu memberi IP yang sama ke satu perangkat"
+     }
+    ]
    }
   },
   {
@@ -61,6 +106,28 @@
     ],
     "benar": 2,
     "penjelasan": "IP privat hanya untuk jaringan lokal dan butuh NAT."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "IP publik dipakai di jaringan internet global dan bisa diakses langsung. Perangkat ber-IP publik biasanya berperan sebagai server, seperti web server, mail server, DNS server, dan game server, agar bisa dijangkau dari mana saja. IP publik harus didaftarkan dan didapat dari ISP, dan pembagiannya diatur per negara, sehingga dari IP publik bisa diketahui negara dan pemiliknya lewat layanan whois.",
+     "IP privat hanya dipakai di jaringan lokal dan tidak perlu didaftarkan. Rentangnya ditetapkan IANA: 10.0.0.0 sampai 10.255.255.255, 172.16.0.0 sampai 172.31.255.255, dan 192.168.0.0 sampai 192.168.255.255.",
+     "Perangkat ber-IP privat keluar ke internet lewat router yang menjalankan NAT: router menukar IP privat dengan IP publik miliknya, lalu mengembalikan balasan ke perangkat yang meminta."
+    ],
+    "analogi": "IP publik seperti nomor telepon kantor yang tercantum di direktori, IP privat seperti nomor ekstensi di dalam kantor. Telepon dari luar masuk ke nomor kantor, lalu operator (NAT) menyambungkannya ke ekstensi yang tepat.",
+    "istilah": [
+     {
+      "istilah": "IANA",
+      "arti": "lembaga yang mengatur pembagian alamat IP dunia"
+     },
+     {
+      "istilah": "Whois",
+      "arti": "layanan untuk melihat pemilik dan negara suatu IP publik"
+     },
+     {
+      "istilah": "NAT",
+      "arti": "penerjemahan IP privat ke IP publik"
+     }
+    ]
    }
   },
   {
@@ -81,6 +148,38 @@
     ],
     "benar": 0,
     "penjelasan": "Broadcast address mengarah ke semua host di jaringan itu."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Netmask (subnet mask) panjangnya juga 32 bit. Bit bernilai 1 menandai bagian network, bit 0 menandai bagian host. Tiga netmask dasar: 255.0.0.0 untuk kelas A, 255.255.0.0 untuk kelas B, dan 255.255.255.0 untuk kelas C.",
+     "Untuk mencari NetID, IP dan netmask dioperasikan AND bit demi bit: 1 AND 1 = 1, selain itu 0. Hasilnya adalah network address, yaitu alamat pertama yang mewakili seluruh jaringan dan tidak boleh dipakai perangkat.",
+     "Broadcast address adalah alamat terakhir dalam jaringan (semua bit host bernilai 1). Paket yang dikirim ke alamat ini diterima semua host di jaringan tersebut, jadi pengirim tidak perlu membuat salinan untuk tiap host. Directed broadcast ditujukan ke semua host di satu jaringan tertentu, misalnya 203.15.5.255, dan bisa diteruskan router. Limited broadcast 255.255.255.255 hanya berlaku di jaringan sendiri dan diblok router. Ada juga 127.0.0.1 (localhost) untuk menghubungi diri sendiri."
+    ],
+    "analogi": "Broadcast seperti Ketua RT yang mengumumkan lewat pengeras suara: semua rumah di gang itu mendengar, tetapi gang lain tidak.",
+    "istilah": [
+     {
+      "istilah": "Operasi AND",
+      "arti": "1 jika kedua bit 1, selain itu 0"
+     },
+     {
+      "istilah": "Network address",
+      "arti": "alamat pertama jaringan, mewakili jaringan"
+     },
+     {
+      "istilah": "Broadcast address",
+      "arti": "alamat terakhir jaringan, untuk semua host"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Tentukan network address dari IP 10.252.240.6 dengan netmask 255.255.240.0.",
+    "langkah": [
+     "Oktet yang netmask-nya 255 langsung disalin: 10 dan 252 tetap.",
+     "Oktet yang netmask-nya 0 menjadi 0: oktet keempat 6 menjadi 0.",
+     "Oktet ketiga harus dihitung dengan AND. 240 = 11110000 (IP) dan 240 = 11110000 (netmask).",
+     "11110000 AND 11110000 = 11110000 = 240."
+    ],
+    "jawaban": "Network address = 10.252.240.0. Perangkat dengan IP di jaringan yang sama akan menghasilkan NetID yang sama."
    }
   },
   {
@@ -101,6 +200,38 @@
     ],
     "benar": 1,
     "penjelasan": "24 bit pertama bernilai 1."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Subnetting memecah satu jaringan besar menjadi beberapa jaringan kecil (subnet) dengan meminjam sebagian bit host untuk dijadikan bit network. Tujuannya agar alamat IP tidak terbuang, lalu lintas broadcast tidak membanjiri satu jaringan besar, dan pengelolaan lebih mudah.",
+     "CIDR adalah cara menulis netmask secara ringkas dengan garis miring dan jumlah bit network, misalnya 192.168.0.0/24 berarti 24 bit network dan 8 bit host. Dari prefix langsung bisa dihitung jumlah host: 2 pangkat (32 - prefix) dikurangi 2, karena alamat pertama dipakai network dan alamat terakhir dipakai broadcast.",
+     "Slide mengelompokkan prefix: kelas A /8 sampai /15, kelas B /16 sampai /23, dan kelas C /24 sampai /28 (dalam praktik sampai /30). Slide juga menyebut /31 dan /32 tidak dipakai untuk jaringan biasa karena tidak menyisakan host yang bisa dipasang; dalam praktik /31 kadang dipakai untuk sambungan antar dua router dan /32 untuk menunjuk satu perangkat."
+    ],
+    "analogi": "Subnetting seperti membagi satu aula besar menjadi beberapa ruang kelas dengan sekat: tiap kelas lebih tertib dan pengumuman di satu kelas tidak mengganggu kelas lain.",
+    "istilah": [
+     {
+      "istilah": "Subnet",
+      "arti": "jaringan kecil hasil pemecahan"
+     },
+     {
+      "istilah": "CIDR",
+      "arti": "penulisan netmask dengan /jumlah bit network"
+     },
+     {
+      "istilah": "Prefix",
+      "arti": "angka setelah garis miring"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Berapa netmask dan jumlah host yang bisa dipasang pada jaringan 192.168.10.0/26?",
+    "langkah": [
+     "Bit host = 32 - 26 = 6 bit.",
+     "Jumlah alamat = 2 pangkat 6 = 64. Dikurangi 2 (network dan broadcast) = 62 host.",
+     "Netmask: 26 bit 1 = 8 + 8 + 8 + 2. Oktet keempat berisi 2 bit 1: 11000000 = 128 + 64 = 192.",
+     "Jadi netmask = 255.255.255.192."
+    ],
+    "jawaban": "Netmask 255.255.255.192, dan ada 62 host yang bisa dipasang."
    }
   }
  ],

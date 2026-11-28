@@ -1,7 +1,7 @@
 {
  "level": 8,
  "judul": "Protokol Routing",
- "sumber": "P-08 Protokol Routing.pptx (Drive). Slide hanya satu halaman ringkas; Level ini singkat.",
+ "sumber": "P-08 Protokol Routing.pptx (Drive). Empat slide teks ditambah slide bergambar tentang IGP/EGP, RIP (hop, RIPv1/RIPv2), dan contoh penentuan rute RA sampai RD yang sudah dibaca. Analogi ditambahkan tim, perlu diperiksa dosen.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,29 @@
     ],
     "benar": 2,
     "penjelasan": "Router bekerja di Network layer (3)."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Routing adalah proses memilih jalur terbaik (best path) untuk meneruskan paket dari satu jaringan ke jaringan lain, atau antarsubnet yang berbeda. Pekerjaan ini dilakukan router, perangkat di lapisan 3 OSI.",
+     "Setiap router menyimpan tabel routing: daftar jaringan tujuan, lewat mana (next hop atau interface), dan seberapa jauh. Saat paket datang, router membaca IP tujuan, mencocokkannya dengan tabel, lalu meneruskan paket ke arah yang paling sesuai. Jika tidak ada yang cocok, paket dikirim ke default gateway atau dibuang.",
+     "Paket biasanya melewati beberapa router sebelum sampai. Setiap router hanya memutuskan langkah berikutnya, bukan seluruh perjalanan, sehingga lalu lintas bisa dialihkan jika ada jalur yang padat atau putus."
+    ],
+    "analogi": "Router seperti petugas di setiap persimpangan yang memegang daftar arah: \"ke Bandung belok kiri, ke Bogor lurus\". Ia tidak perlu tahu seluruh rute, cukup menunjuk ke persimpangan berikutnya.",
+    "contoh": "Di Windows, perintah tracert google.com menampilkan router-router yang dilewati paket dari laptopmu sampai ke server tujuan.",
+    "istilah": [
+     {
+      "istilah": "Tabel routing",
+      "arti": "daftar jaringan tujuan dan arah penerusannya"
+     },
+     {
+      "istilah": "Next hop",
+      "arti": "router berikutnya yang dituju paket"
+     },
+     {
+      "istilah": "Default gateway",
+      "arti": "jalur bawaan untuk tujuan yang tidak ada di tabel"
+     }
+    ]
    }
   },
   {
@@ -40,6 +63,39 @@
     ],
     "benar": 0,
     "penjelasan": "Dynamic routing memperbarui tabel otomatis."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Pada static routing, administrator mengisi tabel routing secara manual. Cara ini sederhana, aman, dan tidak membebani router, cocok untuk jaringan kecil. Kelemahannya, jika ada jalur yang putus atau jaringan berubah, tabel harus diubah satu per satu.",
+     "Pada dynamic routing, router saling bertukar informasi rute memakai protokol routing dan memperbarui tabelnya sendiri saat topologi berubah. Dynamic routing dibagi dua: IGP (Interior Gateway Protocol) dipakai di dalam satu Autonomous System (AS), misalnya RIP, OSPF, dan EIGRP; EGP (Exterior Gateway Protocol) dipakai antar-AS, misalnya BGP.",
+     "RIP memakai algoritma distance-vector (Bellman-Ford) dengan jumlah hop sebagai ukuran jarak (cost). Router yang langsung terhubung ke sebuah jaringan berjarak 1 hop. Setiap router mengirim tabelnya ke tetangga secara berkala; jika tetangga bisa mencapai jaringan X dalam N hop, router itu mencatat N+1 hop. Rute hanya diganti jika ada yang lebih pendek, dan RIP hanya menjangkau maksimal 15 hop. RIPv2 memperbaiki RIPv1 dengan membawa informasi subnet mask (mendukung VLSM), autentikasi, next hop, dan multicast."
+    ],
+    "analogi": "Static routing seperti memasang papan penunjuk jalan permanen. Dynamic routing seperti aplikasi peta yang terus menerima kabar macet dari pengguna lain lalu memperbarui rutenya sendiri.",
+    "istilah": [
+     {
+      "istilah": "Autonomous System (AS)",
+      "arti": "kumpulan jaringan di bawah satu pengelola"
+     },
+     {
+      "istilah": "Hop",
+      "arti": "satu lompatan melewati satu router"
+     },
+     {
+      "istilah": "Distance-vector",
+      "arti": "algoritma yang memilih rute berdasarkan jarak dari kabar tetangga"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "(Dari slide) RA terhubung ke N1 dan N2, RB dan RC terhubung ke N2 dan N3, RD terhubung ke N3 dan N4. Berapa hop dari RD ke N1 menurut RIP? Bagaimana jika kemudian dibuat jalur langsung dari RC ke N1?",
+    "langkah": [
+     "RA terhubung langsung ke N1, jadi RA mencatat {N1, 1}.",
+     "RA mengirim kabar ke N2. RB dan RC menerimanya dan mencatat {N1, 2} lewat RA.",
+     "RB dan RC mengirim kabar ke N3. RD menerimanya dan mencatat {N1, 3} lewat RC (atau RB, mana yang sampai lebih dulu; kabar kedua dengan hop sama diabaikan).",
+     "Jika dibuat jalur langsung RC ke N1, RC kini mencatat {N1, 1} dan mengabarkannya ke N3.",
+     "RD menerima {N1, 1} dari RC, jadi jaraknya 1 + 1 = 2 hop, lebih pendek dari 3, sehingga tabel RD diperbarui."
+    ],
+    "jawaban": "Awalnya 3 hop {N1, RC, 3}. Setelah ada jalur RC ke N1, menjadi 2 hop {N1, RC, 2} karena RIP selalu memilih rute yang lebih pendek."
    }
   },
   {
@@ -59,6 +115,29 @@
     ],
     "benar": 1,
     "penjelasan": "Switching bekerja di dalam satu jaringan lokal."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Switching mengirim data di dalam satu jaringan lokal (LAN). Switch bekerja di lapisan 2 memakai alamat MAC: ia mempelajari perangkat mana yang ada di setiap port, lalu meneruskan frame hanya ke port tujuan.",
+     "Routing mengirim data antar jaringan yang berbeda. Router bekerja di lapisan 3 memakai alamat IP: ia melihat network tujuan dan meneruskan paket ke jaringan berikutnya. Tanpa router, komputer A di kantor X tidak bisa berkomunikasi dengan komputer B di rumah Y karena keduanya berada di jaringan berbeda.",
+     "Di jaringan nyata keduanya bekerja sama: switch menyatukan perangkat dalam satu ruangan atau lantai, sedangkan router menghubungkan LAN itu ke LAN lain dan ke internet. Komputer mengirim data ke tujuan di luar jaringannya lewat default gateway, yaitu alamat router."
+    ],
+    "analogi": "Switch seperti kurir internal yang mengantar surat antarmeja di satu gedung. Router seperti kantor pos yang mengirim surat ke gedung atau kota lain.",
+    "contoh": "Di Lab Topologi Jar'ecom, dua PC di switch yang sama bisa saling ping langsung, tetapi PC di jaringan 192.168.1.0 baru bisa ping PC di 192.168.2.0 setelah ada router dan gateway diisi.",
+    "istilah": [
+     {
+      "istilah": "Switching",
+      "arti": "pengiriman data dalam satu LAN berdasarkan alamat MAC"
+     },
+     {
+      "istilah": "Routing",
+      "arti": "pengiriman data antarjaringan berdasarkan alamat IP"
+     },
+     {
+      "istilah": "Gateway",
+      "arti": "alamat router yang menjadi pintu keluar jaringan"
+     }
+    ]
    }
   }
  ],

@@ -11,6 +11,7 @@ import { Netty, Ring } from '../components/ui'
 import FaktaCard from '../components/Fakta'
 import { tourSeen } from '../lib/tour'
 import { MISSIONS, labDone, labOpen } from '../lib/lab'
+import { useFromHere } from '../lib/backlink'
 
 /** Garis segmen di kartu Lanjut: terisi penuh jika materi selesai, segmen berikutnya setengah terang. */
 function Segs({ total, done, kuis }: { total: number; done: number; kuis: boolean }) {
@@ -102,6 +103,8 @@ export default function Home() {
     if (ready && user && !tour && !user.tourSeen && !tourSeen(user.id)) setTour(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, user?.id])
+  // Titipan asal untuk tautan ke Simulasi dan Lab: tombol kembali di sana menuju Beranda.
+  const fromHome = useFromHere('Beranda', '/beranda')
   // Data turunan untuk kartu-kartu di bawah.
   const next = nextLevel(progress) // level yang sedang dikerjakan
   const kuis = next !== null && progress.completed.includes(next)
@@ -126,13 +129,13 @@ export default function Home() {
       <h2 className="mt-1 text-[20px] font-bold">Rekomendasi untukmu</h2>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {sim && (
-          <Link to={`/simulasi/${sim[0]}`} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to={`/simulasi/${sim[0]}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-primary-soft text-primary"><Icon name="sim" size={26} sw={2.2} /></span>
             <span className="min-w-0"><span className="block font-bold">Simulasi: {sim[1]}</span><span className="help block leading-snug">Cocok untuk Level {next}. Geser dan bandingkan sendiri.</span></span>
           </Link>
         )}
         {mis && (
-          <Link to={`/lab/${mis.n}`} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to={`/lab/${mis.n}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-pass-soft text-pass"><Icon name="share" size={26} sw={2.2} /></span>
             <span className="min-w-0"><span className="block font-bold">Lab · Misi {mis.n}</span><span className="help block leading-snug">{mis.title}</span></span>
           </Link>

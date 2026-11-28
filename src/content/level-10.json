@@ -1,7 +1,7 @@
 {
  "level": 10,
  "judul": "Manajemen Jaringan Komputer",
- "sumber": "P-10 Manajemen Jaringan Komputer.pptx (Drive). Slide tidak memuat teks yang bisa dibaca, jadi isi Level ini disusun dari pengetahuan umum dan perlu dicocokkan dengan slide asli.",
+ "sumber": "P-10 Manajemen Jaringan Komputer.pptx (Drive). Slide berupa gambar kini sudah dibaca: pengertian, aktivitas pengelolaan, aset, tujuan, dan tiga langkah (pemeliharaan, perbaikan, penambahan fasilitas). Istilah FCAPS dan SNMP pada uraian ringkas berasal dari pengetahuan umum, bukan dari slide.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,28 @@
     ],
     "benar": 1,
     "penjelasan": "Itu inti manajemen jaringan."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Manajemen jaringan adalah pekerjaan memelihara seluruh sumber daya jaringan agar tetap dalam keadaan baik. Jaringan saat ini kompleks, dinamis, dan terdiri dari komponen yang tidak bisa diandalkan 100%, sehingga perlu dikelola dengan cara dan alat yang baik.",
+     "Aset yang dikelola ada dua: perangkat keras (komputer, hub, switch, router, sentral telepon, perangkat transmisi) dan perangkat lunak (sistem operasi, network operating system, dan aplikasi).",
+     "Tujuannya tiga. Menjaga jaringan tetap berjalan: sistem tetap beroperasi dan \"kesehatan\" jaringan terus dipantau. Memelihara kinerja: jaringan memberi manfaat optimal, kualitas layanan (QoS) yang disepakati terjaga, dan tersedia data untuk analisis. Mengurangi ongkos kepemilikan: manajemen proaktif (terencana) lebih hemat daripada manajemen reaktif yang baru bertindak setelah masalah muncul."
+    ],
+    "analogi": "Manajemen jaringan seperti merawat kendaraan: servis berkala (proaktif) lebih murah daripada menunggu mogok di jalan (reaktif).",
+    "istilah": [
+     {
+      "istilah": "QoS",
+      "arti": "Quality of Service, kualitas layanan yang disepakati"
+     },
+     {
+      "istilah": "Proaktif",
+      "arti": "bertindak terencana sebelum masalah terjadi"
+     },
+     {
+      "istilah": "Reaktif",
+      "arti": "bertindak setelah masalah terjadi"
+     }
+    ]
    }
   },
   {
@@ -43,6 +65,28 @@
     ],
     "benar": 2,
     "penjelasan": "F = Fault management."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Slide merinci aktivitas pengelolaan jaringan: manajemen kesalahan (fault management) mengelola dan memperbaiki gangguan; manajemen perlengkapan (device management) menangani peralatan; manajemen konfigurasi mengawasi perubahan pada jaringan; manajemen kinerja memantau kerja jaringan; manajemen sejarah mencatat kegagalan dan keandalan peralatan; accounting mencatat penggunaan sumber daya; dan keamanan mencegah penggunaan tanpa izin. Ditambah menangani jaringan yang besar, merawat dan meng-upgrade software, serta remote access untuk mengelola dari berbagai lokasi.",
+     "Di dunia industri, area-area itu sering diringkas menjadi FCAPS: Fault (gangguan), Configuration (pengaturan), Accounting (pemakaian), Performance (kinerja), dan Security (keamanan). Isinya sejalan dengan daftar di slide, hanya dikelompokkan menjadi lima.",
+     "Pembagian ini membantu tim admin membagi tugas dan memastikan tidak ada aspek yang terlewat."
+    ],
+    "analogi": "Seperti pengelola gedung: ada yang memperbaiki kerusakan (fault), mengatur tata ruang (configuration), mencatat pemakaian listrik (accounting), memeriksa lift tetap lancar (performance), dan menjaga pintu (security).",
+    "istilah": [
+     {
+      "istilah": "Fault management",
+      "arti": "pengelolaan gangguan"
+     },
+     {
+      "istilah": "Configuration management",
+      "arti": "pengelolaan perubahan pengaturan"
+     },
+     {
+      "istilah": "Accounting",
+      "arti": "pencatatan pemakaian sumber daya"
+     }
+    ]
    }
   },
   {
@@ -62,6 +106,29 @@
     ],
     "benar": 0,
     "penjelasan": "SNMP (Simple Network Management Protocol)."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Agar jaringan tetap sehat, admin perlu terus mengumpulkan informasi tentang kondisinya: perangkat mana yang menyala, berapa pemakaian bandwidth, apakah CPU router terlalu sibuk, dan kapan terjadi gangguan. Data ini juga dipakai untuk analisis jangka pendek dan jangka panjang.",
+     "Protokol yang umum dipakai untuk itu adalah SNMP (Simple Network Management Protocol). Aplikasi pemantau (manager) bertanya secara berkala ke perangkat seperti router dan switch; perangkat menjawab lewat agen SNMP di dalamnya. Perangkat juga bisa mengirim peringatan (trap) sendiri ketika ada masalah, misalnya port mati.",
+     "Hasil pemantauan biasanya ditampilkan dalam grafik dan dasbor, sehingga admin bisa melihat tren dan bertindak sebelum pengguna mengeluh."
+    ],
+    "analogi": "Pemantauan jaringan seperti alat pemantau detak jantung di rumah sakit: perawat bisa melihat kondisi pasien setiap saat dan alarm berbunyi jika ada yang tidak normal.",
+    "contoh": "Grafik pemakaian bandwidth harian di panel router rumah atau kantor menunjukkan jam sibuk, sehingga admin tahu kapan perlu menambah kapasitas.",
+    "istilah": [
+     {
+      "istilah": "SNMP",
+      "arti": "protokol untuk memantau dan mengelola perangkat jaringan"
+     },
+     {
+      "istilah": "Agen",
+      "arti": "program di perangkat yang menjawab permintaan SNMP"
+     },
+     {
+      "istilah": "Trap",
+      "arti": "peringatan otomatis dari perangkat ke pemantau"
+     }
+    ]
    }
   },
   {
@@ -83,6 +150,28 @@
     ],
     "benar": 1,
     "penjelasan": "Cadangan memungkinkan pemulihan."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Slide membagi pengelolaan jaringan menjadi tiga langkah, dan semuanya harus didasarkan pada kebutuhan organisasi. Pertama, pemeliharaan dan perlindungan: merawat kabel dan konektor, sistem operasi server dan aplikasinya, melindungi data di server, melindungi pengguna dari virus, spam, dan peretas, merawat genset bila ada, serta menyediakan server autentikasi agar kinerja tidak jenuh.",
+     "Kedua, perbaikan: umumnya pada server, kabel, dan perangkat jaringan yang rusak. Admin perlu menguasai langkah troubleshooting server dan alat ukur kabel jarak dekat maupun jauh. Pada jaringan besar, pengguna dianjurkan bisa mengatur IP, nama host, dan antivirus sendiri dengan petunjuk dari admin.",
+     "Ketiga, penambahan fasilitas sesuai kebutuhan, misalnya hotspot atau internet nirkabel, serta server aplikasi seperti MySQL, PHP, Apache, atau Samba. Saat memperbaiki, cara yang sistematis adalah memeriksa dari lapisan OSI paling bawah ke atas, mencatat setiap perubahan, dan mencadangkan konfigurasi sebelum mengubahnya."
+    ],
+    "analogi": "Seperti merawat rumah: membersihkan dan mengunci pintu (pemeliharaan), memperbaiki genteng bocor (perbaikan), lalu menambah kamar ketika keluarga bertambah (penambahan fasilitas).",
+    "istilah": [
+     {
+      "istilah": "Troubleshooting",
+      "arti": "langkah sistematis mencari dan memperbaiki masalah"
+     },
+     {
+      "istilah": "Backup konfigurasi",
+      "arti": "salinan pengaturan perangkat sebelum diubah"
+     },
+     {
+      "istilah": "Server autentikasi",
+      "arti": "server yang memeriksa identitas pengguna"
+     }
+    ]
    }
   }
  ],
