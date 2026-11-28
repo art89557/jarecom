@@ -142,3 +142,16 @@ describe('missionTools (progressive disclosure)', () => {
     expect(missionTools(12)).toEqual({ manualCables: true, hub: true, sim: true, router: true })
   })
 })
+
+describe('lab: gabung progres perangkat dan server', () => {
+  it('menyimpan gabungan dan mengembalikan misi yang hanya ada di perangkat', async () => {
+    const { mergeLabDone, labDone, setLabDone } = await import('./lab')
+    const store: Record<string, string> = {}
+    globalThis.localStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v }, removeItem: (k: string) => { delete store[k] } } as unknown as Storage
+    setLabDone('u1', 1); setLabDone('u1', 10); setLabDone('u1', 2)
+    expect(labDone('u1')).toEqual([1, 2, 10])
+    const onlyHere = mergeLabDone('u1', [2, 3, 99])
+    expect(onlyHere).toEqual([1, 10])
+    expect(labDone('u1')).toEqual([1, 2, 3, 10])
+  })
+})

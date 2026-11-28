@@ -98,6 +98,7 @@ export const localRepo: Repo = {
 
   // --- Kemajuan belajar ---
   async savePosition() { /* mode lokal: posisi sudah tersimpan di perangkat oleh lib/position.ts */ },
+  async saveLab() { /* mode lokal: misi Lab sudah tersimpan di perangkat oleh lib/lab.ts */ },
   async resetPassword(email) {
     if (!email.includes('@')) throw new AppError('Masukkan email yang valid')
   },

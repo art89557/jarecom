@@ -68,6 +68,7 @@ export const VERSI = '1.0.0'
 
 /** Riwayat perubahan, terbaru di atas. */
 export const CHANGELOG: { tanggal: string; isi: string }[] = [
+  { tanggal: '28 Nov 2026', isi: 'Materi Level 9 (VPN) dan Level 10 (Manajemen Jaringan) disesuaikan dengan slide kuliah, termasuk soal kuisnya. Misi Lab yang selesai kini tersimpan di akun sehingga ikut pindah perangkat. Di ponsel, misi Lab memberi ruang lebih luas untuk area kerja. Aplikasi kini memberi tahu saat versi baru tersedia.' },
   { tanggal: '28 Nov 2026', isi: 'Semua 11 level kini punya Penjelasan lengkap; Level 8 sampai 11 (Routing, VPN, Manajemen Jaringan, Keamanan) ditambah contoh soal RIP dan RSA. Bar atas kini selalu menampilkan judul bagian (misalnya Lab: Rakit, Lab: Simulasi, Progres: Ringkasan).' },
   { tanggal: '28 Nov 2026', isi: 'Penjelasan lengkap dan contoh soal bertahap kini juga ada di Level 4 sampai 7 (OSI dan TCP/IP, Physical Layer, Netmask, Subnetting).' },
   { tanggal: '28 Nov 2026', isi: 'Materi Level 1 sampai 3 kini punya Penjelasan lengkap (cara kerja, analogi, contoh nyata, istilah penting) dan contoh soal langkah demi langkah, menindaklanjuti masukan bahwa penjelasan materi terlalu singkat. Level 3 mendapat sub-topik baru Klasifikasi jaringan komputer.' },

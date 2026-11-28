@@ -1,26 +1,26 @@
 {
  "level": 10,
  "judul": "Manajemen Jaringan Komputer",
- "sumber": "P-10 Manajemen Jaringan Komputer.pptx (Drive). Slide berupa gambar kini sudah dibaca: pengertian, aktivitas pengelolaan, aset, tujuan, dan tiga langkah (pemeliharaan, perbaikan, penambahan fasilitas). Istilah FCAPS dan SNMP pada uraian ringkas berasal dari pengetahuan umum, bukan dari slide.",
+ "sumber": "P-10 Manajemen Jaringan Komputer.pptx (Drive). Isi Level ini kini mengikuti slide (dibaca dari gambar): pengertian, aktivitas pengelolaan, aset, tujuan, serta pemeliharaan, perbaikan, dan penambahan fasilitas. FCAPS dan SNMP disebut sebagai pengetahuan tambahan.",
  "subtopik": [
   {
    "id": 1,
    "judul": "Tujuan manajemen jaringan",
-   "uraian": "Manajemen jaringan memastikan jaringan tetap tersedia, aman, dan berkinerja baik lewat pemantauan, konfigurasi, dan perbaikan.",
+   "uraian": "Manajemen jaringan adalah pekerjaan memelihara seluruh sumber daya jaringan agar tetap dalam keadaan baik, karena jaringan kompleks, dinamis, dan komponennya tidak bisa diandalkan 100%.",
    "poin": [
-    "Ketersediaan layanan",
-    "Kinerja yang terjaga",
-    "Keamanan dan dokumentasi"
+    "Menjaga jaringan tetap berjalan dan memantau kesehatannya",
+    "Memelihara kinerja dan kualitas layanan (QoS) yang disepakati",
+    "Mengurangi ongkos kepemilikan: manajemen proaktif lebih hemat daripada reaktif"
    ],
    "cek": {
-    "pertanyaan": "Tujuan manajemen jaringan adalah menjaga jaringan…",
+    "pertanyaan": "Manajemen jaringan yang terencana sebelum masalah muncul disebut…",
     "opsi": [
-     "Selalu mati",
-     "Tersedia, aman, dan berkinerja baik",
-     "Tanpa pengguna"
+     "Reaktif",
+     "Proaktif",
+     "Pasif"
     ],
     "benar": 1,
-    "penjelasan": "Itu inti manajemen jaringan."
+    "penjelasan": "Manajemen proaktif menekan biaya dibanding reaktif yang baru bertindak setelah ada masalah."
    },
    "lengkap": {
     "caraKerja": [
@@ -47,24 +47,23 @@
   },
   {
    "id": 2,
-   "judul": "Area fungsional FCAPS",
-   "uraian": "FCAPS adalah kerangka lima area manajemen.",
+   "judul": "Aktivitas pengelolaan jaringan",
+   "uraian": "Pengelolaan administrasi jaringan terdiri dari beberapa aktivitas yang masing-masing mengurus satu aspek.",
    "poin": [
-    "Fault: gangguan",
-    "Configuration: pengaturan perangkat",
-    "Accounting: pemakaian",
-    "Performance: kinerja",
-    "Security: keamanan"
+    "Fault (kesalahan) dan device management (perlengkapan)",
+    "Configuration (perubahan), performance (kinerja), dan history (catatan kegagalan)",
+    "Accounting (penggunaan resources) dan security (mencegah akses tidak sah)",
+    "Di industri sering diringkas menjadi FCAPS"
    ],
    "cek": {
-    "pertanyaan": "Huruf F pada FCAPS adalah…",
+    "pertanyaan": "Aktivitas yang mengelola kesalahan jaringan dan memperbaikinya disebut…",
     "opsi": [
-     "Firewall",
-     "Frame",
-     "Fault"
+     "Fault management",
+     "Accounting",
+     "History management"
     ],
-    "benar": 2,
-    "penjelasan": "F = Fault management."
+    "benar": 0,
+    "penjelasan": "Fault management menangani kesalahan atau gangguan."
    },
    "lengkap": {
     "caraKerja": [
@@ -91,25 +90,27 @@
   },
   {
    "id": 3,
-   "judul": "Pemantauan dan SNMP",
-   "uraian": "Pemantauan memakai protokol dan alat untuk melihat status perangkat dan trafik. SNMP adalah protokol umum untuk memantau dan mengelola perangkat jaringan.",
+   "judul": "Aset dan pemantauan jaringan",
+   "uraian": "Yang dikelola dalam jaringan adalah aset perangkat keras dan perangkat lunak, dan kondisinya perlu dipantau terus.",
    "poin": [
-    "SNMP: mengambil status dari router dan switch",
-    "Pantau penggunaan bandwidth, CPU, dan ketersediaan"
+    "Perangkat keras: komputer, hub, switch, router, sentral telepon, perangkat transmisi",
+    "Perangkat lunak: sistem operasi, network operating system, aplikasi",
+    "Pantau kesehatan jaringan: perangkat aktif, bandwidth, dan gangguan",
+    "Alat bantu umum: protokol SNMP"
    ],
    "cek": {
-    "pertanyaan": "Protokol umum untuk memantau perangkat jaringan adalah…",
+    "pertanyaan": "Contoh aset perangkat lunak jaringan adalah…",
     "opsi": [
-     "SNMP",
-     "HTTP",
-     "FTP"
+     "Switch",
+     "Network operating system",
+     "Kabel UTP"
     ],
-    "benar": 0,
-    "penjelasan": "SNMP (Simple Network Management Protocol)."
+    "benar": 1,
+    "penjelasan": "Sistem operasi dan aplikasi termasuk aset perangkat lunak."
    },
    "lengkap": {
     "caraKerja": [
-     "Agar jaringan tetap sehat, admin perlu terus mengumpulkan informasi tentang kondisinya: perangkat mana yang menyala, berapa pemakaian bandwidth, apakah CPU router terlalu sibuk, dan kapan terjadi gangguan. Data ini juga dipakai untuk analisis jangka pendek dan jangka panjang.",
+     "Aset yang dikelola ada dua. Perangkat keras: komputer, hub, switch, router, PBX atau sentral telepon, serta perangkat transmisi. Perangkat lunak: sistem operasi, network operating system, dan aplikasi. Semua aset ini perlu dipantau agar \"kesehatan\" jaringan diketahui, misalnya perangkat mana yang menyala, berapa pemakaian bandwidth, dan kapan terjadi gangguan.",
      "Protokol yang umum dipakai untuk itu adalah SNMP (Simple Network Management Protocol). Aplikasi pemantau (manager) bertanya secara berkala ke perangkat seperti router dan switch; perangkat menjawab lewat agen SNMP di dalamnya. Perangkat juga bisa mengirim peringatan (trap) sendiri ketika ada masalah, misalnya port mati.",
      "Hasil pemantauan biasanya ditampilkan dalam grafik dan dasbor, sehingga admin bisa melihat tren dan bertindak sebelum pengguna mengeluh."
     ],
@@ -133,13 +134,12 @@
   },
   {
    "id": 4,
-   "judul": "Troubleshooting dan pemeliharaan",
-   "uraian": "Pemecahan masalah dilakukan sistematis, misalnya per lapisan OSI, disertai dokumentasi dan cadangan konfigurasi.",
+   "judul": "Pemeliharaan, perbaikan, dan penambahan",
+   "uraian": "Pengelolaan jaringan dibagi menjadi tiga langkah yang dijalankan sistematis, periodik, dan sesuai kebutuhan organisasi.",
    "poin": [
-    "Cek dari lapisan bawah ke atas",
-    "Dokumentasikan topologi dan perubahan",
-    "Cadangkan konfigurasi perangkat",
-    "Perbarui perangkat lunak secara berkala"
+    "Pemeliharaan dan perlindungan: kabel, server, data, pengguna dari virus dan peretas",
+    "Perbaikan: server, kabel, dan perangkat yang rusak; admin perlu menguasai troubleshooting",
+    "Penambahan fasilitas: misalnya hotspot atau server aplikasi baru sesuai kebutuhan"
    ],
    "cek": {
     "pertanyaan": "Langkah yang baik sebelum mengubah konfigurasi perangkat adalah…",
@@ -149,7 +149,7 @@
      "Mematikan semua alat"
     ],
     "benar": 1,
-    "penjelasan": "Cadangan memungkinkan pemulihan."
+    "penjelasan": "Cadangan memungkinkan pemulihan jika perubahan gagal."
    },
    "lengkap": {
     "caraKerja": [
@@ -188,26 +188,26 @@
    "penjelasan": "Tujuan utamanya."
   },
   {
-   "pertanyaan": "FCAPS terdiri dari berapa area?",
+   "pertanyaan": "Aktivitas yang mengelola kesalahan jaringan dan memperbaikinya disebut…",
    "opsi": [
-    "3",
-    "4",
-    "6",
-    "5"
+    "Accounting",
+    "Remote access",
+    "History management",
+    "Fault management"
    ],
    "benar": 3,
-   "penjelasan": "Fault, Configuration, Accounting, Performance, Security."
+   "penjelasan": "Fault management."
   },
   {
    "pertanyaan": "Configuration management mengurus…",
    "opsi": [
-    "Pengaturan perangkat",
+    "Perubahan pengaturan pada jaringan",
     "Tagihan",
     "Gangguan saja",
     "Enkripsi saja"
    ],
    "benar": 0,
-   "penjelasan": "C = Configuration."
+   "penjelasan": "Manajemen konfigurasi mengawasi perubahan yang terjadi pada jaringan."
   },
   {
    "pertanyaan": "Performance management memantau…",
@@ -221,37 +221,37 @@
    "penjelasan": "P = Performance."
   },
   {
-   "pertanyaan": "Security management berkaitan dengan…",
+   "pertanyaan": "Security dalam manajemen jaringan berarti…",
    "opsi": [
     "Kecepatan CPU saja",
     "Jumlah kabel",
-    "Perlindungan akses dan data",
+    "Mencegah penggunaan resources secara tidak sah",
     "Tagihan"
    ],
    "benar": 2,
-   "penjelasan": "S = Security."
+   "penjelasan": "Keamanan mencegah penggunaan resources tanpa izin."
   },
   {
-   "pertanyaan": "SNMP dipakai untuk…",
+   "pertanyaan": "Accounting dalam manajemen jaringan berarti…",
    "opsi": [
-    "Memantau dan mengelola perangkat jaringan",
+    "Mencatat penggunaan resources",
     "Mengirim email",
     "Mengunduh film",
     "Mengenkripsi disk"
    ],
    "benar": 0,
-   "penjelasan": "Simple Network Management Protocol."
+   "penjelasan": "Accounting mencatat penggunaan sumber daya."
   },
   {
-   "pertanyaan": "Alat pemantauan biasanya memantau…",
+   "pertanyaan": "Tiga langkah pengelolaan jaringan menurut materi adalah…",
    "opsi": [
-    "Warna wallpaper",
-    "Isi email",
-    "Harga kabel",
-    "Bandwidth dan ketersediaan perangkat"
+    "Membeli, menjual, menyewa",
+    "Instal, hapus, instal ulang",
+    "Mematikan, menyalakan, menunggu",
+    "Pemeliharaan, perbaikan, dan penambahan fasilitas"
    ],
    "benar": 3,
-   "penjelasan": "Bandwidth, CPU, uptime."
+   "penjelasan": "Pemeliharaan dan perlindungan, perbaikan, serta penambahan fasilitas."
   },
   {
    "pertanyaan": "Troubleshooting sistematis dapat dilakukan…",
@@ -265,15 +265,15 @@
    "penjelasan": "Pendekatan per lapisan."
   },
   {
-   "pertanyaan": "Dokumentasi topologi berguna untuk…",
+   "pertanyaan": "Manajemen proaktif lebih menguntungkan daripada reaktif karena…",
    "opsi": [
-    "Mempermudah perbaikan dan perubahan",
-    "Menambah kecepatan",
-    "Menghapus log",
-    "Membuat kabel"
+    "Dapat menekan biaya penanganan masalah",
+    "Tidak perlu admin",
+    "Menghapus semua gangguan selamanya",
+    "Membuat jaringan tanpa kabel"
    ],
    "benar": 0,
-   "penjelasan": "Dokumentasi mempercepat penanganan."
+   "penjelasan": "Tindakan terencana mencegah masalah besar yang mahal."
   },
   {
    "pertanyaan": "Mencadangkan konfigurasi perangkat penting karena…",

@@ -1,26 +1,26 @@
 {
  "level": 9,
  "judul": "VPN (Virtual Private Network)",
- "sumber": "P-09 VPN (Virtual Privat Network).ppt (Drive). File .ppt kini sudah dikonversi dan dibaca: pengertian, fungsi utama, jenis, tunneling dan enkripsi, PPTP, L2TP, IPSec, kelebihan dan kekurangan. Uraian ringkas lama memuat sebagian pengetahuan umum (misalnya OpenVPN dan WireGuard) yang tidak ada di slide.",
+ "sumber": "P-09 VPN (Virtual Privat Network).ppt (Drive). Seluruh isi Level ini (ringkasan, penjelasan lengkap, cek pemahaman, dan kuis) kini mengikuti slide: pengertian, fungsi utama, jenis, tunneling dan enkripsi, PPTP, L2TP, IPSec, kelebihan dan kekurangan.",
  "subtopik": [
   {
    "id": 1,
    "judul": "Konsep VPN",
-   "uraian": "VPN membuat koneksi privat yang terenkripsi di atas jaringan publik seperti internet, sehingga data seolah lewat jaringan pribadi.",
+   "uraian": "VPN (Virtual Private Network) adalah jaringan privat yang dibangun di atas infrastruktur jaringan publik seperti internet. VPN memadukan teknologi tunneling dan enkripsi, sehingga pengguna mendapat hak dan pengaturan seperti berada di dalam LAN kantor.",
    "poin": [
-    "Enkripsi melindungi data di jalur publik",
-    "Menyembunyikan IP asli pengguna",
-    "Memberi akses aman ke jaringan kantor dari jauh"
+    "Tunneling: sambungan point-to-point yang melewati jaringan publik",
+    "Enkripsi: data disandikan di pangkal tunnel dan dibuka di ujungnya",
+    "Fungsi utama: confidentiality, data integrity, dan origin authentication"
    ],
    "cek": {
-    "pertanyaan": "VPN membuat koneksi yang…",
+    "pertanyaan": "VPN merupakan perpaduan dua teknologi, yaitu…",
     "opsi": [
-     "Privat dan terenkripsi di jaringan publik",
-     "Hanya lewat kabel LAN",
-     "Tanpa internet"
+     "Hub dan repeater",
+     "Tunneling dan enkripsi",
+     "DHCP dan DNS"
     ],
-    "benar": 0,
-    "penjelasan": "VPN membangun terowongan terenkripsi di atas jaringan publik."
+    "benar": 1,
+    "penjelasan": "Tunneling membuat jalurnya, enkripsi menjaga isinya tetap rahasia."
    },
    "lengkap": {
     "caraKerja": [
@@ -49,10 +49,11 @@
   {
    "id": 2,
    "judul": "Jenis VPN",
-   "uraian": "VPN dibedakan menurut cara menghubungkan.",
+   "uraian": "VPN dibedakan menurut cara menghubungkan dan siapa penggunanya.",
    "poin": [
-    "Remote access: pengguna individu ke jaringan kantor",
-    "Site-to-site: dua jaringan kantor saling terhubung"
+    "Remote access: satu pengguna ke jaringan kantor (client initiated atau lewat NAS milik ISP)",
+    "Site-to-site: dua jaringan kantor saling terhubung lewat router atau firewall",
+    "Intranet VPN untuk anggota organisasi; ekstranet VPN untuk pihak luar seperti mitra"
    ],
    "cek": {
     "pertanyaan": "Menghubungkan kantor pusat dan kantor cabang termasuk VPN…",
@@ -90,23 +91,23 @@
   },
   {
    "id": 3,
-   "judul": "Protokol VPN",
-   "uraian": "Beberapa protokol umum dipakai untuk membangun VPN.",
+   "judul": "Protokol tunneling VPN",
+   "uraian": "Protokol tunneling dibedakan menurut lapisan OSI tempatnya bekerja.",
    "poin": [
-    "IPsec: enkripsi di lapisan jaringan",
-    "OpenVPN dan WireGuard: terowongan modern",
-    "L2TP/IPsec dan PPTP: protokol lama",
-    "SSL/TLS VPN: lewat browser"
+    "Lapisan 2 (Data Link): PPTP, L2TP, dan L2F",
+    "Lapisan 3 (Network): IPSec, VTP, dan ATMP",
+    "L2TP memadukan L2F milik Cisco dan PPTP milik Microsoft",
+    "IPSec memakai AH dan ESP; unggul karena confidentiality, integrity, authenticity, dan anti-replay"
    ],
    "cek": {
-    "pertanyaan": "Protokol yang bekerja dengan enkripsi di lapisan jaringan adalah…",
+    "pertanyaan": "IPSec termasuk protokol tunneling di lapisan…",
     "opsi": [
-     "HTTP",
-     "DHCP",
-     "IPsec"
+     "Data Link (lapisan 2)",
+     "Network (lapisan 3)",
+     "Application (lapisan 7)"
     ],
-    "benar": 2,
-    "penjelasan": "IPsec mengenkripsi paket IP."
+    "benar": 1,
+    "penjelasan": "IPSec bekerja di lapisan Network, mengamankan paket IP."
    },
    "lengkap": {
     "caraKerja": [
@@ -133,21 +134,22 @@
   },
   {
    "id": 4,
-   "judul": "Manfaat dan batasan",
-   "uraian": "VPN meningkatkan keamanan tetapi punya batasan.",
+   "judul": "Kelebihan dan kekurangan VPN",
+   "uraian": "VPN menghemat biaya dan memberi akses jarak jauh yang aman, tetapi bergantung pada jaringan publik yang tidak kita kendalikan.",
    "poin": [
-    "Manfaat: keamanan, akses jarak jauh, menghemat biaya dibanding jalur sewa",
-    "Batasan: menambah latensi dan bergantung pada konfigurasi serta penyedia"
+    "Kelebihan: akses jarak jauh, aman di hotspot publik, hemat biaya dibanding membangun jaringan pribadi",
+    "Kekurangan: koneksi internet publik tidak bisa diprediksi dan perlu perhatian lebih pada keamanan",
+    "Firewall membantu: IP hiding, privilege limitation, outside dan inside limitation"
    ],
    "cek": {
-    "pertanyaan": "Batasan VPN adalah…",
+    "pertanyaan": "Salah satu kekurangan VPN adalah…",
     "opsi": [
-     "Menambah latensi",
-     "Menghilangkan enkripsi",
-     "Memutus internet"
+     "Koneksi internet publik yang dipakai tidak bisa diprediksi",
+     "Data tidak bisa dienkripsi",
+     "Hanya bisa dipakai di dalam satu ruangan"
     ],
     "benar": 0,
-    "penjelasan": "Enkripsi dan terowongan menambah latensi."
+    "penjelasan": "VPN \"menumpang\" di jaringan publik sehingga kualitasnya di luar kendali kita."
    },
    "lengkap": {
     "caraKerja": [
@@ -242,26 +244,26 @@
    "penjelasan": "IPsec mengamankan komunikasi IP."
   },
   {
-   "pertanyaan": "Protokol VPN modern yang ringan adalah…",
+   "pertanyaan": "Protokol tunneling yang memadukan L2F milik Cisco dan PPTP milik Microsoft adalah…",
    "opsi": [
-    "WireGuard",
-    "Telnet",
-    "FTP",
-    "SMTP"
+    "IPSec",
+    "ATMP",
+    "L2TP",
+    "SOCKS"
    ],
-   "benar": 0,
-   "penjelasan": "WireGuard."
+   "benar": 2,
+   "penjelasan": "L2TP (Layer 2 Tunneling Protocol)."
   },
   {
-   "pertanyaan": "VPN membantu menyembunyikan…",
+   "pertanyaan": "Tiga fungsi utama VPN adalah…",
    "opsi": [
-    "Kabel LAN",
-    "Nama komputer lokal saja",
-    "Warna layar",
-    "IP asli pengguna dari situs tujuan"
+    "Kecepatan, warna, dan suara",
+    "Routing, switching, dan bridging",
+    "Kompresi, caching, dan backup",
+    "Kerahasiaan, keutuhan data, dan autentikasi sumber"
    ],
    "benar": 3,
-   "penjelasan": "Situs tujuan melihat IP server VPN."
+   "penjelasan": "Confidentiality, data integrity, dan origin authentication."
   },
   {
    "pertanyaan": "Keuntungan VPN dibanding jalur sewa adalah…",
@@ -275,15 +277,15 @@
    "penjelasan": "Memakai internet publik lebih murah."
   },
   {
-   "pertanyaan": "Dampak negatif VPN yang sering muncul adalah…",
+   "pertanyaan": "Menurut materi, kekurangan VPN adalah…",
    "opsi": [
-    "Latensi bertambah",
-    "Data tak terenkripsi",
-    "Alamat IP hilang permanen",
-    "Kabel putus"
+    "Koneksi jaringan publik tidak bisa diprediksi",
+    "Data selalu terbaca orang lain",
+    "Tidak bisa dipakai dari rumah",
+    "Harus memakai kabel khusus antarkota"
    ],
    "benar": 0,
-   "penjelasan": "Terowongan terenkripsi menambah latensi."
+   "penjelasan": "VPN menumpang di jaringan publik yang tidak kita kendalikan."
   }
  ]
 }
