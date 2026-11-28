@@ -18,12 +18,14 @@ const items = [
 
 // Menu ponsel sama persis dengan menu samping: 5 ikon. Simulasi adalah tab di dalam Lab; Profil, Bantuan, dan Kredit ada di menu akun (avatar kanan atas).
 
+// Judul tab browser dan bar atas per alamat. Halaman yang berada di dalam satu menu memakai pola "Menu: bagian"
+// (misalnya "Progres: lencana", "Lab: simulasi") supaya jelas menu mana yang sedang dibuka.
 // Judul tab browser per alamat. Urutan penting: pola yang lebih spesifik ditaruh lebih dulu.
 const TITLES: [RegExp, string][] = [
   [/^\/beranda/, 'Beranda'], [/^\/materi\/\d+\/selesai/, 'Materi selesai'], [/^\/materi\/\d+/, 'Materi'], [/^\/materi/, 'Materi'],
   [/^\/kuis\/\d+\/hasil/, 'Hasil kuis'], [/^\/kuis\/\d+/, 'Soal kuis'], [/^\/kuis/, 'Kuis'],
   [/^\/progres\/lencana/, 'Progres: lencana'], [/^\/progres\/riwayat/, 'Progres: riwayat XP'], [/^\/progres/, 'Progres'],
-  [/^\/lab\/\d+/, 'Misi lab'], [/^\/lab/, 'Lab'], [/^\/simulasi/, 'Simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
+  [/^\/lab\/\d+/, 'Lab: misi'], [/^\/lab/, 'Lab: rakit'], [/^\/simulasi/, 'Lab: simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
 ]
 
 /** Pembungkus ikon SVG seragam untuk menu. */
