@@ -19,13 +19,13 @@ const items = [
 // Menu ponsel sama persis dengan menu samping: 5 ikon. Simulasi adalah tab di dalam Lab; Profil, Bantuan, dan Kredit ada di menu akun (avatar kanan atas).
 
 // Judul tab browser dan bar atas per alamat. Halaman yang berada di dalam satu menu memakai pola "Menu: bagian"
-// (misalnya "Progres: lencana", "Lab: simulasi") supaya jelas menu mana yang sedang dibuka.
+// (misalnya "Progres: Lencana", "Lab: Simulasi") supaya jelas menu mana yang sedang dibuka.
 // Judul tab browser per alamat. Urutan penting: pola yang lebih spesifik ditaruh lebih dulu.
 const TITLES: [RegExp, string][] = [
   [/^\/beranda/, 'Beranda'], [/^\/materi\/\d+\/selesai/, 'Materi selesai'], [/^\/materi\/\d+/, 'Materi'], [/^\/materi/, 'Materi'],
   [/^\/kuis\/\d+\/hasil/, 'Hasil kuis'], [/^\/kuis\/\d+/, 'Soal kuis'], [/^\/kuis/, 'Kuis'],
-  [/^\/progres\/lencana/, 'Progres: lencana'], [/^\/progres\/riwayat/, 'Progres: riwayat XP'], [/^\/progres/, 'Progres'],
-  [/^\/lab\/\d+/, 'Lab: misi'], [/^\/lab/, 'Lab: rakit'], [/^\/simulasi/, 'Lab: simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
+  [/^\/progres\/lencana/, 'Progres: Lencana'], [/^\/progres\/riwayat/, 'Progres: Riwayat XP'], [/^\/progres/, 'Progres: Ringkasan'],
+  [/^\/lab\/\d+/, 'Misi lab'], [/^\/lab/, 'Lab: Rakit'], [/^\/simulasi\/./, 'Simulasi'], [/^\/simulasi/, 'Lab: Simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
 ]
 
 /** Pembungkus ikon SVG seragam untuk menu. */
@@ -67,7 +67,6 @@ function AccountMenu({ name, level, xp, onSignOut }: { name: string; level: stri
 /** Kerangka halaman terlindungi. Halaman yang cocok dengan rute tampil di <Outlet />. */
 export default function Shell() {
   const { user, signOut, tour, progress } = useApp()
-  const [stuck, setStuck] = useState(false) // judul besar halaman sudah tergulir di bawah bar atas
   const nav = useNavigate()
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
@@ -78,12 +77,6 @@ export default function Shell() {
     document.title = t ? `${t} · Jar’ecom` : 'Jar’ecom'
     if (first.current) { first.current = false; return }
     main.current?.focus({ preventScroll: true })
-  }, [pathname])
-  // Bar atas: tampilkan judul kecil setelah judul besar (h1) halaman tergulir di bawah bar.
-  useEffect(() => {
-    // Halaman tanpa judul besar yang terlihat (h1 sr-only): judul selalu tampil di bar.
-    const on = () => { const h = main.current?.querySelector<HTMLElement>('h1:not(.sr-only)'); setStuck(h ? h.getBoundingClientRect().bottom < 64 : true) }
-    on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
   }, [pathname])
   const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? ''
   const wide = /^\/lab\/\d+/.test(pathname) // area kerja lab butuh layar lebar
@@ -104,9 +97,10 @@ export default function Shell() {
         <div className="flex justify-center pb-2"><Netty pose="halo" size={72} lines={[`Halo, ${user?.name.split(' ')[0] ?? 'teman'}!`, 'Aku temani belajar ya.', 'Jangan lupa istirahat sebentar.']} side="atas" /></div>
       </aside>
       <main id="isi" ref={main} tabIndex={-1} className="min-w-0 flex-1 px-5 pb-28 pt-8 outline-none md:px-10 md:pb-10">
-        <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[60px] items-center border-b px-5 transition-colors md:-mx-10 md:px-10 ${stuck ? 'border-line bg-bg/95 backdrop-blur' : 'border-transparent bg-bg'}`}>
+        <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[60px] items-center border-b px-5 transition-colors md:-mx-10 md:px-10 border-line bg-bg/95 backdrop-blur`}>
           <div className={`mx-auto flex w-full items-center gap-3 ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}>
-            <span aria-hidden={!stuck} className={`min-w-0 flex-1 truncate font-display text-[20px] font-bold transition-opacity md:text-[22px] ${stuck ? 'opacity-100' : 'opacity-0'}`}>{title}</span>
+            {/* Judul bagian selalu tampil di bar atas (bar menempel saat digulir), sama di semua halaman. */}
+            <span className="min-w-0 flex-1 truncate font-display text-[20px] font-bold md:text-[22px]">{title}</span>
             <div className="flex shrink-0 gap-2" aria-label="Ringkasan belajar" data-tour="bar">
               <XpBadge><Ic name="zap" size={16} sw={2.2} fill="#F5B301" className="mr-1.5" />{progress.xp} XP</XpBadge>
               <LevelPill><Ic name="award" size={16} sw={2.2} className="mr-1.5" />Level {levelLabel(progress)}</LevelPill>
