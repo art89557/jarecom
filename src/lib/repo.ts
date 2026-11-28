@@ -38,6 +38,8 @@ export interface Repo {
   savePosition(level: number, done: number): Promise<void>
   /** Ambil seluruh kemajuan pengguna. */
   getProgress(): Promise<Progress>
+  /** Simpan misi Lab yang sudah selesai ke akun (mode Supabase), supaya ikut pindah perangkat. Tanpa XP. */
+  saveLab(misi: number): Promise<void>
   /** Tandai materi satu level selesai (+XP sekali per level). */
   completeMaterial(level: number): Promise<{ xpGained: number }>
 

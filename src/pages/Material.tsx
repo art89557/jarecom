@@ -116,6 +116,10 @@ export default function Material() {
         ))}
       </ul>
       {/* Penjelasan tambahan (opsional per sub-topik). `key` membuat bagian ini tertutup lagi saat pindah sub-topik. */}
+      {s.lengkap && <div className="flex items-center gap-3">
+        <Netty pose="menunjuk" size={48} />
+        <p className="card !rounded-2xl !rounded-tl-md !px-3.5 !py-2 text-[15px] font-semibold leading-snug">Masih bingung? Buka <b>Penjelasan lengkap</b> di bawah, aku jelaskan pelan-pelan.</p>
+      </div>}
       {s.lengkap && <PenjelasanLengkap key={`l-${idx}`} data={s.lengkap} />}
       {s.contohSoal && <ContohSoalBertahap key={`c-${idx}`} data={s.contohSoal} />}
 

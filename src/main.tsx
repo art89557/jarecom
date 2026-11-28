@@ -2,9 +2,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { registerSW } from 'virtual:pwa-register'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
+import UpdateToast from './components/UpdateToast'
+import { startSW } from './lib/swUpdate'
 // Font di-host sendiri (bukan Google Fonts): tidak memblokir tampilan pertama, ikut tersimpan untuk offline, dan aman untuk CSP.
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-500.css'
@@ -22,8 +23,8 @@ applyTextSize(textSize())
 applyTheme(theme())
 watchSystemTheme()
 
-// Daftarkan service worker (PWA): aset disimpan di perangkat dan diperbarui otomatis.
-registerSW({ immediate: true })
+// Daftarkan service worker (PWA): aset disimpan di perangkat; versi baru diumumkan lewat UpdateToast.
+startSW()
 
 // Urutan pembungkus: StrictMode > BrowserRouter (rute) > AppProvider (user dan progres) > ErrorBoundary > App.
 createRoot(document.getElementById('root')!).render(
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
       <AppProvider>
         <ErrorBoundary>
           <App />
+          <UpdateToast />
         </ErrorBoundary>
       </AppProvider>
     </BrowserRouter>

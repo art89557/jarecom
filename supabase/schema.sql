@@ -58,6 +58,16 @@ create table if not exists public.subtopic_progress (
   primary key (user_id, level)
 );
 
+-- Misi Lab yang sudah selesai (sebelumnya hanya di perangkat). Tanpa policy: dibaca lewat get_state,
+-- ditulis lewat complete_lab. Lab tidak memberi XP, jadi tidak memengaruhi aturan XP dan buka level.
+create table if not exists public.lab_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  misi int not null check (misi between 1 and 12),
+  selesai_at timestamptz not null default now(),
+  primary key (user_id, misi)
+);
+alter table public.lab_progress enable row level security;
+
 -- Row Level Security: klien hanya membaca barisnya sendiri; tidak ada policy tulis,
 -- jadi semua perubahan lewat fungsi security definer.
 alter table public.profiles enable row level security;
@@ -110,6 +120,7 @@ language sql stable security definer set search_path = public as $$
     'xp', coalesce((select sum(jumlah) from xp_events where user_id = auth.uid()), 0),
     'best', coalesce((select jsonb_object_agg(level::text, m) from (select level, max(skor) as m from quiz_attempts where user_id = auth.uid() group by level) t), '{}'::jsonb),
     'pos', coalesce((select jsonb_object_agg(level::text, done) from subtopic_progress where user_id = auth.uid()), '{}'::jsonb),
+    'lab', coalesce((select jsonb_agg(misi order by misi) from lab_progress where user_id = auth.uid()), '[]'::jsonb),
     'events', coalesce((select jsonb_agg(jsonb_build_object('type', jenis, 'level', level, 'xp', jumlah, 'at', (extract(epoch from dibuat_at) * 1000)::bigint) order by dibuat_at desc) from xp_events where user_id = auth.uid()), '[]'::jsonb)
   );
 $$;
@@ -242,3 +253,14 @@ begin
 end $$;
 revoke all on function public.delete_account() from public, anon;
 grant execute on function public.delete_account() to authenticated;
+
+-- Tandai satu misi Lab selesai (sekali per misi; panggilan ulang diabaikan).
+create or replace function public.complete_lab(p_misi int) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'Belum masuk'; end if;
+  if p_misi is null or p_misi not between 1 and 12 then raise exception 'Misi tidak dikenal'; end if;
+  insert into lab_progress (user_id, misi) values (auth.uid(), p_misi) on conflict do nothing;
+end $$;
+revoke all on function public.complete_lab(int) from public, anon;
+grant execute on function public.complete_lab(int) to authenticated;

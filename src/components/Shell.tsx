@@ -96,7 +96,7 @@ export default function Shell() {
         <div className="flex-1" />
         <div className="flex justify-center pb-2"><Netty pose="halo" size={72} lines={[`Halo, ${user?.name.split(' ')[0] ?? 'teman'}!`, 'Aku temani belajar ya.', 'Jangan lupa istirahat sebentar.']} side="atas" /></div>
       </aside>
-      <main id="isi" ref={main} tabIndex={-1} className="min-w-0 flex-1 px-5 pb-28 pt-8 outline-none md:px-10 md:pb-10">
+      <main id="isi" ref={main} tabIndex={-1} className={`min-w-0 flex-1 px-5 pt-8 outline-none md:px-10 md:pb-10 ${wide ? 'pb-6' : 'pb-28'}`}>
         <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[60px] items-center border-b px-5 transition-colors md:-mx-10 md:px-10 border-line bg-bg/95 backdrop-blur`}>
           <div className={`mx-auto flex w-full items-center gap-3 ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}>
             {/* Judul bagian selalu tampil di bar atas (bar menempel saat digulir), sama di semua halaman. */}
@@ -110,13 +110,14 @@ export default function Shell() {
         </div>
         <div className={`mx-auto w-full ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}><Outlet /></div>
       </main>
-      <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+      {/* Di misi Lab menu bawah disembunyikan supaya area kerja lebih luas; keluar lewat tombol kembali atau menu akun. */}
+      {!wide && <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
         {items.map((i) => (
           <NavLink key={i.to} to={i.to} data-tour={i.tour} className={(s) => `flex min-h-[64px] flex-1 flex-col items-center justify-center gap-0.5 text-sm font-semibold ${on(i.to, s.isActive) ? 'text-primary' : 'text-ink-soft'}`}>
             <Icon>{i.icon}</Icon>{i.label}
           </NavLink>
         ))}
-      </nav>
+      </nav>}
       {tour && <Tour />}
     </div>
   )

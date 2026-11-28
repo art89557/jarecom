@@ -542,7 +542,18 @@ export function labDone(uid: string): number[] {
 /** Tandai misi selesai. */
 export function setLabDone(uid: string, n: number) {
   const s = new Set(labDone(uid)); s.add(n)
-  try { localStorage.setItem(key(uid), JSON.stringify([...s].sort())) } catch { /* abaikan */ }
+  try { localStorage.setItem(key(uid), JSON.stringify([...s].sort((a, b) => a - b))) } catch { /* abaikan */ }
+}
+/**
+ * Gabungkan misi selesai dari server ke perangkat (gabungan keduanya disimpan).
+ * Mengembalikan misi yang hanya tercatat di perangkat ini, untuk dikirim ke server.
+ */
+export function mergeLabDone(uid: string, server: number[] | null | undefined): number[] {
+  const here = labDone(uid)
+  const srv = (server ?? []).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= MISSIONS.length)
+  const all = [...new Set([...here, ...srv])].sort((a, b) => a - b)
+  try { localStorage.setItem(key(uid), JSON.stringify(all)) } catch { /* abaikan */ }
+  return here.filter((n) => !srv.includes(n))
 }
 /** Misi n terbuka kalau n = 1 atau misi n-1 sudah selesai. */
 export function labOpen(done: number[], n: number): boolean {

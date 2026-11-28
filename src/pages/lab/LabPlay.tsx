@@ -10,6 +10,7 @@ import Tour from '../../components/Tour'
 import { loadLabDraft, saveLabDraft } from '../../lib/labDraft'
 import { LAB_TOUR_STEPS, NEW_TOOL_TIPS, labTourSeen, markLabTourSeen } from '../../lib/tour'
 import { reduceOn } from '../../lib/prefs'
+import { repo } from '../../lib'
 import { DeviceDialog } from './DeviceDialog'
 import { DevIcon, PaletteBtn, ToolBtn, hopText } from './parts'
 import { CABLE, LABEL, MISSIONS, MODEL, dev, freePort, ipPdu, isEnd, labDone, labOpen, linkDown, linkOf, needKind, missionTools, ping, setLabDone, type CableKind, type Dev, type DevType, type Link as Cable, type Mission, type Net, type Pdu } from '../../lib/lab'
@@ -65,7 +66,7 @@ function Mission() {
   // Misi yang memunculkan alat baru: Netty mengenalkannya di awal misi.
   useEffect(() => {
     const tip = NEW_TOOL_TIPS[m?.n ?? 0]
-    if (draft && !draft.finished) { setMood(['senang', 'Lanjut dari pekerjaan terakhirmu ya.']); setToast({ text: 'Melanjutkan pekerjaan terakhir. Pilih Reset Activity untuk mulai dari awal.' }) }
+    if (draft && !draft.finished) { setMood(['senang', 'Lanjut dari pekerjaan terakhirmu ya.']); setToast({ text: 'Melanjutkan pekerjaan terakhir. Pilih Reset untuk mulai dari awal.' }) }
     else setMood(tip ? ['halo', tip] : ['menunjuk', 'Ikuti langkah biru di bawah ya.'])
   }, [m?.n, draft])
   // Tur Lab: muncul sekali di perangkat ini saat pertama membuka misi, bisa diulang dari tombol Tur.
@@ -87,7 +88,7 @@ function Mission() {
     let i = step, s = since
     while (i < m.steps.length && m.steps[i].ok({ net, pdus: pdus.slice(s) })) { i++; s = pdus.length }
     if (i !== step) { setStep(i); setSince(s); if (i < m.steps.length) setMood(['senang', 'Langkah selesai, lanjut!']) }
-    if (i === m.steps.length && !finished) { setFinished(true); setShowDone(true); setMood(['menari', 'Misi selesai! Keren!']); if (user) setLabDone(user.id, m.n) }
+    if (i === m.steps.length && !finished) { setFinished(true); setShowDone(true); setMood(['menari', 'Misi selesai! Keren!']); if (user) { setLabDone(user.id, m.n); void repo.saveLab(m.n).catch(() => { /* tersimpan di perangkat; dikirim lagi saat masuk berikutnya */ }) } }
   }, [net, pdus, step, since, m, finished, user])
 
   // Gerakkan paket di mode Simulation; dengan "kurangi animasi" paket langsung sampai.
@@ -266,15 +267,18 @@ function Mission() {
 
   return (
     <div className="-mx-1 flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <Back to="/lab">Lab Topologi</Back>
         <div className="mr-auto">
-          <h1 className="font-display text-[24px] font-bold tracking-tight md:text-[28px]">Misi {m.n} · {m.title}</h1>
+          <h1 className="font-display text-[21px] font-bold tracking-tight sm:text-[24px] md:text-[28px]">Misi {m.n} · {m.title}</h1>
         </div>
-        <ToolBtn on={hint} onClick={() => setHint((h) => !h)} label="Petunjuk"><Icon name="help" size={20} /></ToolBtn>
-        <ToolBtn onClick={() => setLabTour(true)} label="Tur" sub="Ulangi tur Lab"><Icon name="play" size={20} /></ToolBtn>
-        <ToolBtn onClick={() => undo()} label="Undo" sub="Batalkan (Ctrl+Z)" disabled={hist.current.length === 0}><Icon name="undo" size={20} /></ToolBtn>
-        <ToolBtn onClick={() => (net.devices.length || pdus.length ? setAskReset(true) : reset())} label="Reset Activity" sub="Ulang dari awal"><Icon name="repeat" size={20} /></ToolBtn>
+        {/* Di ponsel keempat tombol muat satu baris supaya area kerja lebih cepat terlihat. */}
+        <div className="flex w-full gap-2 sm:w-auto sm:gap-3">
+        <ToolBtn on={hint} onClick={() => setHint((h) => !h)} label="Petunjuk" stack><Icon name="help" size={20} /></ToolBtn>
+        <ToolBtn onClick={() => setLabTour(true)} label="Tur" stack sub="Ulangi tur Lab"><Icon name="play" size={20} /></ToolBtn>
+        <ToolBtn onClick={() => undo()} label="Undo" stack sub="Batalkan (Ctrl+Z)" disabled={hist.current.length === 0}><Icon name="undo" size={20} /></ToolBtn>
+        <ToolBtn onClick={() => (net.devices.length || pdus.length ? setAskReset(true) : reset())} label="Reset Activity" stack short="Reset" sub="Ulang dari awal"><Icon name="repeat" size={20} /></ToolBtn>
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -404,7 +408,7 @@ function Mission() {
 
           {/* Palet perangkat di kiri bawah, seperti Packet Tracer. Di HP palet menempel di atas menu bawah supaya alat dan area kerja
               terlihat bersamaan (tidak perlu menggulir bolak-balik); di laptop kembali di bawah area kerja. */}
-          <div data-tour="lab-palet" className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 rounded-b-[18px] border-t border-line bg-white p-2.5 shadow-[0_-6px_16px_rgba(15,27,45,.08)] lg:static lg:shadow-none">
+          <div data-tour="lab-palet" className="sticky bottom-[env(safe-area-inset-bottom)] z-10 flex flex-col gap-2 rounded-b-[18px] border-t border-line bg-white p-2.5 shadow-[0_-6px_16px_rgba(15,27,45,.08)] lg:static lg:shadow-none">
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap" role="group" aria-label="Kategori perangkat">
               {([['network', 'Network Devices'], ['end', 'End Devices'], ['conn', 'Connections']] as const).map(([k, t]) => (
                 <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border px-3 text-[14px] font-bold ${cat === k ? 'border-ink bg-ink text-white' : 'border-line bg-white'}`}>{t}</button>

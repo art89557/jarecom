@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { normalizeProgress, type Progress } from './engine'
 import { mergeDoneSubtopics } from './position'
+import { mergeLabDone } from './lab'
 import { AppError, type CheckResult, type QuizQuestion, type Repo, type User } from './repo'
 
 // Konfigurasi dari variabel lingkungan (diatur di Vercel / file .env). Hanya kunci publik (anon) yang dipakai di klien.
@@ -103,10 +104,21 @@ export const supabaseRepo: Repo = {
   async getProgress() {
     const { data, error } = await client().rpc('get_state')
     if (error) fail(error)
-    const d = data as Partial<Progress> & { pos?: Record<string, number> }
+    const d = data as Partial<Progress> & { pos?: Record<string, number>; lab?: number[] }
     const { data: s } = await client().auth.getSession()
-    if (s.session) mergeDoneSubtopics(s.session.user.id, d.pos)
+    if (s.session) {
+      mergeDoneSubtopics(s.session.user.id, d.pos)
+      // Misi Lab: gabungkan data server ke perangkat, lalu kirim misi yang baru tercatat di perangkat ini
+      // (misalnya hasil sebelum fitur ini ada) ke server. Gagal kirim tidak masalah; dicoba lagi saat berikutnya.
+      const onlyHere = mergeLabDone(s.session.user.id, d.lab)
+      for (const m of onlyHere) void supabaseRepo.saveLab(m).catch(() => { /* dicoba lagi nanti */ })
+    }
     return normalizeProgress(d)
+  },
+  // Simpan misi Lab selesai (complete_lab). Tidak memberi XP.
+  async saveLab(misi) {
+    const { error } = await client().rpc('complete_lab', { p_misi: misi })
+    if (error) fail(error)
   },
   // Tandai materi selesai (complete_material). Server yang menentukan XP dan menolak level terkunci.
   async completeMaterial(level) {

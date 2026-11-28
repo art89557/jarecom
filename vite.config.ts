@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => ({
     stripQuizKeys(!!loadEnv(mode, '.', 'VITE_').VITE_SUPABASE_URL),
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt', // versi baru tidak dipasang diam-diam; pengguna diberi tahu lewat UpdateToast
       includeAssets: ['netty/*.svg', 'logo.svg', 'sfx/*.wav'],
       manifest: {
         name: "Jar'ecom",
