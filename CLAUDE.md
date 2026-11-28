@@ -20,6 +20,9 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 - Kode Lab ada di src/pages/lab/ (LabList, LabPlay, DeviceDialog, parts); logika murni di src/lib/lab.ts (diuji di lab.test.ts).
 - `missionTools(n)` menentukan alat yang tampil per misi: kabel manual dari misi 7, Hub dan Simulation dari misi 8, Router dari misi 10. Tombol "Semua alat" menampilkan semuanya. Pesan Netty untuk alat baru ada di `NEW_TOOL_TIPS` (src/lib/tour.ts).
 - Pekerjaan Lab tersimpan otomatis per misi di perangkat (src/lib/labDraft.ts); Reset Activity menghapusnya.
+- Misi Lab yang selesai disimpan ke akun lewat `repo.saveLab` (RPC `complete_lab`, tabel `lab_progress`); `get_state` mengembalikan `lab`, digabung ke perangkat oleh `mergeLabDone` (src/lib/lab.ts). Tidak memberi XP.
+- Tombol kembali memakai router state (src/lib/backlink.ts: useFromHere, useFrom); deep link sub-topik `/materi/n?sub=k`.
+- Versi baru PWA: registerType 'prompt'; src/lib/swUpdate.ts + src/components/UpdateToast.tsx menampilkan "Versi baru tersedia". Jangan kembali ke autoUpdate (kuis bisa hilang karena muat ulang tiba-tiba).
 - Kuis memakai `useLeaveGuard` (src/lib/useLeaveGuard.ts): pindah lewat link, Back, atau refresh meminta konfirmasi selama kuis berjalan.
 - Tur: `TOUR_STEPS` (tur aplikasi, 8 langkah, rekaman public/voice/tur-N.mp3) dan `LAB_TOUR_STEPS` (tur Lab, 5 langkah, suara perangkat). Komponen src/components/Tour.tsx; sasaran ditandai atribut `data-tour`.
 
