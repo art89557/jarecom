@@ -24,7 +24,7 @@
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres_%2B_Auth-3FCF8E?logo=supabase&logoColor=white" />
-  <img alt="Tes" src="https://img.shields.io/badge/tes-34_lulus-0F7B55" />
+  <img alt="Tes" src="https://img.shields.io/badge/tes-42_lulus-0F7B55" />
   <img alt="Aksesibilitas" src="https://img.shields.io/badge/aksesibilitas-WCAG_AA-1B46D1" />
 </p>
 
@@ -65,7 +65,7 @@ Aplikasi dirancang untuk persona **Budi**, mahasiswa Informatika semester awal y
 | Menu | Isi |
 | --- | --- |
 | **Beranda** | Kartu *Lanjutkan belajar*, rekomendasi, dan peta 11 level. Netty, maskot Jar'ecom, menyapa dan bereaksi. |
-| **Materi** | Jalur sub-topik bergaya gim per level, cek pemahaman di setiap sub-topik, diagram untuk topik visual, dan peti fakta jaringan. |
+| **Materi** | Jalur sub-topik bergaya gim per level, cek pemahaman di setiap sub-topik, *Penjelasan lengkap* (cara kerja, analogi, contoh, istilah) dan contoh soal bertahap, diagram untuk topik visual, dan peti fakta jaringan. |
 | **Kuis** | 10 soal per level, lulus dengan skor 70. Jawaban diperiksa server dan jawaban pertama langsung terkunci. |
 | **Lab** | Tab **Rakit**: 12 misi bergaya Packet Tracer (topologi, kabel, hub vs switch, IP, subnet, router, troubleshooting, proyek kantor). Tab **Simulasi**: 5 gambar interaktif (kabel, OSI vs TCP/IP, hub/switch/router, IP biner, kalkulator subnet). |
 | **Progres** | XP, cincin persentase, peta panas 11 level, lencana, dan riwayat XP. |
@@ -75,10 +75,11 @@ Aplikasi dirancang untuk persona **Budi**, mahasiswa Informatika semester awal y
 
 - **Tur panduan** 8 langkah saat pertama masuk, dan **tur Lab** 5 langkah saat pertama membuka misi. Bisa didengarkan dan diulang.
 - **Alat Lab muncul bertahap**: kabel manual dari Misi 7, Hub dan mode Simulation dari Misi 8, Router dari Misi 10. Tombol *Semua alat* tetap tersedia.
-- **Progres tidak hilang**: materi melanjutkan dari sub-topik terakhir, pekerjaan Lab tersimpan otomatis per misi, dan keluar di tengah kuis selalu ditanya dulu.
+- **Progres tidak hilang**: materi melanjutkan dari sub-topik terakhir, pekerjaan Lab tersimpan otomatis per misi, misi yang selesai tersimpan di akun, dan keluar di tengah kuis selalu ditanya dulu.
+- **Tombol kembali mengingat asal**: dari Materi ke Simulasi lalu kembali, pengguna mendarat lagi di sub-topik yang sama. Bar atas selalu menampilkan judul halaman.
 - **Undo dan Ctrl+Z** di Lab, konfirmasi sebelum Reset dan keluar kuis.
 - **Mode gelap**, tiga ukuran teks, mode kurangi animasi, dan *Netty diam*.
-- **PWA**: bisa dipasang seperti aplikasi biasa dan dibuka saat koneksi putus.
+- **PWA**: bisa dipasang seperti aplikasi biasa dan dibuka saat koneksi putus. Saat ada versi baru, muncul kartu *Versi baru tersedia* dan pengguna memilih kapan memuat ulang.
 - **Aksesibilitas**: diaudit dengan axe-core di 17 halaman dalam mode terang dan gelap (0 pelanggaran), area sentuh minimal 44 px.
 
 ## Tampilan
@@ -146,7 +147,7 @@ Logo Jar'ecom, maskot Netty, ikon, dan suara efek dibuat oleh tim. Sumber materi
 | Build dan PWA | Vite 8, vite-plugin-pwa 2 (Workbox), font self-hosted (@fontsource) |
 | Data dan akun | Supabase: Auth email + kata sandi, Postgres dengan RLS dan fungsi RPC |
 | Suara | Howler.js, suara efek orisinal (`tools/gen-sfx.py`), suara panduan dari rekaman atau suara perangkat |
-| Mutu | Vitest (34 tes), CI GitHub Actions, axe-core, Lighthouse |
+| Mutu | Vitest (42 tes), CI GitHub Actions, axe-core, Lighthouse |
 | Hosting | Vercel (setiap push ke `main` = deploy produksi) |
 
 ```mermaid
@@ -176,7 +177,7 @@ npm run dev        # http://localhost:5173
 | Perintah | Fungsi |
 | --- | --- |
 | `npm run dev` | Server pengembangan |
-| `npm test` | 34 tes aturan XP, unlock, dan logika Lab |
+| `npm test` | 42 tes aturan XP, unlock, isi materi, tombol kembali, dan logika Lab |
 | `npm run build` | Build produksi + service worker PWA ke `dist/` |
 | `npm run preview` | Mencoba hasil build di http://localhost:4173 |
 | `npm run seed:sql` | Membuat ulang `supabase/seed.sql` dari `src/content/level-N.json` |
@@ -222,9 +223,9 @@ Aturan kerja untuk pengembang dan Claude Code ada di [`CLAUDE.md`](CLAUDE.md).
 <summary><b>Catatan pengembangan</b></summary>
 
 - Lencana, status node jalur, status kuis, dan warna peta panas diturunkan dari progres (`badgeState`, `nodeState`, `quizStatus`, `heatState` di `engine.ts`), tidak disimpan. Yang disimpan tambahan hanya skor terbaik (`best`) dan riwayat XP (`events`).
-- Posisi baca materi tersimpan di perangkat dan disinkronkan ke server (`save_position`). Pekerjaan Lab tersimpan di perangkat saja.
+- Posisi baca materi tersimpan di perangkat dan disinkronkan ke server (`save_position`). Pekerjaan Lab yang sedang dikerjakan tersimpan di perangkat; misi yang selesai disimpan ke akun (`complete_lab`, tabel `lab_progress`) dan digabung saat masuk.
 - Suara panduan: taruh rekaman `public/voice/tur-1.mp3` sampai `tur-8.mp3`. Jika tidak ada, aplikasi memakai suara bahasa Indonesia bawaan perangkat. Tur Lab memakai suara perangkat.
-- Level 2, 3, 9, dan 10 isinya perlu dicocokkan dengan slide asli (lihat `sumber` di tiap JSON).
+- Level 2 dan 3 isinya perlu dicocokkan dengan slide asli (lihat `sumber` di tiap JSON).
 </details>
 
 ---
