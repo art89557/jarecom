@@ -1,7 +1,7 @@
 {
  "level": 7,
  "judul": "Subnetting",
- "sumber": "P-07 Subnetting.pptx (Drive). Contoh perhitungan memakai angka dari slide; angka host untuk /12 dikoreksi menjadi 2^20 - 2.",
+ "sumber": "P-07 Subnetting.pptx (Drive). Contoh perhitungan memakai angka dari slide; angka host untuk /12 dikoreksi menjadi 2^20 - 2. Gambar slide (analogi Jl. Gatot Subroto, tabel subnet) sudah dibaca. Contoh soal tambahan disusun tim, perlu diperiksa dosen.",
  "subtopik": [
   {
    "id": 1,
@@ -22,6 +22,29 @@
     ],
     "benar": 1,
     "penjelasan": "Bit host dipinjam menjadi bit jaringan."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Bayangkan sebuah jaringan kelas C dengan 254 host dalam satu jaringan. Semua broadcast diterima 254 perangkat sekaligus, sehingga jaringan mudah padat. Dengan subnetting, jaringan itu dipecah menjadi beberapa subnet kecil yang masing-masing punya network address, host, dan broadcast sendiri.",
+     "Caranya dengan mengorbankan sebagian bit Host ID untuk dijadikan Subnet ID. Struktur alamat berubah dari NetID + HostID menjadi NetID + SubnetID + HostID. Makin banyak bit yang dipinjam, makin banyak subnet, tetapi makin sedikit host per subnet.",
+     "Alasan memakai subnetting: alokasi IP yang terbatas lebih efisien, performa lebih baik karena jumlah host per jaringan dibatasi, teknologi yang berbeda di satu organisasi bisa dipisah, dan departemen yang butuh keamanan khusus bisa diisolasi."
+    ],
+    "analogi": "Dari slide: Jl. Gatot Subroto berisi rumah nomor 1 sampai 8, dan Ketua RT mengumumkan kabar ke semua rumah. Saat rumah makin banyak, dibuatlah gang-gang, masing-masing dengan nomor rumah dan Ketua RT sendiri. Nama jalan = network address, nomor rumah = host address, Ketua RT = broadcast address, dan setiap gang = satu subnet.",
+    "contoh": "Kantor membagi jaringan menjadi subnet HR, Keuangan, dan IT; router rumah membuat jaringan tamu (Guest WiFi) yang terpisah dari jaringan utama.",
+    "istilah": [
+     {
+      "istilah": "Subnet ID",
+      "arti": "bit host yang dipinjam untuk menandai subnet"
+     },
+     {
+      "istilah": "Segmentasi",
+      "arti": "pemisahan jaringan menjadi bagian-bagian"
+     },
+     {
+      "istilah": "Broadcast domain",
+      "arti": "wilayah yang menerima broadcast yang sama"
+     }
+    ]
    }
   },
   {
@@ -42,6 +65,39 @@
     ],
     "benar": 2,
     "penjelasan": "Dua alamat dipakai untuk network dan broadcast."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Ada empat hal yang dihitung dalam subnetting: jumlah subnet, jumlah host per subnet, blok subnet, dan alamat host serta broadcast yang valid.",
+     "Jumlah subnet = 2 pangkat x, dengan x adalah banyak bit 1 pada oktet yang dipinjam (untuk kelas C, oktet terakhir netmask). Jumlah host per subnet = 2 pangkat y dikurangi 2, dengan y adalah banyak bit 0 (bit host). Blok subnet = 256 dikurangi nilai oktet netmask yang dipinjam; subnet berikutnya didapat dengan menambahkan blok itu terus-menerus.",
+     "Di setiap blok, alamat pertama adalah network address, alamat terakhir adalah broadcast address, dan alamat di antaranya adalah host yang valid."
+    ],
+    "analogi": "Blok subnet seperti panjang setiap kavling tanah: kalau setiap kavling 32 meter, maka kavling dimulai di meter 0, 32, 64, dan seterusnya.",
+    "istilah": [
+     {
+      "istilah": "Blok subnet",
+      "arti": "selisih antara network address satu subnet dengan subnet berikutnya"
+     },
+     {
+      "istilah": "Host valid",
+      "arti": "alamat yang boleh dipasang ke perangkat"
+     },
+     {
+      "istilah": "Bit pinjaman",
+      "arti": "bit host yang dijadikan bit subnet"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Hitung subnetting untuk jaringan 192.168.1.0/27.",
+    "langkah": [
+     "/27 berarti oktet terakhir netmask berisi 3 bit 1: 11100000 = 224, jadi netmask 255.255.255.224.",
+     "Jumlah subnet = 2 pangkat 3 = 8.",
+     "Bit host = 5, jadi host per subnet = 2 pangkat 5 - 2 = 30.",
+     "Blok subnet = 256 - 224 = 32, sehingga subnet dimulai di 0, 32, 64, 96, 128, 160, 192, 224.",
+     "Subnet pertama: network 192.168.1.0, host 192.168.1.1 sampai 192.168.1.30, broadcast 192.168.1.31."
+    ],
+    "jawaban": "8 subnet, masing-masing 30 host, blok 32. Subnet pertama 192.168.1.0 sampai 192.168.1.31."
    }
   },
   {
@@ -62,6 +118,39 @@
     ],
     "benar": 0,
     "penjelasan": "2^6 - 2 = 62."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Pada /24 (255.255.255.0) tidak ada bit yang dipinjam: hanya 1 jaringan dengan 254 host, dari 192.168.1.1 sampai 192.168.1.254, broadcast 192.168.1.255.",
+     "Pada /25 (255.255.255.128), 1 bit dipinjam: 2 subnet dengan blok 128. Subnet pertama 192.168.1.0 sampai .127, subnet kedua 192.168.1.128 sampai .255, masing-masing 126 host.",
+     "Pada /26 (255.255.255.192), 2 bit dipinjam: 4 subnet dengan blok 64, yaitu 192.168.1.0, .64, .128, dan .192. Subnet pertama: host .1 sampai .62, broadcast .63; subnet terakhir: host .193 sampai .254, broadcast .255. Polanya: setiap tambahan 1 bit prefix menggandakan jumlah subnet dan kira-kira membagi dua jumlah host."
+    ],
+    "analogi": "Seperti memotong pizza: dipotong 2 dapat 2 bagian besar (/25), dipotong 4 dapat 4 bagian lebih kecil (/26). Total pizzanya sama, hanya pembagiannya yang berubah.",
+    "istilah": [
+     {
+      "istilah": "/25",
+      "arti": "255.255.255.128, 2 subnet x 126 host"
+     },
+     {
+      "istilah": "/26",
+      "arti": "255.255.255.192, 4 subnet x 62 host"
+     },
+     {
+      "istilah": "Pola blok",
+      "arti": "256 dibagi jumlah subnet"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "IP 192.168.1.138/26 berada di subnet mana? Tentukan network, rentang host, dan broadcast-nya.",
+    "langkah": [
+     "/26 punya blok 64, jadi subnet dimulai di 0, 64, 128, 192.",
+     "Cari blok yang memuat 138: 128 <= 138 < 192, jadi subnetnya dimulai di 128.",
+     "Network address = 192.168.1.128.",
+     "Broadcast = satu angka sebelum subnet berikutnya (192): 192.168.1.191.",
+     "Host valid = di antara keduanya: 192.168.1.129 sampai 192.168.1.190."
+    ],
+    "jawaban": "Network 192.168.1.128, host 192.168.1.129 sampai 192.168.1.190, broadcast 192.168.1.191."
    }
   },
   {
@@ -82,6 +171,39 @@
     ],
     "benar": 1,
     "penjelasan": "Ada tiga bit 1 tambahan sehingga 2^3 = 8."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Cara menghitung untuk kelas B dan A sama dengan kelas C; bedanya, oktet yang dipinjam bukan oktet terakhir. Pada 175.1.0.0/19 (kelas B), netmask 255.255.224.0: oktet ketiga berisi 3 bit pinjaman, jadi 2 pangkat 3 = 8 subnet, blok 256 - 224 = 32 di oktet ketiga, dan sisa 13 bit host memberi 2 pangkat 13 - 2 = 8.190 host per subnet.",
+     "Subnetnya 175.1.0.0, 175.1.32.0, 175.1.64.0, dan seterusnya sampai 175.1.224.0. Subnet pertama: host pertama 175.1.0.1, host terakhir 175.1.31.254, broadcast 175.1.31.255. Saat oktet terakhir mencapai 255, oktet ketiga maju satu (175.1.0.255 lalu 175.1.1.0).",
+     "Pada 72.0.0.0/12 (kelas A), netmask 255.240.0.0: oktet kedua berisi 4 bit pinjaman, jadi 16 subnet dengan blok 16 (72.0.0.0, 72.16.0.0, ..., 72.240.0.0), dan 20 bit host memberi 2 pangkat 20 - 2 = 1.048.574 host per subnet. Subnet pertama: 72.0.0.1 sampai 72.15.255.254, broadcast 72.15.255.255."
+    ],
+    "analogi": "Seperti alamat rumah yang punya RT, RW, dan kelurahan: makin besar kelasnya, makin tinggi tingkat wilayah yang dibagi.",
+    "istilah": [
+     {
+      "istilah": "Oktet pinjaman",
+      "arti": "oktet netmask yang nilainya bukan 255 dan bukan 0"
+     },
+     {
+      "istilah": "8.190",
+      "arti": "jumlah host per subnet /19"
+     },
+     {
+      "istilah": "1.048.574",
+      "arti": "jumlah host per subnet /12"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Tentukan subnet kedua dari 175.1.0.0/19 beserta rentang host dan broadcast-nya.",
+    "langkah": [
+     "Netmask /19 = 255.255.224.0, oktet pinjaman adalah oktet ketiga (224).",
+     "Blok = 256 - 224 = 32 di oktet ketiga, jadi subnet: 175.1.0.0, 175.1.32.0, 175.1.64.0, ...",
+     "Subnet kedua = 175.1.32.0; subnet berikutnya 175.1.64.0.",
+     "Broadcast = satu alamat sebelum 175.1.64.0, yaitu 175.1.63.255.",
+     "Host valid = 175.1.32.1 sampai 175.1.63.254."
+    ],
+    "jawaban": "Network 175.1.32.0, host 175.1.32.1 sampai 175.1.63.254, broadcast 175.1.63.255 (sesuai tabel di slide)."
    }
   }
  ],

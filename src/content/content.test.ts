@@ -29,8 +29,8 @@ describe('konten materi', () => {
     }
   })
 
-  it('Level 1 sampai 3 sudah punya penjelasan lengkap di semua sub-topik', () => {
-    for (const l of LEVELS.filter((x) => x.level <= 3)) {
+  it('Level 1 sampai 7 sudah punya penjelasan lengkap di semua sub-topik', () => {
+    for (const l of LEVELS.filter((x) => x.level <= 7)) {
       for (const s of l.subtopik) expect(s.lengkap, `Level ${l.level} sub-topik ${s.id}`).toBeDefined()
     }
   })

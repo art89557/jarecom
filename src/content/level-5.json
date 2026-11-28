@@ -1,7 +1,7 @@
 {
  "level": 5,
  "judul": "Physical Layer dan Data Analog & Digital",
- "sumber": "P-05 Physical Layer dan Data Analog & Digital.pptx (Drive)",
+ "sumber": "P-05 Physical Layer dan Data Analog & Digital.pptx (Drive). Penjelasan lengkap disusun dari teks slide; contoh soal, analogi, dan kecepatan kabel modern ditambahkan tim, perlu diperiksa dosen.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,29 @@
     ],
     "benar": 2,
     "penjelasan": "Physical layer mentransmisikan deretan bit lewat saluran fisik."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Physical layer adalah lapisan paling bawah: ia tidak mengenal alamat atau isi pesan, hanya deretan bit 0 dan 1. Tugasnya mengubah bit menjadi sinyal yang bisa merambat di media, lalu mengembalikannya menjadi bit di sisi penerima.",
+     "Yang diatur di lapisan ini antara lain jenis media transmisi (kabel tembaga, serat optik, atau udara), metode pensinyalan (misalnya tegangan tinggi berarti 1 dan rendah berarti 0), sinkronisasi bit agar pengirim dan penerima membaca dengan irama yang sama, serta bentuk kabel dan konektornya.",
+     "Tiga fungsi utamanya menurut slide: proses encoding (mengubah bit menjadi sinyal), mengelola pengiriman data di saluran fisik, dan menjalankan proses transmisi."
+    ],
+    "analogi": "Physical layer seperti sistem kode Morse: yang dikirim hanya bunyi panjang dan pendek. Pengirim dan penerima harus sepakat tentang arti bunyi dan kecepatannya, tanpa perlu tahu isi pesannya.",
+    "contoh": "Lampu indikator di port LAN yang menyala dan berkedip menunjukkan physical layer bekerja: kabel tersambung dan sinyal mengalir.",
+    "istilah": [
+     {
+      "istilah": "Bit",
+      "arti": "satuan data 0 atau 1"
+     },
+     {
+      "istilah": "Encoding",
+      "arti": "mengubah bit menjadi sinyal"
+     },
+     {
+      "istilah": "Sinkronisasi",
+      "arti": "penyamaan irama baca antara pengirim dan penerima"
+     }
+    ]
    }
   },
   {
@@ -41,6 +64,29 @@
     ],
     "benar": 0,
     "penjelasan": "UTP paling umum untuk LAN dengan jarak maksimal 100 meter."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "UTP (Unshielded Twisted Pair) berisi delapan kabel tembaga yang dipilin berpasangan. Pilinan itu mengurangi gangguan listrik dari luar. UTP paling banyak dipakai di LAN, dengan panjang maksimal 100 meter per sambungan. Slide menyebut kecepatan 10 sampai 100 Mbps; kabel UTP modern seperti Cat5e dan Cat6 sudah mendukung 1 Gbps atau lebih.",
+     "Coaxial memiliki satu inti tembaga di tengah yang dikelilingi pelindung anyaman logam, sama seperti kabel antena televisi. Jangkauannya bisa melebihi 500 meter, tetapi kabelnya lebih tebal dan kaku. Kini lebih banyak dipakai untuk TV kabel dan CCTV.",
+     "Fiber optik mengirim data sebagai cahaya lewat serat kaca. Karena bukan listrik, ia kebal gangguan elektromagnetik (noise), jauh lebih cepat, dan menjangkau lebih dari 3 km, bahkan puluhan kilometer untuk jenis single-mode. Kekurangannya, harga dan pemasangannya lebih mahal dan seratnya mudah patah jika ditekuk tajam."
+    ],
+    "analogi": "UTP seperti jalan kampung yang murah dan ada di mana-mana, coaxial seperti jalan provinsi yang lebih kokoh, dan fiber optik seperti jalan tol layang: sangat cepat dan bebas macet, tetapi mahal membangunnya.",
+    "contoh": "Kabel dari switch ke PC di lab komputer biasanya UTP. Internet rumah berbasis fiber (FTTH) memakai serat optik sampai ke modem di rumah.",
+    "istilah": [
+     {
+      "istilah": "UTP",
+      "arti": "kabel tembaga berpilin tanpa pelindung"
+     },
+     {
+      "istilah": "Noise",
+      "arti": "gangguan sinyal dari listrik atau gelombang lain"
+     },
+     {
+      "istilah": "Single-mode",
+      "arti": "serat optik untuk jarak sangat jauh"
+     }
+    ]
    }
   },
   {
@@ -63,6 +109,29 @@
     ],
     "benar": 1,
     "penjelasan": "Switch lebih selektif dalam menentukan penerima data."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "NIC (Network Interface Card) atau LAN card adalah kartu jaringan di komputer. Ia mengubah data dari komputer menjadi sinyal di kabel dan sebaliknya, serta memilih frame yang memang ditujukan untuknya.",
+     "Hub adalah perangkat pusat pada topologi bintang yang meneruskan data ke semua port sekaligus, sehingga semua komputer menerima walau bukan tujuannya. Switch bentuknya mirip, tetapi lebih selektif: switch mengenali alamat setiap perangkat dan hanya mengirim data ke port tujuan, sehingga jaringan lebih lega. Repeater menguatkan kembali sinyal yang melemah agar jangkauan bertambah, tanpa perlu server baru.",
+     "Konektor menyambungkan kabel ke perangkat: BNC untuk kabel coaxial (juga dipakai di radio, TV, dan alat uji), RJ45 untuk kabel UTP ke port LAN (RJ11 dan RJ14 untuk telepon), dan konektor fiber seperti FC yang memakai ulir agar sambungan cahaya presisi."
+    ],
+    "analogi": "Hub seperti pengeras suara di aula: semua orang mendengar pengumuman. Switch seperti resepsionis yang mengantar surat langsung ke meja penerimanya.",
+    "contoh": "Ujung kabel LAN yang dicolok ke laptop atau router adalah konektor RJ45. Kabel antena TV di rumah memakai konektor sejenis coaxial.",
+    "istilah": [
+     {
+      "istilah": "NIC",
+      "arti": "kartu jaringan pada komputer"
+     },
+     {
+      "istilah": "Repeater",
+      "arti": "penguat ulang sinyal"
+     },
+     {
+      "istilah": "RJ45",
+      "arti": "konektor kabel UTP untuk port LAN"
+     }
+    ]
    }
   },
   {
@@ -84,6 +153,29 @@
     ],
     "benar": 2,
     "penjelasan": "Inframerah dipakai untuk komunikasi jarak dekat."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Transmisi nirkabel mengirim data lewat udara memakai gelombang elektromagnetik atau sinar, jadi tidak perlu kabel. Jenisnya dibedakan oleh frekuensi dan jangkauan.",
+     "Gelombang mikro (microwave) memakai frekuensi tinggi dalam satuan gigahertz (kawasan UHF, SHF, EHF). Biasanya dipancarkan lurus dari antena ke antena yang saling terlihat, misalnya antara menara. Satelit menerima sinyal dari stasiun bumi lalu meneruskannya ke stasiun bumi lain, sehingga bisa menjangkau wilayah yang sangat luas termasuk daerah terpencil, tetapi jeda waktunya lebih besar. Gelombang radio dipakai untuk mengirim suara maupun data dan bisa menembus dinding, seperti Wi-Fi dan radio siaran. Inframerah hanya untuk jarak dekat dan harus searah, sekitar 4 Mbps, misalnya remote TV.",
+     "Kelebihan nirkabel adalah praktis dan mudah dipindah; kekurangannya rentan gangguan cuaca, tembok, dan penyadapan jika tidak diamankan."
+    ],
+    "analogi": "Gelombang radio seperti suara yang bisa terdengar dari balik tembok, sedangkan inframerah seperti senter: harus diarahkan langsung ke penerima.",
+    "contoh": "Internet di pulau terpencil sering memakai satelit; menara BTS operator saling terhubung dengan gelombang mikro; remote AC memakai inframerah.",
+    "istilah": [
+     {
+      "istilah": "Gigahertz (GHz)",
+      "arti": "satuan frekuensi, satu miliar getaran per detik"
+     },
+     {
+      "istilah": "Line of sight",
+      "arti": "antena pengirim dan penerima harus saling terlihat"
+     },
+     {
+      "istilah": "Stasiun bumi",
+      "arti": "pemancar dan penerima sinyal satelit di darat"
+     }
+    ]
    }
   },
   {
@@ -103,6 +195,38 @@
     ],
     "benar": 0,
     "penjelasan": "1 byte = 8 bit."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Data adalah fakta yang terekam. Data analog berubah terus-menerus, misalnya rekaman suara; data digital bernilai terpisah-pisah (diskrit), misalnya isi SSD dan RAM. Agar bisa dikirim, data diubah menjadi sinyal oleh encoder. Sinyal analog contohnya sinyal telepon, TV, dan radio; sinyal digital hanya punya beberapa nilai tetap.",
+     "Data rate adalah jumlah data yang benar-benar dikirim per detik, dalam bit per detik (bps). Perhatikan perbedaan bit dan byte: 1 byte = 8 bit. Kecepatan internet ditulis dalam Mbps (megabit), sedangkan ukuran file biasanya dalam MB (megabyte).",
+     "Bandwidth adalah jumlah data maksimum yang bisa lewat sebuah koneksi per satuan waktu, juga dalam bps. Spectrum adalah rentang frekuensi dalam sinyal: absolute bandwidth adalah lebar seluruh spectrum, sedangkan effective bandwidth adalah pita sempit yang memuat sebagian besar energi sinyal."
+    ],
+    "analogi": "Bandwidth seperti lebar pipa air, data rate seperti banyaknya air yang benar-benar mengalir. Pipa lebar belum tentu dialiri air penuh.",
+    "istilah": [
+     {
+      "istilah": "bps",
+      "arti": "bit per detik, satuan kecepatan data"
+     },
+     {
+      "istilah": "Byte",
+      "arti": "8 bit"
+     },
+     {
+      "istilah": "Bandwidth",
+      "arti": "kapasitas maksimum sebuah koneksi"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Berapa lama mengunduh file 10 MB dengan koneksi 20 Mbps (anggap kecepatannya penuh dan stabil)?",
+    "langkah": [
+     "Samakan satuan. File dalam megabyte (MB), kecepatan dalam megabit per detik (Mbps). 1 byte = 8 bit.",
+     "Ubah ukuran file ke megabit: 10 MB x 8 = 80 Mb.",
+     "Waktu = ukuran / kecepatan = 80 Mb / 20 Mbps.",
+     "80 / 20 = 4."
+    ],
+    "jawaban": "Sekitar 4 detik. Kesalahan umum: langsung membagi 10 / 20 = 0,5 detik karena lupa mengubah byte ke bit."
    }
   },
   {
@@ -124,6 +248,38 @@
     ],
     "benar": 1,
     "penjelasan": "PCM terdiri dari sampling, quantization, dan encoding."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Transmisi analog membawa data dengan gelombang pembawa (carrier wave) yang salah satu sifatnya diubah: amplitudo (tinggi gelombang), frekuensi (rapat gelombang), atau fasa (posisi gelombang). Agar data digital bisa lewat saluran analog seperti jalur telepon, dipakai modem (modulator-demodulator) yang mengubah bit menjadi gelombang dan sebaliknya.",
+     "Untuk transmisi digital, data digital diubah menjadi sinyal digital dengan line coding. Unipolar memakai satu arah tegangan (misalnya 1 = tegangan positif, 0 = nol). Polar memakai tegangan positif dan negatif. Bipolar memakai tiga tingkat: 0 = nol, sedangkan 1 bergantian positif dan negatif. Block coding (notasi mB/nB, misalnya 4B/5B) mengganti setiap blok m bit dengan n bit yang lebih panjang untuk membantu mendeteksi kesalahan, melalui tiga langkah: division, substitution, combination.",
+     "Data analog diubah ke digital dengan PCM (Pulse Code Modulation): sampling (mengambil nilai sinyal setiap selang waktu), quantization (membulatkan nilai ke tingkat tertentu), dan encoding (mengubah tiap nilai menjadi bilangan biner). Menurut teorema Nyquist, laju sampling minimal dua kali frekuensi tertinggi sinyal. Bit lalu dikirim secara paralel (banyak bit sekaligus di banyak jalur) atau serial (satu per satu lewat satu jalur)."
+    ],
+    "analogi": "Sampling seperti mengambil foto beruntun dari orang yang sedang berlari: makin rapat fotonya, makin mirip gerakan aslinya. Kalau terlalu jarang, gerakannya terlihat patah-patah.",
+    "contoh": "Suara di panggilan telepon dibatasi sekitar 4 kHz, jadi disampling 8.000 kali per detik. USB dan kabel LAN mengirim bit secara serial.",
+    "istilah": [
+     {
+      "istilah": "Modem",
+      "arti": "alat pengubah data digital ke sinyal analog dan sebaliknya"
+     },
+     {
+      "istilah": "PCM",
+      "arti": "cara mengubah sinyal analog menjadi digital"
+     },
+     {
+      "istilah": "Teorema Nyquist",
+      "arti": "laju sampling minimal 2 kali frekuensi tertinggi"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Sinyal suara memiliki frekuensi tertinggi 4 kHz. Berapa laju sampling minimal agar bisa diubah ke digital tanpa kehilangan informasi?",
+    "langkah": [
+     "Gunakan teorema Nyquist: laju sampling minimal = 2 x frekuensi tertinggi.",
+     "Frekuensi tertinggi = 4 kHz = 4.000 Hz.",
+     "2 x 4.000 = 8.000."
+    ],
+    "jawaban": "Minimal 8.000 sampel per detik (8 kHz)."
    }
   }
  ],
