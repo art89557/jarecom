@@ -25,7 +25,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/beranda/, 'Beranda'], [/^\/materi\/\d+\/selesai/, 'Materi selesai'], [/^\/materi\/\d+/, 'Materi'], [/^\/materi/, 'Materi'],
   [/^\/kuis\/\d+\/hasil/, 'Hasil kuis'], [/^\/kuis\/\d+/, 'Soal kuis'], [/^\/kuis/, 'Kuis'],
   [/^\/progres\/lencana/, 'Progres: lencana'], [/^\/progres\/riwayat/, 'Progres: riwayat XP'], [/^\/progres/, 'Progres'],
-  [/^\/lab\/\d+/, 'Lab: misi'], [/^\/lab/, 'Lab: rakit'], [/^\/simulasi/, 'Lab: simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
+  [/^\/lab\/\d+/, 'Misi lab'], [/^\/lab/, 'Lab: rakit'], [/^\/simulasi\/./, 'Simulasi'], [/^\/simulasi/, 'Lab: simulasi'], [/^\/kredit/, 'Kredit'], [/^\/bantuan/, 'Bantuan'], [/^\/profil/, 'Profil']
 ]
 
 /** Pembungkus ikon SVG seragam untuk menu. */
