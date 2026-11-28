@@ -68,7 +68,7 @@ export const VERSI = '1.0.0'
 
 /** Riwayat perubahan, terbaru di atas. */
 export const CHANGELOG: { tanggal: string; isi: string }[] = [
-  { tanggal: '28 Nov 2026', isi: 'Semua 11 level kini punya Penjelasan lengkap; Level 8 sampai 11 (Routing, VPN, Manajemen Jaringan, Keamanan) ditambah contoh soal RIP dan RSA. Judul halaman daftar di menu Lab kini Lab: rakit dan Lab: simulasi.' },
+  { tanggal: '28 Nov 2026', isi: 'Semua 11 level kini punya Penjelasan lengkap; Level 8 sampai 11 (Routing, VPN, Manajemen Jaringan, Keamanan) ditambah contoh soal RIP dan RSA. Bar atas kini selalu menampilkan judul bagian (misalnya Lab: Rakit, Lab: Simulasi, Progres: Ringkasan).' },
   { tanggal: '28 Nov 2026', isi: 'Penjelasan lengkap dan contoh soal bertahap kini juga ada di Level 4 sampai 7 (OSI dan TCP/IP, Physical Layer, Netmask, Subnetting).' },
   { tanggal: '28 Nov 2026', isi: 'Materi Level 1 sampai 3 kini punya Penjelasan lengkap (cara kerja, analogi, contoh nyata, istilah penting) dan contoh soal langkah demi langkah, menindaklanjuti masukan bahwa penjelasan materi terlalu singkat. Level 3 mendapat sub-topik baru Klasifikasi jaringan komputer.' },
   { tanggal: '28 Nov 2026', isi: 'Tombol kembali kini mengingat asal: dari Simulasi atau Lab bisa kembali ke sub-topik materi atau Beranda yang tadi dibuka. Sub-topik di peta Materi membuka sub-topik yang dipilih.' },
