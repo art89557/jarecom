@@ -1,7 +1,7 @@
 {
  "level": 9,
  "judul": "VPN (Virtual Private Network)",
- "sumber": "P-09 VPN (Virtual Privat Network).ppt (Drive). File .ppt tidak bisa dibaca di sini, jadi seluruh isi Level ini disusun dari pengetahuan umum dan perlu dicocokkan dengan slide asli.",
+ "sumber": "P-09 VPN (Virtual Privat Network).ppt (Drive). File .ppt kini sudah dikonversi dan dibaca: pengertian, fungsi utama, jenis, tunneling dan enkripsi, PPTP, L2TP, IPSec, kelebihan dan kekurangan. Uraian ringkas lama memuat sebagian pengetahuan umum (misalnya OpenVPN dan WireGuard) yang tidak ada di slide.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,29 @@
     ],
     "benar": 0,
     "penjelasan": "VPN membangun terowongan terenkripsi di atas jaringan publik."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Perusahaan sering perlu menghubungkan kantor cabang atau karyawan yang bekerja dari luar ke jaringan kantor. Solusi lama adalah menyewa jalur khusus (leased line) yang aman tetapi mahal, apalagi jika jaringan makin besar. VPN menawarkan jalan lain: membangun jaringan privat di atas jaringan publik seperti internet.",
+     "VPN memadukan dua teknologi. Tunneling membuat sambungan titik ke titik (point-to-point) melewati jaringan publik, tanpa terpengaruh paket lain yang berseliweran. Enkripsi menyandikan data di pangkal tunnel dan membukanya di ujung, dan hanya pihak yang punya kunci dekripsi yang bisa membacanya.",
+     "Tiga fungsi utama VPN: confidentiality (kerahasiaan, karena data dienkripsi), data integrity (keutuhan data dari pengirim sampai tujuan), dan origin authentication (memastikan sumber pengirim data benar). Pengguna yang tersambung mendapat hak dan pengaturan seperti berada di dalam LAN kantor."
+    ],
+    "analogi": "VPN seperti mobil lapis baja yang berjalan di jalan umum: jalannya dipakai bersama semua orang, tetapi isi mobil tertutup rapat dan hanya penerima yang punya kuncinya.",
+    "contoh": "Karyawan yang bekerja dari rumah tersambung ke VPN kantor untuk membuka aplikasi internal seolah sedang duduk di kantor.",
+    "istilah": [
+     {
+      "istilah": "Tunneling",
+      "arti": "sambungan titik ke titik yang melewati jaringan publik"
+     },
+     {
+      "istilah": "Leased line",
+      "arti": "jalur komunikasi sewaan khusus"
+     },
+     {
+      "istilah": "Enkripsi",
+      "arti": "penyandian data agar tidak bisa dibaca pihak lain"
+     }
+    ]
    }
   },
   {
@@ -40,6 +63,29 @@
     ],
     "benar": 1,
     "penjelasan": "Site-to-site menghubungkan dua jaringan."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Remote access VPN menghubungkan satu pengguna ke jaringan kantor dari mana saja. Menurut slide ada dua model: client initiated, yaitu klien sendiri yang membangun tunnel lewat aplikasi VPN; dan network access server initiated, yaitu pengguna cukup melakukan dial-in ke Network Access Server (NAS) milik ISP, lalu ISP yang membangun tunnel.",
+     "Site-to-site VPN menghubungkan dua jaringan, misalnya kantor pusat dan kantor cabang, lewat router atau firewall di kedua sisi. Pengguna di dalamnya tidak perlu menjalankan aplikasi apa pun karena tunnel dibuat oleh perangkat jaringan.",
+     "Dilihat dari siapa yang memakai, slide membedakan intranet VPN (jalur pribadi ke jaringan lokal organisasi untuk anggotanya) dan ekstranet VPN (fasilitas VPN untuk pihak luar, seperti mitra). Perangkat apa pun yang punya alamat IP dan aplikasi tunnel serta enkripsi bisa dipakai, dari router ke router sampai PC ke VPN concentrator."
+    ],
+    "analogi": "Remote access seperti kartu akses pribadi untuk masuk gedung kantor dari pintu mana saja. Site-to-site seperti jembatan tertutup permanen yang menyambungkan dua gedung kantor.",
+    "contoh": "Bank menghubungkan kantor cabang ke kantor pusat dengan site-to-site VPN; dosen membuka jurnal langganan kampus dari rumah dengan remote access VPN.",
+    "istilah": [
+     {
+      "istilah": "Remote access VPN",
+      "arti": "VPN dari satu pengguna ke jaringan kantor"
+     },
+     {
+      "istilah": "Site-to-site VPN",
+      "arti": "VPN antara dua jaringan"
+     },
+     {
+      "istilah": "VPN concentrator",
+      "arti": "perangkat yang melayani banyak sambungan VPN"
+     }
+    ]
    }
   },
   {
@@ -61,6 +107,28 @@
     ],
     "benar": 2,
     "penjelasan": "IPsec mengenkripsi paket IP."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Protokol tunneling dibedakan menurut lapisannya. Di lapisan 2 (Data Link) ada PPTP, L2TP, dan L2F. Di lapisan 3 (Network) ada IPSec, VTP, dan ATMP.",
+     "PPTP (Point-to-Point Tunneling Protocol) mengamankan transfer data dari remote client ke server perusahaan lewat TCP/IP, dengan tiga komponen: klien PPTP, network access server, dan server PPTP. L2TP memadukan L2F milik Cisco dan PPTP milik Microsoft; komponennya remote client, LAC (di sisi ISP), dan LNS (di sisi jaringan perusahaan). Slide menyebut L2TP memakai UDP port 1702; standar yang umum dipakai adalah UDP port 1701.",
+     "IPSec bekerja dalam tiga cara: network-to-network, host-to-network, dan host-to-host, dengan protokol AH (Authentication Header) dan ESP (Encapsulated Security Payload). IPSec menjadi standar karena memberi confidentiality, integrity, authenticity, dan anti-replay. Dalam praktik modern, PPTP sudah dianggap tidak aman, dan L2TP biasanya dipasangkan dengan IPSec."
+    ],
+    "analogi": "Protokol VPN seperti jenis kendaraan pengangkut: semuanya mengantar barang lewat jalan umum, tetapi kekuatan kuncinya berbeda. PPTP ibarat gembok tua, IPSec ibarat brankas modern.",
+    "istilah": [
+     {
+      "istilah": "IPSec",
+      "arti": "protokol keamanan di lapisan Network"
+     },
+     {
+      "istilah": "L2TP",
+      "arti": "protokol tunneling lapisan 2, biasanya dipakai bersama IPSec"
+     },
+     {
+      "istilah": "Anti-replay",
+      "arti": "mencegah paket lama dikirim ulang oleh penyerang"
+     }
+    ]
    }
   },
   {
@@ -80,6 +148,29 @@
     ],
     "benar": 0,
     "penjelasan": "Enkripsi dan terowongan menambah latensi."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Manfaat VPN menurut slide: akses jarak jauh ke jaringan kantor selama ada internet; keamanan saat memakai internet publik seperti hotspot atau warnet; dan hemat biaya karena memakai jaringan publik yang sudah ada tanpa membangun jaringan pribadi. Faktor yang membuat perusahaan beralih ke VPN: ekonomi, keleluasaan komunikasi, kontrol akses, keamanan, dan pengalamatan virtual.",
+     "Kekurangannya: kualitas koneksi internet tidak bisa diprediksi karena kita \"menumpang\" di jaringan pihak lain, dan perlu perhatian lebih pada keamanan untuk mencegah penyadapan, peretasan, dan kejahatan siber. Enkripsi juga menambah sedikit beban sehingga koneksi bisa terasa lebih lambat.",
+     "Firewall membantu VPN dengan beberapa kemampuan: IP hiding (menyamarkan alamat internal), privilege limitation (membatasi hak tiap pengguna), outside dan inside limitation (membatasi alamat yang boleh diakses ke luar maupun dari luar), serta autentikasi dengan kata sandi terenkripsi."
+    ],
+    "analogi": "VPN seperti menumpang jalan tol milik orang lain: murah dan bisa ke mana saja, tetapi kalau tolnya macet kamu ikut terjebak, dan barangmu tetap harus dikunci rapat.",
+    "contoh": "Saat memakai Wi-Fi gratis di kafe, VPN mencegah orang lain di jaringan yang sama mengintip data yang kamu kirim.",
+    "istilah": [
+     {
+      "istilah": "Hotspot publik",
+      "arti": "Wi-Fi yang bisa dipakai siapa saja"
+     },
+     {
+      "istilah": "IP hiding",
+      "arti": "menyamarkan alamat IP internal"
+     },
+     {
+      "istilah": "Privilege limitation",
+      "arti": "pembatasan hak akses tiap pengguna"
+     }
+    ]
    }
   }
  ],

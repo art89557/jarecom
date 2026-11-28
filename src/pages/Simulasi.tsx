@@ -76,6 +76,16 @@ export function SimPage() {
   return (
     <div className="flex flex-col gap-4">
       <Back to="/simulasi">Simulasi</Back>
+      {/* Jejak lokasi: Simulasi berada di dalam menu Lab, jadi sidebar menyalakan Lab. */}
+      <nav aria-label="Lokasi halaman" className="-my-2 text-sm font-semibold text-ink-soft">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li><Link to="/lab" className="inline-flex min-h-[44px] items-center hover:text-primary hover:underline">Lab</Link></li>
+          <li aria-hidden="true">›</li>
+          <li><Link to="/simulasi" className="inline-flex min-h-[44px] items-center hover:text-primary hover:underline">Simulasi</Link></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" className="text-ink">{s.title}</li>
+        </ol>
+      </nav>
       <h1 className="text-[24px] font-bold tracking-tight md:text-[28px]">{s.title} <span className="ml-1 align-middle text-[14px] font-semibold text-ink-soft">{s.level}</span></h1>
       {body[s.slug]}
       <Recap slug={s.slug} />

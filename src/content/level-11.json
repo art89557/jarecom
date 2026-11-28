@@ -1,7 +1,7 @@
 {
  "level": 11,
  "judul": "Desain Keamanan Jaringan Komputer",
- "sumber": "P-11 Desain Keamanan Jaringan Komputer.pptx (Drive). Isi diambil dari teks slide; contoh angka RSA disederhanakan.",
+ "sumber": "P-11 Desain Keamanan Jaringan Komputer.pptx (Drive). Isi diambil dari teks slide; contoh angka RSA disederhanakan. Contoh soal RSA kecil dan analogi ditambahkan tim, perlu diperiksa dosen.",
  "subtopik": [
   {
    "id": 1,
@@ -21,6 +21,29 @@
     ],
     "benar": 2,
     "penjelasan": "Human security."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Ancaman jaringan makin beragam: hacker dan cracker, virus dan malware, serta serangan dari internet. Tujuan keamanan jaringan adalah memakai sumber daya yang ada untuk mengamankan sistem pada titik-titik yang tepat, sehingga lebih efisien.",
+     "Strategi dasarnya: atur hak akses agar hanya pengguna berwenang yang bisa masuk; pasang lapisan keamanan di tiga tingkat, yaitu network security, host/server security, dan human security (kesadaran pengguna); dan buat satu jalur masuk agar pengawasan terpusat. Kelemahan satu jalur masuk: jika jalur itu berhasil ditembus, penyerang langsung masuk ke sistem, sehingga jalur ini harus dijaga paling ketat.",
+     "Strategi lain di slide adalah keanekaragaman: memakai kombinasi perangkat keras, perangkat lunak, dan strategi keamanan yang berbeda, agar satu celah tidak langsung membuka semuanya."
+    ],
+    "analogi": "Seperti keamanan rumah berlapis: pagar (network), kunci pintu kamar (host), dan penghuni yang tidak sembarangan membukakan pintu untuk orang asing (manusia).",
+    "contoh": "Banyak serangan berhasil bukan karena teknologinya lemah, tetapi karena pengguna tertipu email phishing. Itulah alasan human security menjadi satu lapisan tersendiri.",
+    "istilah": [
+     {
+      "istilah": "Hacker/cracker",
+      "arti": "orang yang membobol sistem; cracker untuk tujuan merusak"
+     },
+     {
+      "istilah": "Malware",
+      "arti": "perangkat lunak jahat seperti virus dan ransomware"
+     },
+     {
+      "istilah": "Phishing",
+      "arti": "penipuan untuk mencuri data lewat pesan palsu"
+     }
+    ]
    }
   },
   {
@@ -40,6 +63,39 @@
     ],
     "benar": 0,
     "penjelasan": "RSA memakai pasangan bilangan prima besar."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Enkripsi mengubah data asli (plaintext) menjadi sandi (ciphertext) memakai kunci, sehingga hanya pemegang kunci yang bisa membukanya. Digital signature (tanda tangan digital) membuktikan siapa pengirim data dan bahwa isinya tidak diubah di tengah jalan. Slide menyebut beberapa algoritma: RSA, MD5, IDEA, SAFER, Skipjack, dan Blowfish.",
+     "RSA memakai sepasang kunci: kunci publik untuk mengenkripsi dan kunci privat untuk mendekripsi. Kunci dibuat dari dua bilangan prima p dan q. Mengalikan p dan q itu mudah, tetapi menebak p dan q dari hasil kalinya sangat sulit jika bilangannya ratusan digit, dan di situlah letak keamanannya. Slide memberi ilustrasi p = 673 dan q = 24971, sedangkan implementasi nyata memakai bilangan yang jauh lebih besar, misalnya untuk kunci 2.048-bit.",
+     "Perlu dicatat, MD5 sebenarnya fungsi hash (sidik jari data), bukan enkripsi, dan kini dianggap tidak aman untuk keamanan; penggantinya antara lain SHA-256."
+    ],
+    "analogi": "Kunci publik RSA seperti gembok terbuka yang boleh dibagikan ke siapa saja: siapa pun bisa mengunci kotak, tetapi hanya pemilik kunci (kunci privat) yang bisa membukanya.",
+    "istilah": [
+     {
+      "istilah": "Plaintext/ciphertext",
+      "arti": "data asli dan data tersandi"
+     },
+     {
+      "istilah": "Kunci publik/privat",
+      "arti": "pasangan kunci untuk mengunci dan membuka"
+     },
+     {
+      "istilah": "Hash",
+      "arti": "sidik jari data untuk memeriksa keutuhan"
+     }
+    ]
+   },
+   "contohSoal": {
+    "soal": "Dengan RSA mini p = 5 dan q = 11, kunci publik e = 3, enkripsi pesan m = 2 lalu buktikan bisa dibuka kembali.",
+    "langkah": [
+     "Hitung n = p x q = 5 x 11 = 55.",
+     "Hitung phi = (p - 1) x (q - 1) = 4 x 10 = 40.",
+     "Cari kunci privat d sehingga e x d dibagi 40 bersisa 1: 3 x 27 = 81 = 2 x 40 + 1, jadi d = 27.",
+     "Enkripsi: c = m pangkat e mod n = 2 pangkat 3 mod 55 = 8 mod 55 = 8.",
+     "Dekripsi: m = c pangkat d mod n = 8 pangkat 27 mod 55 = 2, sama dengan pesan asli."
+    ],
+    "jawaban": "Ciphertext c = 8, dan dengan kunci privat d = 27 pesan kembali menjadi 2. Angka sekecil ini hanya untuk latihan; RSA sungguhan memakai bilangan ratusan digit."
    }
   },
   {
@@ -59,6 +115,28 @@
     ],
     "benar": 1,
     "penjelasan": "Penetration testing."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Stub sub-network adalah sub-jaringan yang hanya punya satu jalur keluar-masuk. Strategi ini dipakai untuk mengisolasi bagian jaringan yang paling perlu dilindungi, misalnya server data keuangan, karena semua lalu lintas ke sana harus lewat satu titik yang bisa dijaga ketat.",
+     "Administrator juga harus aktif mencari titik lemah sebelum ditemukan penyerang. Vulnerability assessment adalah proses sistematis untuk mengidentifikasi, mengevaluasi, dan mengklasifikasikan kerentanan, misalnya perangkat lunak yang belum diperbarui atau port yang terbuka tanpa perlu.",
+     "Penetration testing melangkah lebih jauh: tim melakukan simulasi serangan sungguhan (dengan izin) untuk menemukan dan mencoba mengeksploitasi celah. Hasil keduanya dipakai untuk menentukan perbaikan mana yang paling mendesak."
+    ],
+    "analogi": "Vulnerability assessment seperti memeriksa semua jendela dan pintu rumah yang tidak terkunci. Penetration testing seperti menyewa orang tepercaya untuk mencoba benar-benar masuk, agar ketahuan celah mana yang bisa dipakai pencuri.",
+    "istilah": [
+     {
+      "istilah": "Stub sub-network",
+      "arti": "sub-jaringan dengan satu jalur keluar-masuk"
+     },
+     {
+      "istilah": "Vulnerability",
+      "arti": "kerentanan atau celah keamanan"
+     },
+     {
+      "istilah": "Penetration testing",
+      "arti": "simulasi serangan resmi untuk menguji keamanan"
+     }
+    ]
    }
   },
   {
@@ -79,6 +157,28 @@
     ],
     "benar": 2,
     "penjelasan": "Prohibitive menolak secara umum."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Sikap prohibitive berarti \"semua ditolak, kecuali yang diizinkan\". Administrator merinci layanan atau paket yang boleh lewat, dan sisanya otomatis diblok. Keuntungannya keamanan lebih tinggi dan kontrol lebih rinci, karena hanya ada jalan yang memang diizinkan. Kekurangannya pengguna bisa terhambat jika layanan yang mereka butuhkan belum dibuka, dan administrator harus memahami kebutuhan pengguna serta mengonfigurasi aturan dengan teliti.",
+     "Sikap permissive kebalikannya: \"semua diizinkan, kecuali yang dilarang\". Administrator hanya merinci layanan yang ditolak. Cara ini lebih longgar dan nyaman, tetapi dianggap kurang aman karena ancaman baru yang belum ada di daftar larangan bisa lolos.",
+     "Dalam praktik keamanan modern, firewall umumnya memakai sikap prohibitive (default deny): aturan terakhir di daftar adalah \"tolak semua\"."
+    ],
+    "analogi": "Prohibitive seperti acara dengan daftar tamu undangan: yang namanya tidak tercantum tidak boleh masuk. Permissive seperti acara terbuka yang hanya mengusir orang yang ada di daftar hitam.",
+    "istilah": [
+     {
+      "istilah": "Prohibitive",
+      "arti": "menolak secara umum, mengizinkan yang tertentu"
+     },
+     {
+      "istilah": "Permissive",
+      "arti": "menerima secara umum, menolak yang tertentu"
+     },
+     {
+      "istilah": "Default deny",
+      "arti": "aturan bawaan: tolak semua yang tidak diizinkan"
+     }
+    ]
    }
   },
   {
@@ -100,6 +200,28 @@
     ],
     "benar": 0,
     "penjelasan": "Perimeter network atau DMZ."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Firewall adalah komponen atau sekelompok komponen yang mengatur akses antara jaringan internal yang dilindungi dan jaringan eksternal seperti internet, atau antara beberapa bagian jaringan.",
+     "Packet filtering (screening router) meloloskan atau memblok paket berdasarkan IP asal, IP tujuan, protokol (TCP, UDP, ICMP), serta port asal dan tujuan, sesuai kebijakan keamanan. Proxy services adalah program di mesin firewall yang menerima permintaan layanan internet (FTP, Telnet, HTTP), lalu meneruskannya ke tujuan jika diizinkan; karena menjadi perantara penuh, tingkat keamanannya lebih tinggi daripada screening router.",
+     "Bastion host adalah komputer yang sengaja diekspos ke internet sehingga harus dijaga paling ketat: hanya menjalankan layanan penting (misalnya SSH atau RDP untuk akses jarak jauh yang aman), aksesnya memakai autentikasi multi-faktor, dan semua aktivitasnya dicatat. Perimeter network atau DMZ adalah subjaringan terpisah di antara jaringan internal dan eksternal, tempat layanan publik seperti web server diletakkan agar sistem internal tetap terlindungi."
+    ],
+    "analogi": "DMZ seperti ruang tamu kantor: tamu boleh masuk ke ruang tamu (web server), tetapi tidak bisa langsung masuk ke ruang arsip (jaringan internal). Bastion host seperti satpam di pintu depan yang paling terlatih.",
+    "istilah": [
+     {
+      "istilah": "Packet filtering",
+      "arti": "penyaringan paket berdasarkan IP, protokol, dan port"
+     },
+     {
+      "istilah": "Proxy",
+      "arti": "perantara permintaan antara jaringan internal dan internet"
+     },
+     {
+      "istilah": "DMZ",
+      "arti": "zona perantara untuk layanan publik"
+     }
+    ]
    }
   },
   {
@@ -121,6 +243,29 @@
     ],
     "benar": 1,
     "penjelasan": "Aturan (rule-list) menentukan paket diizinkan atau diblok."
+   },
+   "lengkap": {
+    "caraKerja": [
+     "Tidak ada satu susunan firewall yang cocok untuk semua organisasi. Komponen-komponennya dikombinasikan sesuai kebijakan keamanan, misalnya memakai dua atau lebih bastion host, menggabungkan exterior router (menghadap internet) dengan interior router (menghadap jaringan dalam), atau menggabungkan bastion host dengan salah satu router tersebut.",
+     "Susunan yang umum adalah screened subnet: exterior router menyaring lalu lintas dari internet ke DMZ, bastion host berada di DMZ, lalu interior router menyaring lalu lintas dari DMZ ke jaringan internal. Penyerang harus melewati beberapa lapis untuk mencapai data penting.",
+     "Software firewall berjalan sebagai program di komputer atau server dan bekerja berdasarkan rule-list, yaitu daftar aturan yang dibaca dari atas ke bawah. Umumnya disertai tampilan (GUI) sederhana untuk menambah, mengubah, dan mengurutkan aturan."
+    ],
+    "analogi": "Seperti keamanan bandara: pemeriksaan tiket di pintu masuk (exterior router), area keberangkatan (DMZ), lalu pemeriksaan boarding sebelum naik pesawat (interior router).",
+    "contoh": "Windows Defender Firewall adalah software firewall: kita bisa membuat aturan untuk mengizinkan atau memblokir aplikasi dan port tertentu.",
+    "istilah": [
+     {
+      "istilah": "Exterior router",
+      "arti": "router yang menghadap internet"
+     },
+     {
+      "istilah": "Interior router",
+      "arti": "router yang menghadap jaringan internal"
+     },
+     {
+      "istilah": "Rule-list",
+      "arti": "daftar aturan firewall yang dibaca berurutan"
+     }
+    ]
    }
   }
  ],
