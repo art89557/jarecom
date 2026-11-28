@@ -5,7 +5,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
 import { Back, Netty } from '../components/ui'
 import { SimThumb } from '../components/Art'
+import { Icon } from '../components/icons'
 import { reduceOn } from '../lib/prefs'
+import { useApp } from '../state'
+import { isUnlocked } from '../lib/engine'
+import { MISSIONS, labDone, labOpen } from '../lib/lab'
+import { useFromHere } from '../lib/backlink'
 
 /** Animasi dimatikan? (pengaturan aplikasi atau pengaturan perangkat) */
 const still = () => reduceOn() || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -79,18 +84,30 @@ export function SimPage() {
 }
 
 // Penutup tiap simulasi: inti yang dipelajari dan langkah lanjutan ke Materi dan Lab.
-const RECAP: Record<string, { poin: string[]; materi: [number, string]; lab?: [number, string] }> = {
-  kabel: { poin: ['Straight dipakai untuk perangkat berbeda jenis, misalnya PC ke switch.', 'Cross-over dipakai untuk perangkat sejenis: PC ke PC, switch ke switch.', 'Straight: kedua ujung T568B. Cross: satu ujung T568A, satu T568B.'], materi: [5, ''], lab: [7, 'Kabel Straight dan Cross-Over'] },
-  osi: { poin: ['OSI punya 7 lapisan, TCP/IP punya 4.', 'Application, Presentation, dan Session OSI menjadi satu Application di TCP/IP.', 'Saat dikirim, data dibungkus header di tiap lapisan (enkapsulasi).'], materi: [4, ''] },
-  perangkat: { poin: ['Hub meneruskan paket ke semua port.', 'Switch belajar alamat MAC lalu mengirim hanya ke port tujuan.', 'Router menghubungkan jaringan yang berbeda memakai IP.'], materi: [5, ''], lab: [8, 'Hub vs Switch'] },
-  'ip-biner': { poin: ['IPv4 terdiri dari 4 oktet, tiap oktet 8 bit (0 sampai 255).', 'Nilai oktet pertama menentukan kelas IP.', '10.x, 172.16 sampai 31.x, dan 192.168.x adalah IP privat.'], materi: [2, ''], lab: [9, 'IP Address dan Subnet'] },
-  subnet: { poin: ['Prefix menentukan berapa bit untuk network.', 'Jumlah host = 2 pangkat (bit host) dikurangi 2.', 'Setiap tambahan 1 bit prefix membagi jaringan menjadi 2 kali lebih banyak subnet.'], materi: [7, ''], lab: [9, 'IP Address dan Subnet'] }
+// `materi` = [level, sub-topik terkait]; `lab` = [nomor misi, judul].
+const RECAP: Record<string, { poin: string[]; materi: [number, number]; lab?: [number, string] }> = {
+  kabel: { poin: ['Straight dipakai untuk perangkat berbeda jenis, misalnya PC ke switch.', 'Cross-over dipakai untuk perangkat sejenis: PC ke PC, switch ke switch.', 'Straight: kedua ujung T568B. Cross: satu ujung T568A, satu T568B.'], materi: [5, 3], lab: [7, 'Kabel Straight dan Cross-Over'] },
+  osi: { poin: ['OSI punya 7 lapisan, TCP/IP punya 4.', 'Application, Presentation, dan Session OSI menjadi satu Application di TCP/IP.', 'Saat dikirim, data dibungkus header di tiap lapisan (enkapsulasi).'], materi: [4, 1] },
+  perangkat: { poin: ['Hub meneruskan paket ke semua port.', 'Switch belajar alamat MAC lalu mengirim hanya ke port tujuan.', 'Router menghubungkan jaringan yang berbeda memakai IP.'], materi: [5, 3], lab: [8, 'Hub vs Switch'] },
+  'ip-biner': { poin: ['IPv4 terdiri dari 4 oktet, tiap oktet 8 bit (0 sampai 255).', 'Nilai oktet pertama menentukan kelas IP.', '10.x, 172.16 sampai 31.x, dan 192.168.x adalah IP privat.'], materi: [2, 1], lab: [9, 'IP Address dan Subnet'] },
+  subnet: { poin: ['Prefix menentukan berapa bit untuk network.', 'Jumlah host = 2 pangkat (bit host) dikurangi 2.', 'Setiap tambahan 1 bit prefix membagi jaringan menjadi 2 kali lebih banyak subnet.'], materi: [7, 1], lab: [9, 'IP Address dan Subnet'] }
 }
 
 /** Kartu "Yang kamu pelajari" di akhir setiap simulasi. */
 function Recap({ slug }: { slug: string }) {
   const r = RECAP[slug]
+  const { user, progress } = useApp()
+  const sim = SIMS.find((x) => x.slug === slug)
+  // Titipan asal: tombol kembali di Materi atau Lab menuju simulasi ini (dan seterusnya ke asal simulasi).
+  const fromHere = useFromHere(`Simulasi ${sim?.title ?? ''}`.trim())
   if (!r) return null
+  const [lv, sub] = r.materi
+  const materiOpen = isUnlocked(lv, progress)
+  const labOk = r.lab ? labOpen(user ? labDone(user.id) : [], r.lab[0]) : false
+  // Misi lab terbuka per kelompok: syaratnya misi sebelumnya di kelompok yang sama (sama dengan labOpen).
+  const labM = r.lab ? MISSIONS.find((x) => x.n === r.lab![0]) : undefined
+  const labPrev = labM ? MISSIONS.filter((x) => x.group === labM.group && x.n < labM.n).pop()?.n : undefined
+  const note = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-[#9CC9B0] px-4 text-[15px] font-semibold text-pass-ink'
   return (
     <section aria-labelledby="recap" className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-[#B7E4CB] bg-pass-soft p-4 md:flex-row md:items-start md:gap-5 md:p-5">
       <Netty pose="senang" size={88} label="Netty senang" />
@@ -98,8 +115,13 @@ function Recap({ slug }: { slug: string }) {
         <h2 id="recap" className="text-[18px] font-bold">Yang kamu pelajari</h2>
         <ul className="flex flex-col gap-1.5">{r.poin.map((p) => <li key={p} className="flex gap-2.5 text-[15px] leading-snug"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-pass" />{p}</li>)}</ul>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Link to={`/materi/${r.materi[0]}`} className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 text-[15px] font-semibold text-[#1B46D1] hover:bg-primary-soft">Baca Materi Level {r.materi[0]}</Link>
-          {r.lab && <Link to={`/lab/${r.lab[0]}`} className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 text-[15px] font-semibold text-pass-ink hover:bg-[#DCFCE7]">Praktik di Lab · Misi {r.lab[0]}</Link>}
+          {/* Level atau misi yang masih terkunci tidak ditautkan (supaya tidak dilempar diam-diam ke peta); tampil sebagai keterangan. */}
+          {materiOpen
+            ? <Link to={`/materi/${lv}?sub=${sub}`} state={fromHere} className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 text-[15px] font-semibold text-[#1B46D1] hover:bg-primary-soft">Baca Materi Level {lv}</Link>
+            : <span className={note}><Icon name="lock" size={16} />Materi Level {lv} terbuka setelah Level {lv - 1} tuntas</span>}
+          {r.lab && (labOk
+            ? <Link to={`/lab/${r.lab[0]}`} state={fromHere} className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 text-[15px] font-semibold text-pass-ink hover:bg-[#DCFCE7]">Praktik di Lab · Misi {r.lab[0]}</Link>
+            : <span className={note}><Icon name="lock" size={16} />Lab Misi {r.lab[0]} terbuka setelah Misi {labPrev} selesai</span>)}
         </div>
       </div>
     </section>
@@ -127,7 +149,8 @@ function Seg<T extends string>({ value, options, onChange, label }: { value: T; 
 /** Tabel perbandingan sederhana. */
 function Compare({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto">
+    // tabIndex + role region: di layar sempit tabel bisa digeser dengan keyboard (WCAG: wilayah gulir harus bisa difokus).
+    <div className="overflow-x-auto rounded-lg" tabIndex={0} role="region" aria-label="Tabel perbandingan, bisa digeser ke samping">
       <table className="w-full min-w-[520px] text-left text-[15px]">
         <thead><tr>{head.map((h) => <th key={h} className="bg-primary-soft px-3 py-2 font-bold first:rounded-l-lg last:rounded-r-lg">{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-[#E6EAF1] align-top">{r.map((c, j) => <td key={j} className={`px-3 py-2 ${j === 0 ? 'font-semibold' : 'text-[#33415A]'}`}>{c}</td>)}</tr>)}</tbody>

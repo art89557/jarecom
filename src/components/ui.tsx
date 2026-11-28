@@ -1,6 +1,7 @@
 // Komponen tampilan kecil yang dipakai berulang di banyak halaman.
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { useFrom } from '../lib/backlink'
 
 // Maskot Netty ada di Netty.tsx; diekspor ulang di sini supaya impor lama tetap jalan.
 export { Netty, POSES, type Pose } from './Netty'
@@ -15,12 +16,16 @@ export function Logo({ size = 44, withName = true }: { size?: number; withName?:
   )
 }
 
-/** Tautan kembali ke halaman sebelumnya (area sentuh minimal 44 piksel). */
+/**
+ * Tautan kembali (area sentuh minimal 44 piksel). Jika halaman ini dibuka dari halaman lain yang menitipkan asal
+ * (lihat lib/backlink.ts), tautan menuju asal itu dan bertuliskan "Kembali ke <nama asal>"; jika tidak, memakai `to`.
+ */
 export function Back({ to, children = 'Kembali' }: { to: string; children?: ReactNode }) {
+  const from = useFrom()
   return (
-    <Link to={to} className="inline-flex min-h-[44px] items-center gap-1 self-start font-semibold text-primary hover:underline">
+    <Link to={from?.to ?? to} state={from?.state} className="inline-flex min-h-[44px] items-center gap-1 self-start font-semibold text-primary hover:underline">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-      {children}
+      {from ? `Kembali ke ${from.label}` : children}
     </Link>
   )
 }

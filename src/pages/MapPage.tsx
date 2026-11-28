@@ -107,7 +107,7 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
     const icon: IconName = st === 'done' ? 'check' : st === 'active' ? 'play' : 'book'
     const dx = dxOf(items.length)
     items.push(
-      <Node key={s.id} kind={kind} icon={icon} to={`/materi/${n}`} dx={dx} label={s.judul}
+      <Node key={s.id} kind={kind} icon={icon} to={`/materi/${n}?sub=${i + 1}`} dx={dx} label={s.judul}
         aria={`${s.judul}, ${st === 'done' ? 'selesai' : st === 'active' ? 'lanjutkan di sini' : 'belum dipelajari'}`}
         extra={i === nettyAt ? netty(dx) : null} />
     )
