@@ -14,6 +14,8 @@ import { Icon, type IconName } from '../components/icons'
 import { Back, ErrorMsg, Netty, XpBadge } from '../components/ui'
 import { Diagram, MATERI_DIAGRAM } from '../components/Art'
 import { ContohSoalBertahap, PenjelasanLengkap } from '../components/Penjelasan'
+import { VideoMateri } from '../components/VideoMateri'
+import { getVideo } from '../content/video'
 
 /** Halaman membaca materi (/materi/:n). */
 export default function Material() {
@@ -54,6 +56,7 @@ export default function Material() {
   if (!lv) return <Navigate to="/materi" replace />
   if (!isUnlocked(n, progress)) return <Navigate to="/materi" replace />
   const s = lv.subtopik[idx] // sub-topik aktif
+  const video = getVideo(n) // video ringkasan level, tampil di sub-topik pertama
   const correct = picked !== null && picked === s.cek.benar
   const last = idx === total - 1 // sub-topik terakhir?
   // Sub-topik yang sudah pernah dilewati boleh dibuka lagi dan dilewati tanpa menjawab ulang cek pemahaman.
@@ -106,6 +109,7 @@ export default function Material() {
         </nav>
       </div>
       {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
+      {video && idx === 0 && <VideoMateri data={video} />}
       <p className="text-base leading-[1.7] md:text-[17px]">{s.uraian}</p>
       {MATERI_DIAGRAM[`${n}-${s.id}`] && (
         <Diagram k={MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
