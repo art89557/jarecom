@@ -105,6 +105,72 @@ const V6: VideoMateri = {
   ]
 }
 
+export const V7: VideoMateri = {
+  file: 'level-7',
+  judul: "IPv6, ARP, dan Neighbor Discovery",
+  durasi: '1:28',
+  transkrip: [
+    "Alamat IPv4 cuma sekitar 4,3 miliar, dan sudah lama mulai habis. Penggantinya adalah IPv6, dengan panjang 128 bit. Ditulis dalam delapan kelompok heksadesimal, misalnya 2001:0db8, lalu deretan nol, sampai 0001. Panjang, ya?",
+    "Makanya ada aturan menyingkat: nol di depan tiap kelompok boleh dihapus, dan deretan kelompok nol boleh diganti dua titik dua, cukup sekali. Hasilnya: 2001:db8::1. Ada beberapa jenis alamat IPv6.",
+    "Global unicast untuk internet, link-local yang diawali fe80 untuk komunikasi di satu jaringan lokal, dan ::1 sebagai loopback. Sekarang, kalau sudah tahu IP tujuan di LAN yang sama, gimana caranya tahu MAC address-nya?",
+    "Di IPv4, perangkat bertanya lewat ARP: siapa yang punya IP ini? Kirimkan MAC-mu. Pertanyaannya dikirim broadcast, jawabannya dikirim langsung, lalu disimpan di tabel ARP.",
+    "Di IPv6, tugas ini diambil alih Neighbor Discovery, yang memakai pesan ICMPv6 dan multicast. Berikutnya, kita lihat gimana router memilih jalan lewat routing statis dan dinamis."
+  ]
+}
+
+const V8: VideoMateri = {
+  file: 'level-8',
+  judul: "Routing Statis dan Dinamis",
+  durasi: '1:12',
+  transkrip: [
+    "Setiap paket yang keluar dari jaringanmu harus melewati router. Router memutuskan arah lewat tabel routing, semacam peta berisi jaringan tujuan dan ke mana harus diteruskan. Isi tabel itu datang dari tiga sumber. Pertama, jaringan yang terhubung langsung.",
+    "Kedua, routing statis, yang ditulis manual oleh admin: sederhana dan aman, tapi repot kalau jaringannya besar atau ada jalur yang putus. Ketiga, routing dinamis, di mana router saling bertukar informasi dan menyesuaikan rutenya sendiri.",
+    "Contohnya RIP, yang memilih jalur dengan lompatan paling sedikit, dan OSPF, yang menghitung biaya berdasarkan kecepatan link, jadi lebih cocok untuk jaringan besar.",
+    "Kalau tidak ada rute yang cocok, router memakai default route, yang biasanya mengarah ke internet. Kalau ada beberapa rute yang cocok, router memilih yang paling spesifik, atau prefiks terpanjang.",
+    "Di level berikutnya, kita naik ke lapisan Transport dan layanan yang kamu pakai setiap hari: TCP, UDP, DNS, DHCP, dan HTTP."
+  ]
+}
+
+export const V9: VideoMateri = {
+  file: 'level-9',
+  judul: "TCP, UDP, DNS, DHCP, dan HTTP",
+  durasi: '1:15',
+  transkrip: [
+    "Kamu mengetik jarecom.vercel.app, dan beberapa detik kemudian halamannya muncul. Di balik itu ada beberapa layanan yang bekerja bareng.",
+    "Pertama, waktu HP-mu tersambung ke Wi-Fi, ia meminta alamat IP lewat DHCP, dengan empat langkah: Discover, Offer, Request, dan Acknowledge.",
+    "Kedua, komputer tidak paham nama domain, jadi DNS menerjemahkan nama tadi menjadi alamat IP, seperti buku telepon internet. Lalu datanya diantar oleh lapisan Transport. Ada dua pilihan.",
+    "TCP itu andal: sebelum kirim, ia membuka koneksi lewat three-way handshake, SYN, SYN-ACK, ACK, lalu memastikan semua data sampai berurutan. UDP lebih cepat tapi tanpa jaminan, cocok untuk video call dan game.",
+    "Supaya data masuk ke aplikasi yang tepat, setiap layanan punya nomor port: 53 untuk DNS, 80 untuk HTTP, dan 443 untuk HTTPS, versi aman yang terenkripsi. Di level berikutnya, kita bahas cara menjaga jaringan tetap aman, termasuk jaringan Wi-Fi."
+  ]
+}
+
+const V10: VideoMateri = {
+  file: 'level-10',
+  judul: "Keamanan Jaringan dan WLAN",
+  durasi: '1:16',
+  transkrip: [
+    "Jaringan yang lancar belum tentu aman. Ancamannya macam-macam: malware, phishing, serangan DDoS yang membanjiri server, sampai penyadapan data di jaringan yang sama.",
+    "Keamanan jaringan menjaga tiga hal yang disebut CIA: kerahasiaan, keutuhan, dan ketersediaan data.",
+    "Langkah pertama adalah hardening: pakai password yang kuat, matikan layanan yang tidak dipakai, perbarui firmware, dan akses perangkat lewat SSH, bukan Telnet, karena SSH mengenkripsi semua yang kamu ketik.",
+    "Kedua, pasang firewall dan ACL, aturan yang mengizinkan atau menolak lalu lintas berdasarkan alamat dan port. Ketiga, untuk akses dari luar, pakai VPN, yang membuat terowongan terenkripsi lewat internet.",
+    "Wi-Fi perlu perhatian khusus, karena sinyalnya bisa ditangkap siapa saja di sekitar. Pakai enkripsi WPA3, atau minimal WPA2, dengan password yang kuat, dan pisahkan Wi-Fi tamu dari jaringan internal.",
+    "Di level terakhir, kita gabungkan semuanya: merancang, mengelola, dan memperbaiki jaringan."
+  ]
+}
+
+const V11: VideoMateri = {
+  file: 'level-11',
+  judul: "Desain, Manajemen, dan Troubleshooting",
+  durasi: '1:10',
+  transkrip: [
+    "Sekarang kamu sudah tahu potongan-potongannya. Saatnya merangkai jaringan yang utuh. Desain dimulai dari kebutuhan: berapa pengguna, layanan apa, dan berapa anggarannya.",
+    "Dari situ kita buat desain tingkat tinggi, gambaran besar topologinya, lalu desain rinci: perangkat apa, port mana, dan tabel alamat IP untuk tiap subnet.",
+    "Jaringan yang lebih besar dibuat berlapis: akses, distribusi, dan inti, dengan jalur cadangan supaya tidak ada satu titik yang bikin semuanya mati. Setelah jalan, jaringan perlu dikelola: dipantau dengan SNMP, dicatat lewat log, didokumentasikan, dan dirawat.",
+    "Kalau ada masalah, lakukan troubleshooting dari lapisan bawah. Cek kabel dan lampu port. Cek alamat IP dengan ipconfig. Uji koneksi dengan ping, telusuri jalurnya dengan traceroute, dan cek DNS dengan nslookup.",
+    "Dengan begitu, kamu siap merancang jaringanmu sendiri. Selamat, kamu sudah menyelesaikan semua level Jar'ecom!"
+  ]
+}
+
 /**
  * Video per nomor level. Video IP Address dibuat untuk Level 5 pada susunan 11 level yang baru (file `level-5`),
  * tetapi selama konten lama masih dipakai, tiap video dipasang di level lama yang topiknya sama.
@@ -115,8 +181,12 @@ export const VIDEO: Partial<Record<number, VideoMateri>> = {
   2: IP_ADDRESS, // IP Address
   3: V2, // Topologi Jaringan
   4: V3, // OSI Layer vs TCP/IP
-  7: V6 // Subnetting
-  // V4 (Ethernet, MAC, Switch) belum punya level di konten lama; dipasang saat pindah ke susunan baru (Level 4).
+  7: V6, // Subnetting
+  8: V8, // Protokol Routing
+  9: V10, // VPN (bagian dari Keamanan Jaringan dan WLAN)
+  10: V11, // Manajemen Jaringan
+  11: V10 // Desain Keamanan
+  // V4 (Ethernet, MAC, Switch), V7 (IPv6, ARP), dan V9 (TCP, UDP, DNS, DHCP, HTTP) belum punya level di konten lama; dipasang saat pindah ke susunan baru.
 }
 
 /** Video level ini, atau undefined. Di mode lokal (tanpa Supabase) video tidak ditampilkan karena filenya ada di Storage. */
