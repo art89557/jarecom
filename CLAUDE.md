@@ -27,7 +27,7 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 - Tombol kembali memakai router state (src/lib/backlink.ts: useFromHere, useFrom); deep link sub-topik `/materi/n?sub=k`.
 - Versi baru PWA: registerType 'prompt'; src/lib/swUpdate.ts + src/components/UpdateToast.tsx menampilkan "Versi baru tersedia". Jangan kembali ke autoUpdate (kuis bisa hilang karena muat ulang tiba-tiba).
 - Kuis memakai `useLeaveGuard` (src/lib/useLeaveGuard.ts): pindah lewat link, Back, atau refresh meminta konfirmasi selama kuis berjalan.
-- Tur: `TOUR_STEPS` (tur aplikasi versi 2, 4 langkah, rekaman public/voice/tur-1.mp3 sampai tur-4.mp3; tanpa file memakai suara perangkat) dan `LAB_TOUR_STEPS` (tur Lab, 5 langkah, suara perangkat). Komponen src/components/Tour.tsx; sasaran ditandai atribut `data-tour`.
+- Tur: `TOUR_STEPS` (tur aplikasi versi 2, 4 langkah, rekaman public/voice/tur-1.mp3 sampai tur-4.mp3, ElevenLabs suara Adam sama dengan video; tanpa file memakai suara perangkat) dan `LAB_TOUR_STEPS` (tur Lab, 5 langkah, suara perangkat). Komponen src/components/Tour.tsx; sasaran ditandai atribut `data-tour`.
 
 ## Onboarding v2 (Des 2026)
 - Splash pembuka: src/components/LaunchSplash.tsx (logo beranimasi sekitar 1 detik, hanya saat dibuka dari / atau /beranda, ketuk untuk melewati, diam saat animasi dikurangi), didahului splash statis di index.html (kelas pre-splash). Latar #2457F5 = background_color manifest. Gambar pembuka iOS di public/splash (tidak di-precache).
