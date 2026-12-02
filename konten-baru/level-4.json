@@ -1,0 +1,398 @@
+{
+  "level": 4,
+  "judul": "Ethernet, MAC Address, dan Switch",
+  "sumber": "RPS Computer Networks UPJ 2025 (acuan Cisco CCNAv7 Introduction to Networks, minggu 4–5: Data Link Layer dan Ethernet Switching). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Fungsi lapisan Data Link",
+      "uraian": "Lapisan Data Link (lapisan 2 OSI) mengantar data dari satu perangkat ke perangkat berikutnya di dalam satu jaringan lokal. Data dari lapisan Network dibungkus menjadi frame, diberi alamat fisik pengirim dan tujuan, lalu diberi kode pemeriksa kesalahan.",
+      "poin": [
+        "Framing: data dibungkus menjadi frame dengan header dan trailer",
+        "Pengalamatan fisik: memakai MAC address, bukan IP address",
+        "Deteksi kesalahan: frame yang rusak dibuang, tidak diperbaiki",
+        "Dua sub-lapisan: LLC (penghubung ke lapisan atas) dan MAC (akses ke media)"
+      ],
+      "cek": {
+        "pertanyaan": "Satuan data di lapisan Data Link disebut…",
+        "opsi": [
+          "Packet",
+          "Frame",
+          "Segment"
+        ],
+        "benar": 1,
+        "penjelasan": "Di lapisan 2 data dibungkus menjadi frame. Packet ada di lapisan 3, segment di lapisan 4."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Lapisan Network (lapisan 3) menentukan tujuan akhir paket, misalnya server di kota lain. Tetapi paket tidak bisa melompat langsung ke sana. Ia harus diantar dari perangkat ke perangkat, satu sambungan demi satu sambungan. Mengantar di setiap sambungan itulah tugas lapisan Data Link.",
+          "Lapisan ini membungkus paket menjadi frame. Header frame berisi alamat fisik (MAC) pengirim dan tujuan di jaringan lokal itu, dan trailer-nya berisi FCS, kode untuk memeriksa apakah frame rusak di jalan. Frame yang rusak langsung dibuang; pengiriman ulang diurus lapisan di atasnya.",
+          "Data Link punya dua sub-lapisan. LLC (Logical Link Control, IEEE 802.2) menjadi penghubung ke lapisan Network dan mencatat jenis protokol yang dibawa. MAC (Media Access Control) mengatur cara frame masuk ke media, misalnya kabel Ethernet (IEEE 802.3) atau Wi-Fi (IEEE 802.11).",
+          "Setiap kali paket melewati router, frame lama dibuka dan diganti frame baru untuk sambungan berikutnya. Jadi alamat MAC berganti di setiap lompatan, sedangkan IP tujuan tetap sama sampai akhir."
+        ],
+        "analogi": "Lapisan Network seperti alamat lengkap di surat yang tidak berubah dari Jakarta sampai Medan. Lapisan Data Link seperti kurir lokal di tiap kota: setiap kota punya kurir sendiri yang hanya tahu jalan di kotanya, lalu menyerahkan surat ke kurir kota berikutnya.",
+        "contoh": "Saat laptop di lab mengirim data ke internet, frame pertama ditujukan ke MAC router lab. Router membuang frame itu, membaca IP tujuan, lalu membungkus paket yang sama dengan frame baru untuk sambungan ke penyedia internet.",
+        "istilah": [
+          {
+            "istilah": "Frame",
+            "arti": "satuan data di lapisan Data Link"
+          },
+          {
+            "istilah": "FCS",
+            "arti": "Frame Check Sequence, kode pemeriksa kerusakan frame"
+          },
+          {
+            "istilah": "LLC dan MAC",
+            "arti": "dua sub-lapisan Data Link"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "judul": "MAC address",
+      "uraian": "MAC address adalah alamat fisik kartu jaringan (NIC). Panjangnya 48 bit dan ditulis sebagai 12 digit heksadesimal, misalnya 00:1A:2B:3C:4D:5E. Enam digit pertama, disebut OUI, menunjukkan pabrik pembuatnya.",
+      "poin": [
+        "48 bit = 6 byte = 12 digit heksadesimal",
+        "Penulisan: 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, atau 001A.2B3C.4D5E",
+        "24 bit pertama (OUI) dari IEEE untuk pabrik; 24 bit sisanya nomor seri dari pabrik",
+        "FF:FF:FF:FF:FF:FF adalah alamat broadcast, untuk semua perangkat di LAN"
+      ],
+      "cek": {
+        "pertanyaan": "Berapa panjang sebuah MAC address?",
+        "opsi": [
+          "48 bit",
+          "32 bit",
+          "128 bit"
+        ],
+        "benar": 0,
+        "penjelasan": "MAC address 48 bit. Yang 32 bit adalah IPv4, dan yang 128 bit adalah IPv6."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Setiap kartu jaringan, baik kabel maupun Wi-Fi, diberi MAC address oleh pabriknya. Alamat ini tersimpan di perangkat kerasnya, sehingga sering disebut burned-in address. Sistem operasi tetap bisa memakai MAC lain lewat software, dan HP modern sengaja memakai MAC acak di setiap Wi-Fi demi privasi.",
+          "Panjangnya 48 bit. Karena 48 bit terlalu panjang ditulis dalam biner, MAC ditulis dalam heksadesimal: setiap 4 bit menjadi satu digit 0 sampai 9 atau A sampai F, sehingga totalnya 12 digit. Penulisannya bisa memakai titik dua, tanda hubung, atau titik setiap empat digit (gaya Cisco).",
+          "Enam digit pertama adalah OUI (Organizationally Unique Identifier) yang dibagikan IEEE kepada pabrik. Enam digit sisanya diatur pabrik itu sendiri, sehingga dua kartu jaringan tidak memakai MAC yang sama.",
+          "MAC hanya berlaku di dalam satu jaringan lokal. Untuk menjangkau jaringan lain dipakai IP address, yang dibahas di Level 5."
+        ],
+        "analogi": "MAC address seperti nomor rangka kendaraan: dipasang pabrik dan tidak ada yang sama. IP address seperti pelat nomor: bisa berganti saat kendaraan pindah daerah.",
+        "contoh": "Ketik ipconfig /all di Command Prompt Windows. Baris Physical Address, misalnya 3C-52-82-1A-7F-09, adalah MAC address kartu jaringanmu.",
+        "istilah": [
+          {
+            "istilah": "NIC",
+            "arti": "Network Interface Card, kartu jaringan"
+          },
+          {
+            "istilah": "OUI",
+            "arti": "24 bit pertama MAC, kode pabrik dari IEEE"
+          },
+          {
+            "istilah": "Heksadesimal",
+            "arti": "bilangan basis 16, digit 0 sampai 9 dan A sampai F"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "judul": "Isi frame Ethernet",
+      "uraian": "Frame Ethernet berisi MAC tujuan, MAC pengirim, tipe, data, dan FCS. Panjang frame minimal 64 byte dan maksimal 1518 byte. Frame yang lebih pendek atau lebih panjang dari itu dibuang.",
+      "poin": [
+        "MAC tujuan (6 byte) dan MAC pengirim (6 byte)",
+        "Tipe/EtherType (2 byte): isi data, misalnya 0x0800 untuk IPv4",
+        "Data (46 sampai 1500 byte), ditambah isian (padding) jika kurang",
+        "FCS (4 byte): kode CRC untuk memeriksa kerusakan"
+      ],
+      "cek": {
+        "pertanyaan": "Bagian frame Ethernet yang dipakai untuk memeriksa apakah frame rusak adalah…",
+        "opsi": [
+          "EtherType",
+          "MAC pengirim",
+          "FCS"
+        ],
+        "benar": 2,
+        "penjelasan": "FCS berisi nilai CRC. Penerima menghitung ulang nilai itu; kalau berbeda, frame dianggap rusak dan dibuang."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Sebelum frame dikirim, kartu jaringan menambahkan preamble dan SFD (8 byte) untuk menyelaraskan waktu penerima. Bagian ini milik lapisan fisik dan tidak dihitung sebagai panjang frame.",
+          "Frame dimulai dengan MAC tujuan, lalu MAC pengirim, masing-masing 6 byte. MAC tujuan diletakkan paling depan agar switch bisa segera tahu ke mana frame harus dikirim.",
+          "Berikutnya EtherType (2 byte), yang memberi tahu isi data: 0x0800 berarti IPv4, 0x86DD berarti IPv6, dan 0x0806 berarti ARP. Setelah itu data sepanjang 46 sampai 1500 byte. Kalau data kurang dari 46 byte, ditambah isian kosong (padding) supaya frame tidak terlalu pendek.",
+          "Frame ditutup dengan FCS (4 byte). Pengirim menghitung nilai CRC dari isi frame; penerima menghitung ulang. Kalau hasilnya berbeda, frame rusak dan dibuang. Total frame 64 sampai 1518 byte; frame di bawah 64 byte disebut runt, di atas 1518 byte disebut giant."
+        ],
+        "analogi": "Frame seperti paket kiriman: label penerima di paling atas, lalu label pengirim, keterangan isi paket, barangnya, dan segel di akhir. Kalau segelnya rusak, paket ditolak.",
+        "contoh": "Saat kamu membuka web lewat kabel LAN, frame yang keluar dari laptop berisi MAC router sebagai tujuan, MAC laptop sebagai pengirim, EtherType 0x0800 (IPv4), paket IP berisi permintaan web, lalu FCS.",
+        "istilah": [
+          {
+            "istilah": "EtherType",
+            "arti": "kode jenis data di dalam frame"
+          },
+          {
+            "istilah": "CRC",
+            "arti": "Cyclic Redundancy Check, cara menghitung FCS"
+          },
+          {
+            "istilah": "Runt dan giant",
+            "arti": "frame terlalu pendek (< 64 byte) dan terlalu panjang (> 1518 byte)"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "judul": "Cara switch belajar",
+      "uraian": "Switch menyimpan tabel MAC yang mencatat MAC address mana ada di port mana. Tabel itu diisi dengan membaca MAC pengirim setiap frame yang masuk. Lalu switch memutuskan: meneruskan ke satu port (forward), membuang (filter), atau mengirim ke semua port (flood).",
+      "poin": [
+        "Belajar: catat MAC pengirim dan port asalnya di tabel MAC",
+        "Forward: MAC tujuan sudah dikenal, kirim hanya ke port itu",
+        "Filter: tujuan ada di port yang sama dengan asal, frame dibuang",
+        "Flood: MAC tujuan belum dikenal atau broadcast, kirim ke semua port kecuali port asal"
+      ],
+      "cek": {
+        "pertanyaan": "Jika switch belum tahu di port mana MAC tujuan sebuah frame berada, switch akan…",
+        "opsi": [
+          "Membuang frame itu",
+          "Mengirimnya ke semua port kecuali port asal",
+          "Mengembalikannya ke pengirim"
+        ],
+        "benar": 1,
+        "penjelasan": "Ini disebut flooding. Saat perangkat tujuan membalas, switch mencatat MAC-nya dan berikutnya cukup mengirim ke satu port."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat dinyalakan, tabel MAC switch masih kosong. Setiap ada frame masuk, switch membaca MAC pengirim dan mencatatnya bersama nomor port asal. Inilah cara switch belajar, tanpa perlu diatur manual.",
+          "Lalu switch membaca MAC tujuan. Kalau MAC itu sudah ada di tabel, frame dikirim hanya ke port yang tercatat (forward). Kalau port tujuan sama dengan port asal, frame tidak perlu dikirim ke mana-mana (filter).",
+          "Kalau MAC tujuan belum ada di tabel, atau tujuannya broadcast FF:FF:FF:FF:FF:FF, switch mengirim frame ke semua port kecuali port asal (flood). Begitu tujuan membalas, MAC-nya ikut tercatat.",
+          "Catatan di tabel tidak abadi. Kalau sebuah MAC tidak terlihat lagi dalam waktu tertentu (di switch Cisco bawaannya 300 detik), catatannya dihapus. Karena itu laptop yang dipindah ke port lain tetap bisa ditemukan."
+        ],
+        "analogi": "Switch seperti satpam baru di kompleks perumahan. Awalnya ia tidak tahu siapa tinggal di mana, jadi paket diteriakkan ke semua rumah. Setiap ada warga yang mengirim paket, satpam mencatat nama dan nomor rumahnya, dan lama-lama paket bisa langsung diantar ke rumah yang tepat.",
+        "contoh": "Di switch Cisco, perintah show mac address-table menampilkan isi tabel MAC: VLAN, MAC address, jenis (dynamic), dan port, misalnya Fa0/1.",
+        "istilah": [
+          {
+            "istilah": "Tabel MAC",
+            "arti": "catatan MAC address dan port; disebut juga tabel CAM"
+          },
+          {
+            "istilah": "Flooding",
+            "arti": "mengirim frame ke semua port kecuali port asal"
+          },
+          {
+            "istilah": "Aging time",
+            "arti": "lama catatan bertahan di tabel MAC"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Switch dengan tabel MAC kosong punya PC A (MAC AA) di port 1, PC B (MAC BB) di port 2, dan PC C (MAC CC) di port 3. PC A mengirim frame ke PC B, lalu PC B membalas. Apa yang dilakukan switch?",
+        "langkah": [
+          "Frame A ke B masuk di port 1: switch mencatat AA ada di port 1.",
+          "MAC tujuan BB belum ada di tabel, jadi frame di-flood ke port 2 dan 3. PC C menerima tetapi membuangnya karena bukan untuknya.",
+          "Balasan B ke A masuk di port 2: switch mencatat BB ada di port 2.",
+          "MAC tujuan AA sudah tercatat di port 1, jadi balasan hanya dikirim ke port 1 (forward)."
+        ],
+        "jawaban": "Frame pertama di-flood, balasannya di-forward ke port 1. Tabel MAC kini berisi AA di port 1 dan BB di port 2."
+      }
+    },
+    {
+      "id": 5,
+      "judul": "Metode penerusan frame",
+      "uraian": "Switch bisa meneruskan frame dengan dua cara. Store-and-forward menerima seluruh frame dan memeriksa FCS dulu. Cut-through langsung meneruskan begitu MAC tujuan terbaca, sehingga lebih cepat tetapi frame rusak ikut terkirim.",
+      "poin": [
+        "Store-and-forward: terima utuh, periksa FCS, frame rusak dibuang (bawaan switch Cisco)",
+        "Cut-through (fast-forward): teruskan setelah MAC tujuan terbaca, jeda paling kecil",
+        "Fragment-free: tunggu 64 byte pertama, menyaring frame pendek sisa tabrakan",
+        "Store-and-forward juga diperlukan bila kecepatan port masuk dan keluar berbeda"
+      ],
+      "cek": {
+        "pertanyaan": "Metode penerusan yang memeriksa FCS sebelum meneruskan frame adalah…",
+        "opsi": [
+          "Store-and-forward",
+          "Cut-through",
+          "Flooding"
+        ],
+        "benar": 0,
+        "penjelasan": "Store-and-forward menunggu frame lengkap dan memeriksa FCS, sehingga frame rusak tidak ikut diteruskan."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada store-and-forward, switch menyimpan seluruh frame di memorinya, menghitung ulang FCS, lalu meneruskannya hanya kalau frame utuh. Jedanya sedikit lebih lama, tetapi frame rusak tidak menyebar ke jaringan. Metode ini juga dibutuhkan kalau port masuk dan keluar berbeda kecepatan, misalnya 1 Gbps ke 100 Mbps, dan untuk mengatur prioritas lalu lintas (QoS).",
+          "Pada cut-through, switch mulai meneruskan frame begitu 6 byte MAC tujuan terbaca, tanpa menunggu sisanya. Jedanya sangat kecil, cocok untuk jaringan yang butuh respons cepat, tetapi frame rusak tetap terkirim dan baru dibuang oleh penerima.",
+          "Fragment-free adalah jalan tengah: switch menunggu 64 byte pertama. Kerusakan akibat tabrakan biasanya terjadi di 64 byte pertama, sehingga cara ini menyaring sebagian besar frame rusak dengan jeda yang tetap kecil."
+        ],
+        "analogi": "Store-and-forward seperti petugas yang membuka dan mengecek seluruh isi kardus sebelum dikirim. Cut-through seperti petugas yang hanya membaca alamat di label lalu langsung meneruskan kardusnya.",
+        "contoh": "Switch Cisco Catalyst di lab kampus memakai store-and-forward secara bawaan. Switch di pusat data yang butuh jeda sangat kecil sering memakai cut-through.",
+        "istilah": [
+          {
+            "istilah": "Latency",
+            "arti": "jeda waktu sampai data diteruskan"
+          },
+          {
+            "istilah": "Fragment-free",
+            "arti": "cut-through yang menunggu 64 byte pertama"
+          },
+          {
+            "istilah": "QoS",
+            "arti": "Quality of Service, pengaturan prioritas lalu lintas"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "judul": "Unicast, broadcast, dan multicast",
+      "uraian": "Di dalam LAN, frame bisa dikirim ke satu perangkat (unicast), ke semua perangkat (broadcast), atau ke sekelompok perangkat (multicast). Semua perangkat yang bisa dijangkau satu broadcast disebut satu broadcast domain.",
+      "poin": [
+        "Unicast: satu pengirim ke satu penerima, memakai MAC tujuan tertentu",
+        "Broadcast: ke semua perangkat di LAN, MAC tujuan FF:FF:FF:FF:FF:FF",
+        "Multicast: ke anggota kelompok, MAC tujuan IPv4 diawali 01:00:5E",
+        "Switch meneruskan broadcast ke semua port; router tidak meneruskan broadcast"
+      ],
+      "cek": {
+        "pertanyaan": "Frame dengan MAC tujuan FF:FF:FF:FF:FF:FF adalah frame…",
+        "opsi": [
+          "Unicast",
+          "Multicast",
+          "Broadcast"
+        ],
+        "benar": 2,
+        "penjelasan": "FF:FF:FF:FF:FF:FF adalah alamat broadcast: frame itu diterima semua perangkat di jaringan lokal."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Unicast adalah komunikasi paling umum: satu frame untuk satu perangkat, misalnya laptop meminta halaman web lewat router. Hanya kartu jaringan dengan MAC tujuan yang sama yang memproses frame itu.",
+          "Broadcast dikirim ke semua perangkat dengan MAC tujuan FF:FF:FF:FF:FF:FF. Dipakai saat pengirim belum tahu siapa tujuannya, misalnya ARP yang bertanya siapa pemilik sebuah IP, atau perangkat yang mencari server DHCP. Switch meneruskan broadcast ke semua port, tetapi router menghentikannya, sehingga router memisahkan broadcast domain.",
+          "Multicast dikirim ke sekelompok perangkat yang mendaftar, misalnya siaran video ke beberapa komputer sekaligus. MAC multicast IPv4 selalu diawali 01:00:5E, dan untuk IPv6 diawali 33:33.",
+          "Terlalu banyak broadcast membuat semua perangkat sibuk memproses frame yang bukan untuknya. Karena itu jaringan besar dipecah menjadi beberapa broadcast domain lewat router atau VLAN."
+        ],
+        "analogi": "Unicast seperti pesan pribadi, broadcast seperti pengumuman lewat pengeras suara ke seluruh gedung, dan multicast seperti pesan di grup WhatsApp: hanya anggota grup yang menerima.",
+        "contoh": "Saat HP baru tersambung ke Wi-Fi kampus, ia mengirim broadcast DHCP Discover untuk mencari server DHCP. Setelah mendapat alamat, komunikasi berikutnya ke internet memakai unicast.",
+        "istilah": [
+          {
+            "istilah": "Broadcast domain",
+            "arti": "kumpulan perangkat yang menerima broadcast yang sama"
+          },
+          {
+            "istilah": "Multicast",
+            "arti": "satu pengirim ke sekelompok penerima"
+          },
+          {
+            "istilah": "VLAN",
+            "arti": "LAN virtual untuk memecah broadcast domain di satu switch"
+          }
+        ]
+      }
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Lapisan Data Link berada di lapisan ke berapa pada model OSI?",
+      "opsi": [
+        "Lapisan 1",
+        "Lapisan 2",
+        "Lapisan 3",
+        "Lapisan 4"
+      ],
+      "benar": 1,
+      "penjelasan": "Data Link adalah lapisan 2, di atas Physical (lapisan 1) dan di bawah Network (lapisan 3)."
+    },
+    {
+      "pertanyaan": "Sub-lapisan Data Link yang mengatur akses frame ke media adalah…",
+      "opsi": [
+        "LLC",
+        "TCP",
+        "IP",
+        "MAC"
+      ],
+      "benar": 3,
+      "penjelasan": "Sub-lapisan MAC (Media Access Control) mengatur cara frame masuk ke media. LLC menjadi penghubung ke lapisan Network."
+    },
+    {
+      "pertanyaan": "MAC address ditulis dengan 12 digit dalam sistem bilangan…",
+      "opsi": [
+        "Heksadesimal",
+        "Biner",
+        "Oktal",
+        "Desimal"
+      ],
+      "benar": 0,
+      "penjelasan": "48 bit dibagi per 4 bit menjadi 12 digit heksadesimal (0 sampai 9 dan A sampai F)."
+    },
+    {
+      "pertanyaan": "Pada MAC address 00:1A:2B:3C:4D:5E, bagian 00:1A:2B menunjukkan…",
+      "opsi": [
+        "Nomor port switch",
+        "Alamat jaringan",
+        "Kode pabrik (OUI)",
+        "Nomor VLAN"
+      ],
+      "benar": 2,
+      "penjelasan": "24 bit pertama adalah OUI, kode yang diberikan IEEE kepada pabrik kartu jaringan."
+    },
+    {
+      "pertanyaan": "Urutan bagian frame Ethernet yang benar adalah…",
+      "opsi": [
+        "MAC pengirim, MAC tujuan, data, tipe, FCS",
+        "MAC tujuan, MAC pengirim, tipe, data, FCS",
+        "FCS, tipe, MAC tujuan, MAC pengirim, data",
+        "Data, MAC tujuan, MAC pengirim, FCS, tipe"
+      ],
+      "benar": 1,
+      "penjelasan": "MAC tujuan diletakkan paling depan supaya switch bisa segera menentukan port tujuan; FCS selalu di akhir."
+    },
+    {
+      "pertanyaan": "Ukuran minimal sebuah frame Ethernet adalah…",
+      "opsi": [
+        "64 byte",
+        "46 byte",
+        "1500 byte",
+        "1518 byte"
+      ],
+      "benar": 0,
+      "penjelasan": "Frame Ethernet minimal 64 byte dan maksimal 1518 byte. Angka 46 dan 1500 adalah batas bagian data."
+    },
+    {
+      "pertanyaan": "Switch mengisi tabel MAC dengan membaca…",
+      "opsi": [
+        "MAC tujuan setiap frame",
+        "IP tujuan setiap paket",
+        "Nomor port TCP",
+        "MAC pengirim setiap frame"
+      ],
+      "benar": 3,
+      "penjelasan": "Switch mencatat MAC pengirim beserta port asalnya. MAC tujuan dipakai untuk memutuskan ke mana frame dikirim."
+    },
+    {
+      "pertanyaan": "Switch menerima frame di port 3 dengan MAC tujuan yang tercatat di port 3 juga. Switch akan…",
+      "opsi": [
+        "Mem-flood frame ke semua port",
+        "Mengirimnya ke router",
+        "Membuang frame itu (filter)",
+        "Mengirim balik ke pengirim"
+      ],
+      "benar": 2,
+      "penjelasan": "Tujuan berada di sisi yang sama dengan pengirim, jadi frame tidak perlu diteruskan ke port lain dan dibuang (filter)."
+    },
+    {
+      "pertanyaan": "Kelebihan metode cut-through dibanding store-and-forward adalah…",
+      "opsi": [
+        "Jeda penerusan lebih kecil",
+        "Frame rusak selalu dibuang",
+        "Bisa menghubungkan port beda kecepatan",
+        "Memeriksa FCS lebih teliti"
+      ],
+      "benar": 0,
+      "penjelasan": "Cut-through meneruskan frame begitu MAC tujuan terbaca, jadi lebih cepat. Kekurangannya, frame rusak ikut terkirim."
+    },
+    {
+      "pertanyaan": "Perangkat yang memisahkan broadcast domain adalah…",
+      "opsi": [
+        "Hub",
+        "Switch",
+        "Router",
+        "Kabel UTP"
+      ],
+      "benar": 2,
+      "penjelasan": "Switch meneruskan broadcast ke semua port, sedangkan router tidak meneruskan broadcast, sehingga setiap antarmuka router menjadi broadcast domain sendiri."
+    }
+  ]
+}
