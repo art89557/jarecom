@@ -6,12 +6,11 @@
     {
       "id": 1,
       "judul": "Fungsi lapisan Data Link",
-      "uraian": "Lapisan Data Link (lapisan 2 OSI) mengantar data dari satu perangkat ke perangkat berikutnya di dalam satu jaringan lokal. Data dari lapisan Network dibungkus menjadi frame, diberi alamat fisik pengirim dan tujuan, lalu diberi kode pemeriksa kesalahan.",
+      "uraian": "Lapisan Data Link (lapisan 2) membungkus paket dari lapisan Network menjadi frame, lalu mengantarnya ke perangkat berikutnya di jaringan lokal yang sama.",
       "poin": [
-        "Framing: data dibungkus menjadi frame dengan header dan trailer",
-        "Pengalamatan fisik: memakai MAC address, bukan IP address",
-        "Deteksi kesalahan: frame yang rusak dibuang, tidak diperbaiki",
-        "Dua sub-lapisan: LLC (penghubung ke lapisan atas) dan MAC (akses ke media)"
+        "Frame = header (MAC address) + paket + trailer (FCS)",
+        "Memakai MAC address, bukan IP address",
+        "Dua sub-lapisan: LLC (ke lapisan Network) dan MAC (ke media)"
       ],
       "cek": {
         "pertanyaan": "Satuan data di lapisan Data Link disebut…",
@@ -52,12 +51,11 @@
     {
       "id": 2,
       "judul": "MAC address",
-      "uraian": "MAC address adalah alamat fisik kartu jaringan (NIC). Panjangnya 48 bit dan ditulis sebagai 12 digit heksadesimal, misalnya 00:1A:2B:3C:4D:5E. Enam digit pertama, disebut OUI, menunjukkan pabrik pembuatnya.",
+      "uraian": "MAC address adalah alamat fisik 48 bit pada kartu jaringan (NIC), ditulis 12 digit heksadesimal seperti 00:1A:2B:3C:4D:5E.",
       "poin": [
-        "48 bit = 6 byte = 12 digit heksadesimal",
-        "Penulisan: 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, atau 001A.2B3C.4D5E",
-        "24 bit pertama (OUI) dari IEEE untuk pabrik; 24 bit sisanya nomor seri dari pabrik",
-        "FF:FF:FF:FF:FF:FF adalah alamat broadcast, untuk semua perangkat di LAN"
+        "6 digit pertama OUI (kode pabrik), 6 digit sisanya nomor seri",
+        "Bisa ditulis 00:1A:2B:…, 00-1A-2B-…, atau 001A.2B3C.4D5E",
+        "FF:FF:FF:FF:FF:FF adalah broadcast, untuk semua perangkat di LAN"
       ],
       "cek": {
         "pertanyaan": "Berapa panjang sebuah MAC address?",
@@ -98,12 +96,11 @@
     {
       "id": 3,
       "judul": "Isi frame Ethernet",
-      "uraian": "Frame Ethernet berisi MAC tujuan, MAC pengirim, tipe, data, dan FCS. Panjang frame minimal 64 byte dan maksimal 1518 byte. Frame yang lebih pendek atau lebih panjang dari itu dibuang.",
+      "uraian": "Frame Ethernet terdiri dari MAC tujuan, MAC pengirim, tipe, data, dan FCS, dengan panjang total 64 sampai 1518 byte.",
       "poin": [
-        "MAC tujuan (6 byte) dan MAC pengirim (6 byte)",
-        "Tipe/EtherType (2 byte): isi data, misalnya 0x0800 untuk IPv4",
-        "Data (46 sampai 1500 byte), ditambah isian (padding) jika kurang",
-        "FCS (4 byte): kode CRC untuk memeriksa kerusakan"
+        "Tipe (EtherType) menandai isi data, misalnya 0x0800 untuk IPv4",
+        "Data kurang dari 46 byte ditambah isian (padding)",
+        "FCS memeriksa kerusakan; frame rusak atau salah ukuran dibuang"
       ],
       "cek": {
         "pertanyaan": "Bagian frame Ethernet yang dipakai untuk memeriksa apakah frame rusak adalah…",
@@ -144,12 +141,11 @@
     {
       "id": 4,
       "judul": "Cara switch belajar",
-      "uraian": "Switch menyimpan tabel MAC yang mencatat MAC address mana ada di port mana. Tabel itu diisi dengan membaca MAC pengirim setiap frame yang masuk. Lalu switch memutuskan: meneruskan ke satu port (forward), membuang (filter), atau mengirim ke semua port (flood).",
+      "uraian": "Switch belajar dengan mencatat MAC pengirim dan port asalnya di tabel MAC, lalu memakai tabel itu untuk meneruskan frame.",
       "poin": [
-        "Belajar: catat MAC pengirim dan port asalnya di tabel MAC",
-        "Forward: MAC tujuan sudah dikenal, kirim hanya ke port itu",
-        "Filter: tujuan ada di port yang sama dengan asal, frame dibuang",
-        "Flood: MAC tujuan belum dikenal atau broadcast, kirim ke semua port kecuali port asal"
+        "Forward: tujuan sudah tercatat, kirim ke satu port saja",
+        "Filter: tujuan ada di port asal, frame tidak diteruskan",
+        "Flood: tujuan belum tercatat atau broadcast, kirim ke semua port kecuali port asal"
       ],
       "cek": {
         "pertanyaan": "Jika switch belum tahu di port mana MAC tujuan sebuah frame berada, switch akan…",
@@ -200,12 +196,11 @@
     {
       "id": 5,
       "judul": "Metode penerusan frame",
-      "uraian": "Switch bisa meneruskan frame dengan dua cara. Store-and-forward menerima seluruh frame dan memeriksa FCS dulu. Cut-through langsung meneruskan begitu MAC tujuan terbaca, sehingga lebih cepat tetapi frame rusak ikut terkirim.",
+      "uraian": "Switch bisa menunggu sebagian atau seluruh frame sebelum meneruskannya; makin lama menunggu, makin banyak frame rusak yang tersaring.",
       "poin": [
-        "Store-and-forward: terima utuh, periksa FCS, frame rusak dibuang (bawaan switch Cisco)",
-        "Cut-through (fast-forward): teruskan setelah MAC tujuan terbaca, jeda paling kecil",
-        "Fragment-free: tunggu 64 byte pertama, menyaring frame pendek sisa tabrakan",
-        "Store-and-forward juga diperlukan bila kecepatan port masuk dan keluar berbeda"
+        "Store-and-forward: terima utuh dan periksa FCS dulu (bawaan switch Cisco)",
+        "Cut-through: teruskan begitu MAC tujuan terbaca, paling cepat",
+        "Fragment-free: tunggu 64 byte pertama, jalan tengah keduanya"
       ],
       "cek": {
         "pertanyaan": "Metode penerusan yang memeriksa FCS sebelum meneruskan frame adalah…",
@@ -245,12 +240,11 @@
     {
       "id": 6,
       "judul": "Unicast, broadcast, dan multicast",
-      "uraian": "Di dalam LAN, frame bisa dikirim ke satu perangkat (unicast), ke semua perangkat (broadcast), atau ke sekelompok perangkat (multicast). Semua perangkat yang bisa dijangkau satu broadcast disebut satu broadcast domain.",
+      "uraian": "Frame bisa dikirim ke satu perangkat (unicast), ke semua perangkat (broadcast), atau ke sekelompok perangkat (multicast).",
       "poin": [
-        "Unicast: satu pengirim ke satu penerima, memakai MAC tujuan tertentu",
-        "Broadcast: ke semua perangkat di LAN, MAC tujuan FF:FF:FF:FF:FF:FF",
-        "Multicast: ke anggota kelompok, MAC tujuan IPv4 diawali 01:00:5E",
-        "Switch meneruskan broadcast ke semua port; router tidak meneruskan broadcast"
+        "Broadcast memakai MAC tujuan FF:FF:FF:FF:FF:FF",
+        "Multicast IPv4 memakai MAC berawalan 01:00:5E",
+        "Router tidak meneruskan broadcast, jadi router memisahkan broadcast domain"
       ],
       "cek": {
         "pertanyaan": "Frame dengan MAC tujuan FF:FF:FF:FF:FF:FF adalah frame…",
