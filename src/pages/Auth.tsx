@@ -24,7 +24,7 @@ const TOTAL = INTRO.length + 1
 
 /** Gambar slide perkenalan: jalur level dengan lencana, atau topologi Lab. */
 function IntroArt({ art }: { art: 'level' | 'lab' }) {
-  if (art === 'lab') return <div className="paper w-full max-w-[300px] rounded-[22px] border-[1.5px] border-line bg-white p-4"><div className="aspect-[4/3]"><LabThumb n={3} t="open" /></div></div>
+  if (art === 'lab') return <div className="paper w-full max-w-[300px] rounded-[22px] border-2 border-b-[5px] border-line bg-white p-4"><div className="aspect-[4/3]"><LabThumb n={3} t="open" /></div></div>
   return (
     <div className="flex items-end justify-center gap-3" aria-hidden="true">
       <div className="flex flex-col items-center gap-1"><LevelBadge level={1} state="gold" size={76} /><span className="text-sm font-semibold text-ink-soft">Level 1</span></div>
@@ -116,7 +116,7 @@ export function Splash() {
           {CONTOH.opsi.map((o, i) => (
             <button key={o} type="button" role="radio" aria-checked={pick === i} disabled={ok && i !== pick} onClick={() => { if (!ok) setPick(i) }}
               className={`opt min-h-[56px] ${pick === i ? (i === CONTOH.benar ? 'ok' : 'no') : ok ? 'dim' : ''}`}>
-              <span className="font-semibold">{'ABC'[i]}.</span><span className="flex-1">{o}</span>
+              <span className="key">{'ABC'[i]}</span><span className="flex-1">{o}</span>
               {pick === i && (i === CONTOH.benar
                 ? <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="check" size={20} sw={2.8} />Benar</span>
                 : <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="x" size={20} sw={2.8} />Belum tepat</span>)}

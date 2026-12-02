@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useApp } from '../state'
-import { LevelPill, Logo, Netty, XpBadge } from './ui'
+import { Logo, Netty } from './ui'
 import { Icon as Ic, type IconName } from './icons'
 import { levelLabel } from '../lib/engine'
 import Tour from './Tour'
@@ -55,7 +55,7 @@ function AccountMenu({ name, level, xp, onSignOut }: { name: string; level: stri
         <div role="menu" className="pop absolute right-0 top-[52px] z-40 flex w-[240px] flex-col rounded-2xl border border-line bg-white p-2 shadow-[0_12px_32px_rgba(15,27,45,.14)]">
           <div className="mb-1.5 border-b border-line px-3 pb-3 pt-2"><div className="truncate font-bold">{name}</div><div className="help">Level {level} · {xp} XP</div></div>
           {rows.map(([ic, t, to]) => (
-            <button key={to} type="button" role="menuitem" onClick={() => go(to)} className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold hover:bg-bg"><Ic name={ic} size={20} />{t}</button>
+            <button key={to} type="button" role="menuitem" onClick={() => go(to)} className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold hover:bg-muted"><Ic name={ic} size={20} />{t}</button>
           ))}
           <button type="button" role="menuitem" onClick={() => { setOpen(false); onSignOut() }} className="mt-1 flex min-h-[44px] items-center gap-3 rounded-xl border-t border-line px-3 pt-1 text-left text-[15px] font-semibold text-fail hover:bg-fail-soft"><Ic name="logout" size={20} />Keluar</button>
         </div>
@@ -82,7 +82,7 @@ export default function Shell() {
   const wide = /^\/lab\/\d+/.test(pathname) // area kerja lab butuh layar lebar
   // Gaya tautan menu: biru saat aktif.
   const on = (to: string, isActive: boolean) => isActive || (to === '/lab' && pathname.startsWith('/simulasi')) // Lab juga aktif di tab Simulasi
-  const cls = (to: string) => ({ isActive }: { isActive: boolean }) => (on(to, isActive) ? 'bg-primary-soft text-primary' : 'text-ink hover:bg-bg')
+  const cls = (to: string) => ({ isActive }: { isActive: boolean }) => (on(to, isActive) ? 'border-2 border-[#A9BEFB] bg-primary-soft text-primary font-extrabold' : 'border-2 border-transparent text-ink hover:bg-muted')
   return (
     <div className="flex min-h-screen">
       <a href="#isi" onClick={(e) => { e.preventDefault(); main.current?.focus() }} className="sr-only z-[60] rounded-xl bg-white px-4 py-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Lewati ke isi halaman</a>
@@ -97,13 +97,14 @@ export default function Shell() {
         <div className="flex justify-center pb-2"><Netty pose="halo" size={72} lines={[`Halo, ${user?.name.split(' ')[0] ?? 'teman'}!`, 'Aku temani belajar ya.', 'Jangan lupa istirahat sebentar.']} side="atas" /></div>
       </aside>
       <main id="isi" ref={main} tabIndex={-1} className={`min-w-0 flex-1 px-5 pt-8 outline-none md:px-10 md:pb-10 ${wide ? 'pb-6' : 'pb-28'}`}>
-        <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[60px] items-center border-b px-5 transition-colors md:-mx-10 md:px-10 border-line bg-bg/95 backdrop-blur`}>
+        <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[64px] items-center border-b-2 px-5 transition-colors md:-mx-10 md:px-10 border-line bg-bg/95 backdrop-blur`}>
           <div className={`mx-auto flex w-full items-center gap-3 ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}>
             {/* Judul bagian selalu tampil di bar atas (bar menempel saat digulir), sama di semua halaman. */}
             <span className="min-w-0 flex-1 truncate font-display text-[20px] font-bold md:text-[22px]">{title}</span>
             <div className="flex shrink-0 gap-2" aria-label="Ringkasan belajar" data-tour="bar">
-              <XpBadge><Ic name="zap" size={16} sw={2.2} fill="#F5B301" className="mr-1.5" />{progress.xp} XP</XpBadge>
-              <LevelPill><Ic name="award" size={16} sw={2.2} className="mr-1.5" />Level {levelLabel(progress)}</LevelPill>
+              {/* Kartu statistik kecil bergaya tebal (alas bawah), sama dengan tombol dan kartu lain. */}
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-b-4 border-line bg-white px-2.5 text-[15px] font-extrabold text-xp"><Ic name="zap" size={18} sw={2.2} fill="#F5B301" />{progress.xp} XP</span>
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-b-4 border-line bg-white px-2.5 text-[15px] font-extrabold text-primary"><Ic name="award" size={18} sw={2.4} />Level {levelLabel(progress)}</span>
             </div>
             <AccountMenu name={user?.name ?? ''} level={levelLabel(progress)} xp={progress.xp} onSignOut={async () => { await signOut(); nav('/masuk') }} />
           </div>
@@ -111,9 +112,9 @@ export default function Shell() {
         <div className={`mx-auto w-full ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}><Outlet /></div>
       </main>
       {/* Di misi Lab menu bawah disembunyikan supaya area kerja lebih luas; keluar lewat tombol kembali atau menu akun. */}
-      {!wide && <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+      {!wide && <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-20 flex border-t-2 border-line bg-white px-1 pb-[env(safe-area-inset-bottom)] md:hidden">
         {items.map((i) => (
-          <NavLink key={i.to} to={i.to} data-tour={i.tour} className={(s) => `flex min-h-[64px] flex-1 flex-col items-center justify-center gap-0.5 text-sm font-semibold ${on(i.to, s.isActive) ? 'text-primary' : 'text-ink-soft'}`}>
+          <NavLink key={i.to} to={i.to} data-tour={i.tour} className={(s) => `m-1 flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-sm ${on(i.to, s.isActive) ? 'border-[#A9BEFB] bg-primary-soft font-extrabold text-primary' : 'border-transparent font-semibold text-ink-soft'}`}>
             <Icon>{i.icon}</Icon>{i.label}
           </NavLink>
         ))}

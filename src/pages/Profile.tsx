@@ -23,7 +23,7 @@ const chipIc = (i: IconName, soon = false) => (
 /** Baris pengaturan dengan saklar hidup/mati (suara, suara panduan, kurangi animasi). */
 function Toggle({ icon, title, desc, on, onChange }: { icon: IconName; title: string; desc: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="relative flex min-h-[72px] cursor-pointer items-center gap-3.5 px-4 py-3 hover:bg-bg [&+&]:border-t [&+&]:border-[#E6EAF1]">
+    <label className="relative flex min-h-[72px] cursor-pointer items-center gap-3.5 px-4 py-3 hover:bg-muted [&+&]:border-t [&+&]:border-[#E6EAF1]">
       {chipIc(icon)}
       <span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">{title}</span><span className="help leading-snug">{desc}</span></span>
       <input type="checkbox" role="switch" className="peer sr-only" checked={on} onChange={(e) => onChange(e.target.checked)} />
@@ -42,12 +42,12 @@ function Row({ icon, title, desc, to, soon }: { icon: IconName; title: string; d
     </>
   )
   const cls = 'flex min-h-[72px] items-center gap-3.5 px-4 py-3 [&+&]:border-t [&+&]:border-[#E6EAF1]'
-  return soon ? <div role="button" aria-disabled="true" className={`${cls} cursor-not-allowed`}>{inner}</div> : <Link to={to ?? '/'} className={`${cls} hover:bg-bg`}>{inner}</Link>
+  return soon ? <div role="button" aria-disabled="true" className={`${cls} cursor-not-allowed`}>{inner}</div> : <Link to={to ?? '/'} className={`${cls} hover:bg-muted`}>{inner}</Link>
 }
 
 /** Pengelompokan baris pengaturan dengan judul. */
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section><h2 className="mx-1 mb-2 text-base text-[#3D4A5E]">{title}</h2><div className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">{children}</div></section>
+  <section><h2 className="mx-1 mb-2 text-base text-[#3D4A5E]">{title}</h2><div className="overflow-hidden rounded-2xl border-2 border-b-[5px] border-line bg-white">{children}</div></section>
 )
 
 /** Halaman Profil (/profil). */
@@ -158,23 +158,23 @@ export default function Profile() {
           </Group>
           {bip && (
             <Group title="Aplikasi">
-              <button type="button" onClick={() => void promptInstall()} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-bg">
+              <button type="button" onClick={() => void promptInstall()} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-muted">
                 {chipIc('phone')}<span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">Pasang ke layar utama</span><span className="help leading-snug">Buka Jar’ecom seperti aplikasi biasa</span></span><Icon name="arrow" size={20} sw={2.2} className="text-ink-soft" />
               </button>
             </Group>
           )}
           <Group title="Bantuan">
-            <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-bg">
+            <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-muted">
               {chipIc('help')}<span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">Lihat panduan lagi</span><span className="help leading-snug">Ulangi tur singkat cara memakai Jar’ecom</span></span><Icon name="arrow" size={20} sw={2.2} className="text-ink-soft" />
             </button>
             <Row icon="book" title="Bantuan" desc="Baca langkah-langkahnya sebagai teks" to="/bantuan" />
             <Row icon="users" title="Kredit" desc="Tim pengembang, sumber, dan tentang Jar’ecom" to="/kredit" />
           </Group>
           <Group title="Akun">
-            <button type="button" onClick={() => { setNote(''); setDlg('nama') }} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-bg [&+&]:border-t [&+&]:border-[#E6EAF1]">
+            <button type="button" onClick={() => { setNote(''); setDlg('nama') }} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-muted [&+&]:border-t [&+&]:border-[#E6EAF1]">
               {chipIc('edit')}<span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">Ubah nama</span><span className="help leading-snug">Ganti nama yang tampil di profil</span></span><Icon name="arrow" size={20} sw={2.2} className="text-ink-soft" />
             </button>
-            <button type="button" onClick={() => { setNote(''); setDlg('sandi') }} className="flex min-h-[72px] w-full items-center gap-3.5 border-t border-[#E6EAF1] px-4 py-3 text-left hover:bg-bg">
+            <button type="button" onClick={() => { setNote(''); setDlg('sandi') }} className="flex min-h-[72px] w-full items-center gap-3.5 border-t border-[#E6EAF1] px-4 py-3 text-left hover:bg-muted">
               {chipIc('key')}<span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">Ubah kata sandi</span><span className="help leading-snug">Perbarui kata sandi akunmu</span></span><Icon name="arrow" size={20} sw={2.2} className="text-ink-soft" />
             </button>
           </Group>

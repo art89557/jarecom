@@ -17,7 +17,7 @@ function Sheet({ title, id, onClose, children }: { title: string; id: string; on
       <div ref={box} role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()} className="rise w-full max-w-[440px] rounded-t-[26px] bg-white px-5 pb-7 pt-3 shadow-2xl sm:rounded-[26px]">
         <div className="flex items-center justify-between gap-3">
           <h2 id={id} className="text-xl font-bold">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-bg"><Icon name="x" size={22} sw={2.2} /></button>
+          <button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-muted"><Icon name="x" size={22} sw={2.2} /></button>
         </div>
         {children}
       </div>

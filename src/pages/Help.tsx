@@ -36,7 +36,7 @@ export default function Help() {
       </div>
       <section aria-labelledby="langkah">
         <h2 id="langkah" className="mb-2 text-[20px] font-bold">Langkah tur</h2>
-        <ol className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
+        <ol className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white">
           {TOUR_STEPS.map((s, k) => (
             <li key={s.target} className="flex items-start gap-3.5 px-4 py-3.5 [&+&]:border-t [&+&]:border-[#E6EAF1]">
               <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] font-bold text-[#1B46D1]">{k + 1}</span>
@@ -51,7 +51,7 @@ export default function Help() {
           <p className="text-[15px] text-[#33415A]">Muncul saat pertama membuka misi Lab. Ulangi kapan saja lewat tombol Tur di halaman misi.</p>
           <Link to="/lab/1" state={{ tur: true }} className="btn2 shrink-0 gap-2 sm:!w-auto sm:px-5"><Icon name="play" size={20} sw={2.2} />Ulangi tur Lab</Link>
         </div>
-        <ol className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
+        <ol className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white">
           {LAB_TOUR_STEPS.map((s, k) => (
             <li key={s.target} className="flex items-start gap-3.5 px-4 py-3.5 [&+&]:border-t [&+&]:border-[#E6EAF1]">
               <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] font-bold text-[#1B46D1]">{k + 1}</span>
@@ -77,7 +77,7 @@ export default function Help() {
       </section>
       <section aria-labelledby="faq">
         <h2 id="faq" className="mb-2 text-[20px] font-bold">Pertanyaan umum</h2>
-        <div className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
+        <div className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group px-4 [&+&]:border-t [&+&]:border-[#E6EAF1]">
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 text-[16px] font-semibold">{q}<Icon name="chevd" size={20} className="shrink-0 transition group-open:rotate-180" /></summary>

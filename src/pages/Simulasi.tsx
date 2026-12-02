@@ -50,7 +50,7 @@ export function SimList() {
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {SIMS.map((s) => (
           <li key={s.slug}>
-            <Link to={`/simulasi/${s.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+            <Link to={`/simulasi/${s.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
               <span className={`paper block h-[130px] w-full px-4 py-3 ${SIM_BG[s.slug] ?? 'bg-primary-soft'}`}><SimThumb slug={s.slug} /></span>
               <span className="flex flex-col gap-1.5 p-4">
                 <span className="text-sm font-bold uppercase tracking-wider text-ink-soft">{s.level}</span>
@@ -131,7 +131,7 @@ function Recap({ slug }: { slug: string }) {
 // ---------------------------------------------------------------- Bagian bersama
 
 const Card = ({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) => (
-  <section className={`paper rounded-[18px] border-[1.5px] border-line bg-white p-4 md:p-5 ${className}`}>
+  <section className={`paper rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4 md:p-5 ${className}`}>
     {title && <h2 className="mb-3 text-[18px] font-bold">{title}</h2>}
     {children}
   </section>
@@ -243,7 +243,7 @@ function KabelQuiz() {
         {Q.map(([q, k], i) => {
           const a = ans[i]
           return (
-            <li key={q} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-bg px-3 py-2">
+            <li key={q} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2">
               <span className="text-[15px] font-semibold">{q}</span>
               <span className="flex gap-1.5">
                 {(['straight', 'cross'] as const).map((c) => (
@@ -451,7 +451,7 @@ function IpBiner() {
         <p className="text-center font-mono text-[15px] text-ink-soft md:text-[17px]">{o.map((x) => x.toString(2).padStart(8, '0')).join('.')}</p>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {o.map((x, i) => (
-            <fieldset key={i} className="rounded-xl bg-bg p-3">
+            <fieldset key={i} className="rounded-xl bg-muted p-3">
               <legend className="sr-only">Oktet {i + 1}</legend>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[15px] font-bold">Oktet {i + 1}</span>
@@ -520,7 +520,7 @@ function Subnet() {
             <p className="mt-2 text-[14px]"><span className="mr-1 inline-block h-3 w-3 rounded bg-primary align-middle" /> {pre} bit network <span className="ml-3 mr-1 inline-block h-3 w-3 rounded bg-[#FEF3C7] align-middle" /> {32 - pre} bit host</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {[['Subnet mask', toIp(r.mask)], ['Network', `${toIp(r.net)}/${pre}`], ['Broadcast', toIp(r.bc)], ['Host pertama', toIp(r.net + 1)], ['Host terakhir', toIp(r.bc - 1)], ['Jumlah host', `${r.hosts.toLocaleString('id-ID')} (2^${32 - pre} − 2)`]].map(([k, v]) => (
-                <div key={k} className="rounded-xl bg-bg px-3 py-2.5"><p className="text-[14px] text-ink-soft">{k}</p><p className="font-mono text-[17px] font-bold">{v}</p></div>))}
+                <div key={k} className="rounded-xl bg-muted px-3 py-2.5"><p className="text-[14px] text-ink-soft">{k}</p><p className="font-mono text-[17px] font-bold">{v}</p></div>))}
             </div>
           </>
         )}

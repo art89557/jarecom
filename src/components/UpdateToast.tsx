@@ -14,7 +14,7 @@ export default function UpdateToast() {
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-[#1B46D1]"><Icon name="sparkle" size={22} sw={2.2} /></span>
       <span className="min-w-[180px] flex-1 text-[15px] leading-snug"><b className="block">Versi baru tersedia</b><span className="text-ink-soft">Muat ulang untuk memakainya.</span></span>
       <span className="ml-auto flex gap-2">
-      <button type="button" onClick={() => setShow(false)} className="min-h-[44px] shrink-0 rounded-xl px-3 text-[15px] font-semibold text-ink-soft hover:bg-bg">Nanti</button>
+      <button type="button" onClick={() => setShow(false)} className="min-h-[44px] shrink-0 rounded-xl px-3 text-[15px] font-semibold text-ink-soft hover:bg-muted">Nanti</button>
       <button type="button" disabled={busy} onClick={() => { setBusy(true); void applyUpdate() }} className="min-h-[44px] shrink-0 rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-dark disabled:opacity-60">Muat ulang</button>
       </span>
     </div>

@@ -11,7 +11,7 @@ const Heading = ({ id, children }: { id: string; label?: string; children: strin
 /** Kartu satu anggota: foto bulat (atau inisial jika foto belum ada), nama, NIM, dan peran. */
 function Kartu({ a }: { a: Anggota }) {
   return (
-    <li className="flex flex-col items-center rounded-[18px] border-[1.5px] border-line bg-white px-4 pb-5 pt-6 text-center">
+    <li className="flex flex-col items-center rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 pb-5 pt-6 text-center">
       {a.foto ? (
         <img src={a.foto} alt={`Foto ${a.nama}`} width={88} height={88} className="h-[88px] w-[88px] rounded-full object-cover" />
       ) : (
@@ -39,7 +39,7 @@ export default function Credit() {
         <Heading id="dosen" label="Dosen pengampu">Dosen Pengampu</Heading>
         <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
           {DOSEN.map((d) => (
-            <li key={d.nama} className="flex items-center gap-4 rounded-[18px] border-[1.5px] border-line bg-white p-4">
+            <li key={d.nama} className="flex items-center gap-4 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4">
               <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft font-display text-[24px] font-bold text-[#1B46D1]">{d.nama.charAt(0)}</span>
               <div className="min-w-0">
                 <h3 className="text-[17px] font-bold leading-snug">{d.nama}</h3>
@@ -53,7 +53,7 @@ export default function Credit() {
 
       <section aria-labelledby="sumber">
         <Heading id="sumber" label="Sumber dan referensi">Sumber &amp; Referensi</Heading>
-        <div className="flex flex-col gap-4 rounded-[18px] border-[1.5px] border-line bg-white p-4 md:p-5">
+        <div className="flex flex-col gap-4 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4 md:p-5">
           {SUMBER.map((g) => (
             <div key={g.judul}>
               <h3 className="text-[17px] font-bold">{g.judul}</h3>
@@ -71,7 +71,7 @@ export default function Credit() {
 
       <section aria-labelledby="tentang">
         <Heading id="tentang" label="Tentang">Tentang Jar’ecom</Heading>
-        <div className="flex flex-col gap-5 rounded-[18px] border-[1.5px] border-line bg-white p-4 md:flex-row md:p-6">
+        <div className="flex flex-col gap-5 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4 md:flex-row md:p-6">
           <div className="flex shrink-0 justify-center md:items-start"><Netty pose="senang" size={120} label="Netty, maskot Jar’ecom" bob /></div>
           <div className="min-w-0 flex-1">
             <h3 className="text-[19px] font-bold">Belajar jaringan komputer, selangkah demi selangkah</h3>
@@ -79,7 +79,7 @@ export default function Credit() {
               Jar’ecom adalah aplikasi belajar Jaringan Komputer untuk mahasiswa. Ada 11 level yang terbuka berurutan: baca materi, jawab cek pemahaman, lalu kerjakan kuis. Netty, si maskot, menemanimu: berpikir saat kamu memilih, senang saat benar, dan merayakan setiap level yang selesai.
             </p>
             <p className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-bg px-2.5 py-1 font-mono text-[14px] font-semibold">Versi {VERSI}</span>
+              <span className="rounded-lg bg-muted px-2.5 py-1 font-mono text-[14px] font-semibold">Versi {VERSI}</span>
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary-soft px-2.5 py-1 text-[14px] font-semibold text-[#1B46D1]"><Icon name="phone" size={16} sw={2.2} />PWA, bisa dipasang di perangkat</span>
             </p>
             <h4 className="mt-4 text-[16px] font-bold">Riwayat perubahan</h4>

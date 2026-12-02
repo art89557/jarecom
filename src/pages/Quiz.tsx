@@ -71,7 +71,7 @@ function PrepSheet({ n, onClose }: { n: number; onClose: () => void }) {
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/55 md:items-center" onClick={onClose}>
       <div ref={box} role="dialog" aria-modal="true" aria-label={`Persiapan kuis Level ${n}`} onClick={(e) => e.stopPropagation()} className="rise w-full rounded-t-[26px] bg-white px-5 pb-7 pt-3 shadow-2xl md:w-[460px] md:rounded-[26px] md:px-7">
         <div className="mx-auto mb-1 h-[5px] w-11 rounded-full bg-[#C9D1DE] md:hidden" />
-        <div className="flex justify-end"><button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-bg"><Icon name="x" size={22} sw={2.2} /></button></div>
+        <div className="flex justify-end"><button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-muted"><Icon name="x" size={22} sw={2.2} /></button></div>
         <div className="-mt-3 flex flex-col items-center gap-1 text-center">
           {st === 'ready' ? <ReadyBadge size={110} /> : <LevelBadge level={n} state={st === 'gold' ? 'gold' : 'got'} size={110} />}
           <div className="mt-1 text-sm font-semibold text-ink-soft">LEVEL {n}</div>
@@ -244,7 +244,7 @@ export function QuizPlay() {
         <span className="text-sm font-semibold text-ink-soft">Soal {i + 1} dari {qs.length}</span>
       </div>
       <div className="flex gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={qs.length} aria-valuenow={i + 1} aria-label="Nomor soal">
-        {qs.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k <= i ? 'bg-quiz' : 'bg-line'}`} />)}
+        {qs.map((_, k) => <span key={k} className={`h-3 flex-1 rounded-full ${k <= i ? 'bg-quiz' : 'bg-line'}`} />)}
       </div>
       <p className="text-sm font-semibold text-quiz">Kuis Level {n} · {lv.judul}</p>
       <div className="flex items-start gap-3">
@@ -258,7 +258,7 @@ export function QuizPlay() {
           else if (sel === k) c = 'sel'
           return (
             <button key={o} type="button" disabled={!!fb} aria-pressed={sel === k} onClick={() => { setSel(k); play('tekan') }} className={`opt ${c}`}>
-              <span className="font-semibold">{'ABCD'[k]}.</span><span className="flex-1">{o}</span>
+              <span className="key">{'ABCD'[k]}</span><span className="flex-1">{o}</span>
               {fb && k === fb.benar && <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="check" size={20} sw={2.8} />{k === sel ? 'Benar' : 'Jawaban benar'}</span>}
               {fb && k !== fb.benar && k === sel && <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="x" size={20} sw={2.8} />Belum tepat</span>}
             </button>
@@ -267,7 +267,7 @@ export function QuizPlay() {
       </div>
       <ErrorMsg>{err}</ErrorMsg>
       {fb ? (
-        <div role="status" className={`rise flex flex-col gap-3 rounded-[18px] border-[1.5px] p-4 ${right ? 'border-pass bg-pass-soft' : 'border-fail bg-fail-soft'}`}>
+        <div role="status" className={`rise flex flex-col gap-3 rounded-[18px] border-2 border-b-[5px] p-4 ${right ? 'border-pass bg-pass-soft' : 'border-fail bg-fail-soft'}`}>
           <div className="flex items-center gap-3">
             <Netty pose={right ? 'menari' : 'khawatir'} size={84} label={right ? 'Netty menari' : 'Netty khawatir'} />
             <div className={right ? 'text-pass-ink' : 'text-fail-ink'}>
@@ -284,10 +284,10 @@ export function QuizPlay() {
           ) })()}
           {/* Tonton lagi: adegan video level ini yang paling cocok dengan soal, diputar di tempat. */}
           {!right && (() => { const v = getVideo(n); const bb = v && babCocok(v, `${q.pertanyaan} ${fb.penjelasan}`); return v && bb ? <KlipAdegan key={`${i}-${bb.t}`} data={v} awal={bb.t} /> : null })()}
-          <button className="btn" disabled={busy} onClick={() => void next()}>{lastQ ? 'Lihat hasil' : 'Soal berikutnya'}</button>
+          <button className={`btn ${right ? 'pass' : ''}`} disabled={busy} onClick={() => void next()}>{lastQ ? 'Lihat hasil' : 'Soal berikutnya'}</button>
         </div>
       ) : (
-        <button className="btn mt-2" disabled={sel === null || busy} onClick={() => void check()}>Periksa jawaban</button>
+        <button className="btn quiz mt-2" disabled={sel === null || busy} onClick={() => void check()}>Periksa jawaban</button>
       )}
       {leave && <Confirm title="Keluar dari kuis?" body={`Jawaban soal 1 sampai ${i + 1} belum disimpan. Kalau keluar, kamu mulai lagi dari soal 1.`} ok="Ya, keluar" cancel="Lanjutkan kuis" onOk={() => nav('/kuis')} onCancel={() => setLeave(false)} />}
       {guard.pending && <Confirm title="Keluar dari kuis?" body={`Jawaban soal 1 sampai ${i + 1} belum disimpan. Kalau pindah halaman, kamu mulai lagi dari soal 1.`} ok="Ya, keluar" cancel="Lanjutkan kuis" onOk={guard.leave} onCancel={guard.stay} />}

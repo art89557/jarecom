@@ -9,7 +9,7 @@ import { Netty, Ring } from '../components/ui'
 import { Icon, LevelBadge, type IconName } from '../components/icons'
 
 // Nama pendek tiap level (urut level 1 sampai 11) untuk petak peta panas.
-const SHORT = ['Jaringan Terkini', 'IP Address', 'Topologi', 'OSI vs TCP/IP', 'Physical Layer', 'Netmask', 'Subnetting', 'Routing', 'VPN', 'Manajemen', 'Keamanan']
+const SHORT = ['Pengantar Jaringan', 'Topologi dan Media', 'OSI dan TCP/IP', 'Ethernet dan Switch', 'IPv4', 'Subnetting', 'IPv6 dan ARP', 'Routing', 'TCP, UDP, DNS', 'Keamanan dan WLAN', 'Desain Jaringan']
 // Gaya petak peta panas per status, dan nama status untuk pembaca layar.
 const HEAT_CLS: Record<HeatState, string> = {
   gold: 'border-[#B8860B] bg-xp-soft text-[#5C3A00]',
@@ -133,7 +133,7 @@ function Detail({ n, progress }: { n: number; progress: Progress }) {
           <b className={`text-[15px] ${x === '-' ? 'text-ink-soft' : 'text-xp'}`}>{x}</b>
         </div>
       ))}
-      <div className="flex items-center justify-between rounded-xl bg-bg px-3.5 py-3"><span className="text-[15px] text-[#3D4A5E]">XP dari level ini</span><b className="font-display text-xl">{levelXp(n, progress)} <span className="text-[15px] font-medium text-ink-soft">dari {LEVEL_XP_MAX}</span></b></div>
+      <div className="flex items-center justify-between rounded-xl bg-muted px-3.5 py-3"><span className="text-[15px] text-[#3D4A5E]">XP dari level ini</span><b className="font-display text-xl">{levelXp(n, progress)} <span className="text-[15px] font-medium text-ink-soft">dari {LEVEL_XP_MAX}</span></b></div>
       <Link to="/materi" className="btn2 min-h-[48px] border-primary text-primary">Lihat di Peta level</Link>
     </div>
   )
@@ -193,7 +193,7 @@ function Riwayat({ progress, aside }: { progress: Progress; aside?: boolean }) {
   ) : (
     <div className="flex flex-col gap-4">
       {groups.map((g) => (
-        <div key={g.label}><div className="mx-1 mb-1.5 text-sm font-bold tracking-wide text-ink-soft">{g.label.toUpperCase()}</div><div className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">{g.items.map((e, i) => <EventRow key={`${e.type}${e.level}${i}`} e={e} progress={progress} />)}</div></div>
+        <div key={g.label}><div className="mx-1 mb-1.5 text-sm font-bold tracking-wide text-ink-soft">{g.label.toUpperCase()}</div><div className="overflow-hidden rounded-2xl border-2 border-b-[5px] border-line bg-white">{g.items.map((e, i) => <EventRow key={`${e.type}${e.level}${i}`} e={e} progress={progress} />)}</div></div>
       ))}
     </div>
   )
@@ -209,7 +209,7 @@ function DetailSheet({ n, progress, onClose }: { n: number; progress: Progress; 
     <div className="fixed inset-0 z-40 flex items-end bg-ink/55 lg:hidden" onClick={onClose}>
       <div ref={box} role="dialog" aria-modal="true" aria-label={`Detail Level ${n}`} onClick={(e) => e.stopPropagation()} className="rise max-h-[85vh] w-full overflow-y-auto rounded-t-[26px] bg-white px-5 pb-7 pt-3 shadow-2xl">
         <div className="mx-auto mb-1 h-[5px] w-11 rounded-full bg-[#C9D1DE]" />
-        <div className="flex justify-end"><button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-bg"><Icon name="x" size={22} sw={2.2} /></button></div>
+        <div className="flex justify-end"><button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-muted"><Icon name="x" size={22} sw={2.2} /></button></div>
         <div className="-mt-3"><Detail n={n} progress={progress} /></div>
       </div>
     </div>
@@ -284,7 +284,7 @@ export default function ProgressPage({ tab }: { tab: 'ringkasan' | 'lencana' | '
           </div>
           <aside className="hidden w-[380px] shrink-0 flex-col gap-4 lg:flex" aria-label="Detail level">
             <section className="card p-5"><Detail n={defSel} progress={progress} /></section>
-            <section className="overflow-hidden rounded-[20px] border-[1.5px] border-line bg-white pt-1.5">
+            <section className="overflow-hidden rounded-[20px] border-2 border-b-[5px] border-line bg-white pt-1.5">
               <div className="flex items-center justify-between px-4 pb-1.5 pt-3"><h2 className="text-lg font-bold">Riwayat XP terbaru</h2><Link to="/progres/riwayat" className="link text-[15px]">Lihat semua</Link></div>
               {progress.events.length === 0 ? <p className="help px-4 pb-4">Belum ada riwayat.</p> : progress.events.slice(0, 3).map((e, i) => <EventRow key={i} e={e} progress={progress} />)}
             </section>

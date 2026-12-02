@@ -321,7 +321,7 @@ function Mission() {
           {pdus.length === 0 ? <p className="help">Belum ada PDU. Pilih Add Simple PDU, klik PC pengirim lalu PC tujuan.</p> : (
             <ul className="flex flex-col gap-1.5">
               {pdus.slice(-6).reverse().map((p) => (
-                <li key={p.n} className="flex items-center justify-between gap-2 rounded-lg bg-bg px-2.5 py-2 text-[14px]">
+                <li key={p.n} className="flex items-center justify-between gap-2 rounded-lg bg-muted px-2.5 py-2 text-[14px]">
                   <span className="truncate">#{p.n} {p.cmd === 'ping' ? 'ping ' : p.cmd === 'tracert' ? 'tracert ' : ''}{p.src} → {p.dst}</span>
                   <span className={`shrink-0 font-bold ${p.ok ? 'text-[#15803D]' : 'text-[#B91C1C]'}`}>{p.ok ? 'Successful' : 'Failed'}</span>
                 </li>))}
@@ -347,7 +347,7 @@ function Mission() {
             </span>}
           </div>
           <p className="border-b border-line bg-primary-soft px-3 py-2 text-[15px] font-semibold text-[#1B46D1] lg:hidden">{step < m.steps.length ? `Langkah ${step + 1}/${m.steps.length}: ${cur.text}` : 'Semua langkah selesai'}</p>
-          <p className="border-b border-line bg-bg px-3 py-2 text-[14px] text-[#33415A]" aria-live="polite">{status}</p>
+          <p className="border-b border-line bg-muted px-3 py-2 text-[14px] text-[#33415A]" aria-live="polite">{status}</p>
 
           <div ref={area} data-tour="lab-area" onPointerMove={move} onPointerUp={up} onPointerLeave={up} className="paper lab-grid relative min-h-[52vh] w-full touch-none select-none lg:min-h-[320px]" style={{ aspectRatio: `${W} / ${H}` }}>
             <button type="button" aria-label={tool === 'place' ? 'Logical Workspace: taruh perangkat' : 'Logical Workspace'} onClick={areaClick} className={`absolute inset-0 h-full w-full ${tool === 'place' ? 'cursor-crosshair' : 'cursor-default'}`} />
@@ -415,7 +415,7 @@ function Mission() {
                 <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border px-3 text-[14px] font-bold ${cat === k ? 'border-ink bg-ink text-white' : 'border-line bg-white'}`}>{t}</button>
               ))}
               <button type="button" aria-pressed={allTools} onClick={() => setAllTools((v) => !v)} title="Tampilkan semua perangkat dan kabel, bukan hanya yang dipakai misi ini"
-                className={`ml-auto min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-3 text-[14px] font-semibold ${allTools ? 'bg-primary-soft text-[#1B46D1]' : 'text-ink-soft hover:bg-bg'}`}>{allTools ? 'Alat misi ini saja' : 'Semua alat'}</button>
+                className={`ml-auto min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-3 text-[14px] font-semibold ${allTools ? 'bg-primary-soft text-[#1B46D1]' : 'text-ink-soft hover:bg-muted'}`}>{allTools ? 'Alat misi ini saja' : 'Semua alat'}</button>
             </div>
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap">
               {cat === 'network' && (['router', 'switch', 'hub'] as DevType[]).filter((t) => (t !== 'router' || show.router) && (t !== 'hub' || show.hub)).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}

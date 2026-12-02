@@ -78,10 +78,10 @@ export function DeviceDialog({ d, net, onClose, onChange, onCmd }: { d: Dev; net
       <div ref={ref} tabIndex={-1} onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[22px] bg-white p-5 outline-none">
         <div className="flex items-center justify-between gap-3">
           <h2 id="devt" className="text-[20px] font-bold">{d.name} <span className="text-[14px] font-medium text-ink-soft">{MODEL[d.type]}</span></h2>
-          <button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-bg"><Icon name="x" size={20} /></button>
+          <button type="button" onClick={onClose} aria-label="Tutup" className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-muted"><Icon name="x" size={20} /></button>
         </div>
         <div className="mt-3 flex gap-2" role="tablist">
-          {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" onClick={() => setTab(t)} className={`min-h-[44px] rounded-xl px-4 text-[14px] font-bold ${tab === t ? 'bg-ink text-white' : 'bg-bg'}`}>{t === 'physical' ? 'Physical' : t === 'config' ? 'Config' : 'Desktop'}</button>)}
+          {tabs.map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" onClick={() => setTab(t)} className={`min-h-[44px] rounded-xl px-4 text-[14px] font-bold ${tab === t ? 'bg-ink text-white' : 'bg-muted'}`}>{t === 'physical' ? 'Physical' : t === 'config' ? 'Config' : 'Desktop'}</button>)}
         </div>
         {tab === 'physical' && (
           <div className="mt-4 flex items-center gap-3">
@@ -99,7 +99,7 @@ export function DeviceDialog({ d, net, onClose, onChange, onCmd }: { d: Dev; net
               const v = d.ips?.[p] ?? { ip: '', mask: '' }
               const set = (k: 'ip' | 'mask', val: string) => onChange({ ...d, ips: { ...d.ips, [p]: { ...v, [k]: val } } })
               return (
-                <div key={p} className="flex flex-col gap-2 rounded-xl bg-bg p-3">
+                <div key={p} className="flex flex-col gap-2 rounded-xl bg-muted p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[15px]"><b>{portName(p)}</b><br /><span className="text-[14px] text-ink-soft">{c ? `ke ${c.to}` : 'belum tersambung'}</span></span>
                     <PortToggle on={!d.off[p]} onToggle={() => onChange({ ...d, off: { ...d.off, [p]: !d.off[p] } })} />
@@ -111,7 +111,7 @@ export function DeviceDialog({ d, net, onClose, onChange, onCmd }: { d: Dev; net
             {d.type !== 'router' && (ports.length === 0 ? <p className="help">Belum ada kabel tersambung ke perangkat ini.</p> : (
               <ul className="flex flex-col gap-2">
                 {ports.map((p) => (
-                  <li key={p.port} className="flex items-center justify-between gap-3 rounded-xl bg-bg px-3 py-2">
+                  <li key={p.port} className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2">
                     <span className="text-[15px]"><b>{portName(p.port)}</b><br /><span className="text-[14px] text-ink-soft">ke {p.to}{p.wrong ? ' · kabel salah jenis' : ''}</span></span>
                     <PortToggle on={!d.off[p.port]} onToggle={() => onChange({ ...d, off: { ...d.off, [p.port]: !d.off[p.port] } })} />
                   </li>))}
