@@ -1,0 +1,331 @@
+{
+  "level": 1,
+  "judul": "Pengantar Jaringan dan Teknologi Terkini",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 1) dan RPS Jaringan Komputer UNESA 2026 (minggu 1 dan 4). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Apa itu jaringan komputer",
+      "uraian": "Jaringan komputer adalah dua perangkat atau lebih yang saling terhubung untuk bertukar data dan berbagi sumber daya.",
+      "poin": [
+        "Bertukar data: pesan, file, video, halaman web",
+        "Berbagi sumber daya: printer, penyimpanan, koneksi internet",
+        "Terhubung lewat kabel atau tanpa kabel (nirkabel)"
+      ],
+      "cek": {
+        "pertanyaan": "Kumpulan perangkat yang saling terhubung untuk berbagi data disebut…",
+        "opsi": [
+          "Jaringan komputer",
+          "Sistem operasi",
+          "Basis data"
+        ],
+        "benar": 0,
+        "penjelasan": "Jaringan komputer menghubungkan perangkat agar bisa berbagi data. Sistem operasi mengatur satu perangkat, dan basis data adalah tempat menyimpan data."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Satu laptop saja sudah bisa mengetik dan menyimpan file. Tetapi begitu laptop itu perlu mengirim tugas ke dosen, mencetak di printer lab, atau membuka web, ia butuh perangkat lain. Hubungan antarperangkat inilah yang disebut jaringan komputer.",
+          "Syarat minimalnya ada tiga: dua perangkat atau lebih, media penghubung (kabel atau sinyal radio), dan aturan bersama tentang cara bertukar data yang disebut protokol. Tanpa protokol, perangkat yang terhubung pun tidak bisa saling memahami.",
+          "Manfaat utamanya adalah berbagi. Satu printer bisa dipakai satu ruangan, satu koneksi internet bisa dipakai satu rumah, dan satu server bisa menyimpan file untuk ratusan pengguna."
+        ],
+        "analogi": "Jaringan seperti grup chat kelas: anggotanya perangkat, sinyal atau kabel adalah jalurnya, dan bahasa yang sama adalah protokolnya. Tanpa bahasa yang sama, pesan sampai tapi tidak dipahami.",
+        "contoh": "Saat kamu mengirim foto lewat WhatsApp, foto itu melewati jaringan Wi-Fi rumah, jaringan operator, lalu internet sampai ke HP temanmu.",
+        "istilah": [
+          {
+            "istilah": "Protokol",
+            "arti": "aturan bersama tentang cara perangkat bertukar data"
+          },
+          {
+            "istilah": "Sumber daya",
+            "arti": "sesuatu yang bisa dipakai bersama, misalnya printer, file, atau koneksi internet"
+          }
+        ]
+      },
+      "gambar": "jaringan"
+    },
+    {
+      "id": 2,
+      "judul": "Komponen jaringan",
+      "uraian": "Setiap jaringan tersusun dari tiga jenis komponen: perangkat akhir, perangkat perantara, dan media.",
+      "poin": [
+        "Perangkat akhir: asal atau tujuan data, misalnya HP, laptop, server",
+        "Perangkat perantara: meneruskan data, misalnya switch, router, access point",
+        "Media: jalur data, misalnya kabel UTP, serat optik, gelombang radio"
+      ],
+      "cek": {
+        "pertanyaan": "Router termasuk jenis komponen jaringan yang mana?",
+        "opsi": [
+          "Perangkat akhir",
+          "Perangkat perantara",
+          "Media"
+        ],
+        "benar": 1,
+        "penjelasan": "Router meneruskan data antarjaringan, jadi termasuk perangkat perantara. Perangkat akhir adalah asal atau tujuan data, seperti laptop."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Perangkat akhir (end device) adalah tempat data dibuat atau dipakai. Laptop yang membuka web, HP yang memutar video, dan server yang menyimpan halaman web semuanya perangkat akhir.",
+          "Perangkat perantara (intermediary device) tidak membuat data, tetapi meneruskannya. Switch menghubungkan perangkat di satu jaringan lokal, router menghubungkan jaringan yang berbeda, dan access point menghubungkan perangkat nirkabel ke jaringan kabel.",
+          "Media adalah jalur fisik yang dilewati data: kabel tembaga UTP, kabel serat optik yang membawa cahaya, atau gelombang radio pada Wi-Fi dan seluler. Media dibahas lebih dalam di Level 2."
+        ],
+        "analogi": "Dalam sistem pos, pengirim dan penerima adalah perangkat akhir, kantor pos yang menyortir surat adalah perangkat perantara, dan jalan raya adalah medianya.",
+        "contoh": "Di rumah: HP dan laptop adalah perangkat akhir, router Wi-Fi dari provider adalah perangkat perantara, dan sinyal Wi-Fi serta kabel fiber ke rumah adalah medianya.",
+        "istilah": [
+          {
+            "istilah": "End device",
+            "arti": "perangkat akhir, asal atau tujuan data"
+          },
+          {
+            "istilah": "Intermediary device",
+            "arti": "perangkat perantara yang meneruskan data"
+          },
+          {
+            "istilah": "Access point",
+            "arti": "perangkat yang memancarkan Wi-Fi dan menyambungkannya ke jaringan kabel"
+          }
+        ]
+      },
+      "gambar": "komponen"
+    },
+    {
+      "id": 3,
+      "judul": "Jenis jaringan berdasarkan cakupan",
+      "uraian": "Berdasarkan luas wilayahnya, jaringan dibagi menjadi PAN, LAN, MAN, dan WAN, dengan internet sebagai WAN terbesar.",
+      "poin": [
+        "PAN: sekitar tubuh, misalnya HP ke earbud Bluetooth",
+        "LAN: satu rumah, gedung, atau kampus; MAN: satu kota",
+        "WAN: antarkota atau antarnegara; internet adalah WAN terbesar"
+      ],
+      "cek": {
+        "pertanyaan": "Jaringan di dalam satu gedung kampus termasuk jenis…",
+        "opsi": [
+          "PAN",
+          "LAN",
+          "WAN"
+        ],
+        "benar": 1,
+        "penjelasan": "Satu gedung atau satu kampus adalah cakupan LAN (Local Area Network). PAN lebih kecil, sekitar tubuh; WAN jauh lebih luas, antarkota atau antarnegara."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "PAN (Personal Area Network) menghubungkan perangkat milik satu orang dalam jarak beberapa meter, biasanya lewat Bluetooth. Contohnya HP yang tersambung ke jam pintar dan earbud.",
+          "LAN (Local Area Network) mencakup satu rumah, kantor, gedung, atau kampus. Biasanya dimiliki dan diatur satu pihak, cepat, dan memakai kabel Ethernet serta Wi-Fi. MAN (Metropolitan Area Network) menghubungkan beberapa LAN dalam satu kota, misalnya jaringan kantor pemerintah kota.",
+          "WAN (Wide Area Network) menghubungkan jaringan antarkota, antarpulau, bahkan antarnegara, biasanya memakai infrastruktur penyedia layanan. Internet adalah gabungan jaringan sedunia, sehingga disebut WAN terbesar."
+        ],
+        "analogi": "Bayangkan jalan: gang di depan rumah adalah PAN, jalan kompleks adalah LAN, jalan raya kota adalah MAN, dan jalan tol antarprovinsi adalah WAN.",
+        "contoh": "Laptopmu memakai PAN untuk mouse Bluetooth, LAN untuk Wi-Fi kampus, dan WAN (internet) saat membuka situs yang servernya di luar negeri.",
+        "istilah": [
+          {
+            "istilah": "PAN",
+            "arti": "Personal Area Network, jaringan pribadi beberapa meter"
+          },
+          {
+            "istilah": "LAN",
+            "arti": "Local Area Network, jaringan satu gedung atau kampus"
+          },
+          {
+            "istilah": "WAN",
+            "arti": "Wide Area Network, jaringan antarkota atau antarnegara"
+          }
+        ]
+      },
+      "gambar": "cakupan"
+    },
+    {
+      "id": 4,
+      "judul": "Internet, intranet, dan ekstranet",
+      "uraian": "Internet terbuka untuk siapa saja, intranet hanya untuk orang di dalam organisasi, dan ekstranet membuka sebagian intranet untuk mitra tertentu.",
+      "poin": [
+        "Internet: jaringan publik sedunia, siapa saja bisa mengakses",
+        "Intranet: jaringan internal, misalnya portal karyawan atau SIA kampus",
+        "Ekstranet: akses terbatas untuk pihak luar terpilih, dengan login"
+      ],
+      "cek": {
+        "pertanyaan": "Portal pemasok yang hanya bisa dibuka mitra perusahaan dengan akun khusus adalah contoh…",
+        "opsi": [
+          "Internet",
+          "Intranet",
+          "Ekstranet"
+        ],
+        "benar": 2,
+        "penjelasan": "Ekstranet membuka sebagian jaringan internal untuk pihak luar terpilih, seperti pemasok. Intranet hanya untuk orang di dalam organisasi."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Internet adalah jaringan publik yang menghubungkan jutaan jaringan di seluruh dunia. Siapa pun yang punya koneksi bisa membuka situs publik di dalamnya.",
+          "Intranet memakai teknologi yang sama dengan internet (web, email), tetapi hanya bisa diakses dari dalam organisasi atau oleh anggota organisasi. Contohnya portal karyawan, sistem informasi akademik, atau server file kantor.",
+          "Ekstranet adalah bagian intranet yang dibuka secara terbatas untuk pihak luar tertentu, misalnya pemasok yang melihat stok atau mitra yang mengirim tagihan. Aksesnya dijaga dengan akun, hak akses, dan sering lewat VPN."
+        ],
+        "analogi": "Internet seperti taman kota yang terbuka untuk umum, intranet seperti ruang kerja kantor yang hanya untuk karyawan, dan ekstranet seperti ruang tamu kantor yang boleh dimasuki tamu yang sudah terdaftar.",
+        "contoh": "Situs berita adalah internet. Sistem nilai kampus yang butuh login mahasiswa adalah intranet. Portal tempat vendor kampus mengunggah faktur adalah ekstranet.",
+        "istilah": [
+          {
+            "istilah": "Intranet",
+            "arti": "jaringan internal organisasi yang memakai teknologi internet"
+          },
+          {
+            "istilah": "Ekstranet",
+            "arti": "bagian intranet yang dibuka terbatas untuk mitra luar"
+          }
+        ]
+      },
+      "gambar": "intranet"
+    },
+    {
+      "id": 5,
+      "judul": "Teknologi jaringan terkini",
+      "uraian": "Jaringan hari ini didorong cloud computing, IoT, SDN dan edge computing, kabel bawah laut, serta Wi-Fi 6/7 dan 5G.",
+      "poin": [
+        "Cloud dan IoT: data dan layanan disimpan di server jauh, benda sehari-hari ikut terhubung",
+        "SDN dan edge: jaringan diatur lewat software, pemrosesan didekatkan ke pengguna",
+        "Kabel bawah laut membawa sebagian besar lalu lintas internet antarbenua"
+      ],
+      "cek": {
+        "pertanyaan": "Jalur utama yang membawa sebagian besar lalu lintas internet antarbenua adalah…",
+        "opsi": [
+          "Satelit",
+          "Kabel serat optik bawah laut",
+          "Menara 5G"
+        ],
+        "benar": 1,
+        "penjelasan": "Sebagian besar lalu lintas internet antarbenua lewat kabel serat optik bawah laut karena kapasitasnya besar dan jedanya kecil. Satelit dipakai untuk daerah yang sulit dijangkau kabel."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Cloud computing menyediakan server, penyimpanan, dan aplikasi lewat internet, sehingga pengguna tidak perlu punya server sendiri. IoT (Internet of Things) menghubungkan benda sehari-hari, seperti CCTV, lampu, dan sensor, ke jaringan.",
+          "SDN (Software-Defined Networking) memisahkan otak jaringan dari perangkatnya: aturan lalu lintas dibuat terpusat lewat software, bukan diatur satu per satu di tiap switch dan router. Edge computing memindahkan pemrosesan ke dekat pengguna agar respons lebih cepat, misalnya untuk kamera pintar atau kendaraan otonom.",
+          "Di bawah semua itu, kabel serat optik bawah laut menghubungkan benua, termasuk pulau-pulau Indonesia. Di sisi pengguna, Wi-Fi 6 dan 7 serta jaringan 5G memberi kecepatan lebih tinggi, jeda lebih rendah, dan kapasitas untuk lebih banyak perangkat sekaligus."
+        ],
+        "analogi": "Cloud seperti menyewa kamar kos daripada membangun rumah sendiri. Edge computing seperti membuka cabang toko di dekat pelanggan supaya tidak perlu menunggu barang dari pusat.",
+        "contoh": "Google Drive adalah cloud, smart lamp yang diatur dari HP adalah IoT, dan saat menonton video, potongan videonya sering dikirim dari server cache terdekat di kotamu, bukan dari luar negeri.",
+        "istilah": [
+          {
+            "istilah": "IoT",
+            "arti": "Internet of Things, benda sehari-hari yang terhubung ke jaringan"
+          },
+          {
+            "istilah": "SDN",
+            "arti": "Software-Defined Networking, jaringan yang diatur terpusat lewat software"
+          },
+          {
+            "istilah": "Edge computing",
+            "arti": "pemrosesan data di dekat pengguna, bukan di pusat data jauh"
+          }
+        ]
+      },
+      "gambar": "terkini"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Syarat minimal terbentuknya sebuah jaringan komputer adalah…",
+      "opsi": [
+        "Satu komputer dengan koneksi internet",
+        "Satu server dan satu router",
+        "Dua perangkat atau lebih yang terhubung dan memakai aturan yang sama",
+        "Minimal sepuluh komputer dalam satu ruangan"
+      ],
+      "benar": 2,
+      "penjelasan": "Jaringan butuh dua perangkat atau lebih, media penghubung, dan protokol (aturan bersama). Jumlah perangkat dan jenisnya tidak harus tertentu."
+    },
+    {
+      "pertanyaan": "Berikut yang termasuk perangkat akhir (end device) adalah…",
+      "opsi": [
+        "Switch",
+        "Router",
+        "Server",
+        "Access point"
+      ],
+      "benar": 2,
+      "penjelasan": "Server adalah tempat data disimpan dan dikirim, jadi perangkat akhir. Switch, router, dan access point adalah perangkat perantara."
+    },
+    {
+      "pertanyaan": "Fungsi utama perangkat perantara di jaringan adalah…",
+      "opsi": [
+        "Menampilkan halaman web",
+        "Membuat dokumen dan file",
+        "Meneruskan data dari satu perangkat ke perangkat lain",
+        "Menyimpan foto pengguna"
+      ],
+      "benar": 2,
+      "penjelasan": "Perangkat perantara seperti switch dan router tidak membuat data; tugasnya meneruskan data sampai ke tujuan."
+    },
+    {
+      "pertanyaan": "HP yang tersambung ke earbud lewat Bluetooth membentuk jaringan…",
+      "opsi": [
+        "LAN",
+        "PAN",
+        "MAN",
+        "WAN"
+      ],
+      "benar": 1,
+      "penjelasan": "Bluetooth antarperangkat milik satu orang dalam jarak beberapa meter adalah PAN (Personal Area Network)."
+    },
+    {
+      "pertanyaan": "Jaringan yang menghubungkan kantor-kantor pemerintah dalam satu kota termasuk…",
+      "opsi": [
+        "MAN",
+        "LAN",
+        "PAN",
+        "Intranet pribadi"
+      ],
+      "benar": 0,
+      "penjelasan": "Cakupan satu kota adalah MAN (Metropolitan Area Network), lebih luas dari LAN satu gedung dan lebih kecil dari WAN antarkota."
+    },
+    {
+      "pertanyaan": "Mengapa internet disebut WAN terbesar?",
+      "opsi": [
+        "Karena hanya dipakai perusahaan besar",
+        "Karena kecepatannya paling tinggi",
+        "Karena memakai kabel paling tebal",
+        "Karena menghubungkan jaringan di seluruh dunia"
+      ],
+      "benar": 3,
+      "penjelasan": "Internet adalah gabungan jaringan dari seluruh dunia, jadi cakupannya paling luas di antara semua WAN."
+    },
+    {
+      "pertanyaan": "Sistem informasi akademik kampus yang hanya bisa dibuka mahasiswa dan dosen dengan akun kampus adalah contoh…",
+      "opsi": [
+        "Intranet",
+        "Internet",
+        "Ekstranet",
+        "PAN"
+      ],
+      "benar": 0,
+      "penjelasan": "Layanan internal yang hanya untuk anggota organisasi adalah intranet. Ekstranet untuk pihak luar terpilih, seperti mitra atau pemasok."
+    },
+    {
+      "pertanyaan": "Perbedaan utama intranet dan ekstranet adalah…",
+      "opsi": [
+        "Intranet memakai kabel, ekstranet nirkabel",
+        "Ekstranet bisa diakses siapa saja tanpa login",
+        "Intranet lebih cepat dari ekstranet",
+        "Ekstranet memberi akses terbatas kepada pihak luar terpilih"
+      ],
+      "benar": 3,
+      "penjelasan": "Keduanya memakai teknologi yang sama. Bedanya siapa yang boleh masuk: intranet untuk orang dalam, ekstranet untuk mitra luar yang diberi akun."
+    },
+    {
+      "pertanyaan": "Teknologi yang memindahkan pemrosesan data ke dekat pengguna agar respons lebih cepat disebut…",
+      "opsi": [
+        "Cloud computing",
+        "Edge computing",
+        "PAN",
+        "Ekstranet"
+      ],
+      "benar": 1,
+      "penjelasan": "Edge computing memproses data di dekat sumber atau pengguna. Cloud computing memusatkan layanan di pusat data yang bisa jauh dari pengguna."
+    },
+    {
+      "pertanyaan": "Pada SDN (Software-Defined Networking), aturan lalu lintas jaringan…",
+      "opsi": [
+        "Dibuat terpusat lewat software",
+        "Diatur satu per satu di setiap switch secara manual",
+        "Tidak diperlukan sama sekali",
+        "Hanya berlaku untuk jaringan Bluetooth"
+      ],
+      "benar": 0,
+      "penjelasan": "SDN memisahkan pengambil keputusan dari perangkat jaringan, sehingga aturan dibuat di satu pengendali (controller) lalu diterapkan ke banyak perangkat."
+    }
+  ]
+}

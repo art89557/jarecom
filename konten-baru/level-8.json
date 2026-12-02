@@ -1,0 +1,342 @@
+{
+  "level": 8,
+  "judul": "Routing Statis dan Dinamis",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 6) dan RPS Jaringan Komputer UNESA 2026 (minggu 10); contoh soal RIP dari materi Level 8 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Router dan tabel routing",
+      "uraian": "Router meneruskan paket antarjaringan berdasarkan tabel routing, yang berisi rute connected, static, dynamic, dan default route 0.0.0.0/0.",
+      "poin": [
+        "Connected (C): jaringan yang tersambung langsung ke port router",
+        "Static (S) ditulis admin; dynamic (misalnya R untuk RIP, O untuk OSPF) dipelajari dari router lain",
+        "Default route 0.0.0.0/0: dipakai jika tidak ada rute lain yang cocok"
+      ],
+      "cek": {
+        "pertanyaan": "Rute yang dipakai router saat tidak ada rute lain yang cocok adalah…",
+        "opsi": [
+          "Connected route",
+          "Default route 0.0.0.0/0",
+          "Rute RIP"
+        ],
+        "benar": 1,
+        "penjelasan": "Default route 0.0.0.0/0 cocok untuk semua tujuan, sehingga dipakai sebagai jalan terakhir, biasanya menuju internet."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Setiap kali paket masuk, router membaca IP tujuan, mencocokkannya dengan tabel routing, lalu mengirim paket lewat port keluar yang tercatat, kadang ke router berikutnya (next hop).",
+          "Tabel routing terisi dari tiga sumber. Rute connected muncul otomatis saat port router diberi IP dan aktif. Rute static ditulis manual oleh admin. Rute dynamic dipelajari dari router lain lewat protokol routing seperti RIP dan OSPF.",
+          "Default route 0.0.0.0/0 berarti \"selain yang sudah tercatat, kirim ke sini\". Router di kantor biasanya punya default route ke router penyedia internet, sehingga tidak perlu mencatat setiap jaringan di internet."
+        ],
+        "analogi": "Tabel routing seperti papan penunjuk arah di persimpangan: \"Bandung ke kiri, Bogor ke kanan\", dan untuk kota lain \"ikuti jalan tol\" (default route).",
+        "contoh": "Di router Cisco, perintah show ip route menampilkan tabel routing. Baris berawalan C adalah jaringan connected, S static, O dari OSPF, dan S* adalah default route.",
+        "istilah": [
+          {
+            "istilah": "Tabel routing",
+            "arti": "daftar jaringan tujuan beserta jalur keluarnya"
+          },
+          {
+            "istilah": "Next hop",
+            "arti": "router berikutnya yang dituju untuk mencapai jaringan tujuan"
+          },
+          {
+            "istilah": "Default route",
+            "arti": "rute 0.0.0.0/0, dipakai jika tidak ada rute yang lebih spesifik"
+          }
+        ]
+      },
+      "gambar": "tabelrouting"
+    },
+    {
+      "id": 2,
+      "judul": "Cara router memilih rute",
+      "uraian": "Router memilih rute dengan longest prefix match; jika ada beberapa rute dengan prefiks sama, dipakai administrative distance lalu metric terkecil.",
+      "poin": [
+        "Longest prefix match: rute dengan prefiks paling panjang (paling spesifik) yang menang",
+        "Administrative distance: tingkat kepercayaan sumber rute (connected 0, static 1, OSPF 110, RIP 120)",
+        "Metric: jarak atau biaya di dalam satu protokol, makin kecil makin baik"
+      ],
+      "cek": {
+        "pertanyaan": "Tujuan 10.1.1.5 cocok dengan rute 10.0.0.0/8 dan 10.1.1.0/24. Rute yang dipilih router adalah…",
+        "opsi": [
+          "10.1.1.0/24",
+          "10.0.0.0/8",
+          "Keduanya bergantian"
+        ],
+        "benar": 0,
+        "penjelasan": "Longest prefix match: /24 lebih panjang dan lebih spesifik daripada /8, jadi 10.1.1.0/24 yang dipakai."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Langkah pertama selalu longest prefix match. Jika beberapa rute cocok dengan IP tujuan, router memilih yang prefiksnya paling panjang, karena rute itu paling spesifik. Default route /0 selalu kalah jika ada rute lain yang cocok.",
+          "Jika dua sumber berbeda memberi rute ke jaringan yang sama persis, router membandingkan administrative distance (AD). Pada router Cisco: connected 0, static 1, OSPF 110, RIP 120. Makin kecil, makin dipercaya.",
+          "Jika rute berasal dari protokol yang sama, router membandingkan metric. RIP memakai jumlah hop, OSPF memakai cost yang dihitung dari bandwidth. Metric terkecil yang dipasang ke tabel routing."
+        ],
+        "analogi": "Mengirim surat ke \"Jl. Merdeka 10, Bandung\": petugas memilih rak yang paling spesifik, rak \"Jl. Merdeka\" lebih tepat daripada rak \"Jawa Barat\". Itulah longest prefix match.",
+        "contoh": "Jika admin menulis rute static ke 192.168.5.0/24 dan OSPF juga mempelajari jaringan yang sama, router memakai rute static karena AD 1 lebih kecil dari 110.",
+        "istilah": [
+          {
+            "istilah": "Longest prefix match",
+            "arti": "aturan memilih rute dengan prefiks paling panjang yang cocok"
+          },
+          {
+            "istilah": "Administrative distance",
+            "arti": "nilai kepercayaan sumber rute, makin kecil makin dipercaya"
+          },
+          {
+            "istilah": "Metric",
+            "arti": "ukuran jarak atau biaya rute di dalam satu protokol"
+          }
+        ]
+      },
+      "gambar": "pilihrute"
+    },
+    {
+      "id": 3,
+      "judul": "Routing statis",
+      "uraian": "Routing statis ditulis manual oleh admin: sederhana dan ringan, tetapi tidak menyesuaikan diri saat jalur berubah.",
+      "poin": [
+        "Ditulis dengan perintah, misalnya ip route 192.168.2.0 255.255.255.0 10.0.0.2",
+        "Cocok untuk jaringan kecil, satu jalur keluar, atau default route",
+        "Jika jalur putus, rute tidak pindah sendiri; admin harus mengubahnya"
+      ],
+      "cek": {
+        "pertanyaan": "Kelemahan utama routing statis adalah…",
+        "opsi": [
+          "Tidak otomatis pindah jalur saat ada jalur yang putus",
+          "Memakan banyak CPU router",
+          "Tidak bisa dipakai untuk default route"
+        ],
+        "benar": 0,
+        "penjelasan": "Rute statis tetap sama sampai admin mengubahnya, jadi tidak beradaptasi saat ada kerusakan. Justru ia ringan dan sering dipakai untuk default route."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada router Cisco, rute statis ditulis dengan perintah ip route, diikuti jaringan tujuan, subnet mask, dan next hop (atau port keluar). Contoh: ip route 192.168.2.0 255.255.255.0 10.0.0.2 berarti \"untuk ke 192.168.2.0/24, kirim ke 10.0.0.2\".",
+          "Kelebihannya: tidak ada pertukaran pesan antar-router, sehingga hemat bandwidth dan CPU, mudah ditebak, dan lebih aman karena rute tidak bisa disisipkan router lain.",
+          "Kekurangannya: setiap jaringan baru harus ditulis di setiap router yang membutuhkannya, dan saat jalur putus rute tidak pindah otomatis. Karena itu routing statis cocok untuk jaringan kecil, cabang dengan satu jalur keluar, atau sebagai default route."
+        ],
+        "analogi": "Routing statis seperti petunjuk arah tertulis yang kamu berikan ke teman: jelas dan tidak berubah, tetapi kalau jalannya ditutup, temanmu tidak tahu harus lewat mana sampai kamu menulis petunjuk baru.",
+        "contoh": "Kantor cabang dengan satu router dan satu koneksi ke pusat cukup memakai satu default route statis: ip route 0.0.0.0 0.0.0.0 ke router pusat.",
+        "istilah": [
+          {
+            "istilah": "ip route",
+            "arti": "perintah Cisco untuk menulis rute statis"
+          },
+          {
+            "istilah": "Floating static",
+            "arti": "rute statis cadangan dengan AD lebih besar, dipakai jika rute utama hilang"
+          }
+        ]
+      },
+      "gambar": "routing"
+    },
+    {
+      "id": 4,
+      "judul": "Routing dinamis",
+      "uraian": "Pada routing dinamis, router saling bertukar informasi rute secara otomatis; contohnya RIP (distance vector, hop count) dan OSPF (link-state, cost dari bandwidth).",
+      "poin": [
+        "Distance vector (RIP): memilih jalur dengan hop paling sedikit, maksimal 15 hop",
+        "Link-state (OSPF): setiap router punya peta jaringan, memilih cost terkecil",
+        "Otomatis mencari jalur baru saat ada jalur yang putus"
+      ],
+      "cek": {
+        "pertanyaan": "Metrik yang dipakai RIP untuk memilih jalur adalah…",
+        "opsi": [
+          "Bandwidth",
+          "Delay",
+          "Hop count"
+        ],
+        "benar": 2,
+        "penjelasan": "RIP menghitung jumlah router yang dilewati (hop count). OSPF memakai cost yang dihitung dari bandwidth."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada distance vector seperti RIP, setiap router secara berkala mengabarkan tabel routingnya ke tetangga. Router hanya tahu \"jaringan X berjarak sekian hop lewat tetangga Y\", tanpa melihat peta lengkap. RIP membatasi jarak 15 hop; 16 berarti tidak terjangkau.",
+          "Pada link-state seperti OSPF, setiap router menyebarkan informasi tentang sambungannya sendiri ke seluruh area. Setiap router lalu menyusun peta jaringan yang sama dan menghitung jalur terpendek dengan algoritma Dijkstra. Cost dihitung dari bandwidth, sehingga jalur cepat lebih disukai walaupun lewat lebih banyak router.",
+          "Kelebihan routing dinamis: cocok untuk jaringan besar dan otomatis pindah jalur saat ada kerusakan. Kekurangannya: memakai bandwidth dan CPU untuk bertukar informasi, dan perlu dikonfigurasi dengan benar agar aman."
+        ],
+        "analogi": "RIP seperti bertanya arah ke orang di persimpangan: kamu hanya tahu \"lewat sini 3 belokan lagi\". OSPF seperti memakai aplikasi peta: kamu melihat seluruh jalan dan memilih yang paling cepat, bukan sekadar yang paling sedikit belokannya.",
+        "contoh": "Dua jalur ke server: jalur A lewat 2 router dengan kabel 10 Mbps, jalur B lewat 3 router dengan kabel 1 Gbps. RIP memilih A karena hop lebih sedikit; OSPF memilih B karena cost-nya lebih kecil.",
+        "istilah": [
+          {
+            "istilah": "Distance vector",
+            "arti": "routing berdasarkan jarak dan arah yang dikabarkan tetangga"
+          },
+          {
+            "istilah": "Link-state",
+            "arti": "routing berdasarkan peta jaringan lengkap di setiap router"
+          },
+          {
+            "istilah": "Hop",
+            "arti": "satu kali lompatan melewati sebuah router"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "RA terhubung ke N1 dan N2, RB dan RC terhubung ke N2 dan N3, RD terhubung ke N3 dan N4. Berapa hop dari RD ke N1 menurut RIP? Bagaimana jika kemudian dibuat jalur langsung dari RC ke N1?",
+        "langkah": [
+          "RA terhubung langsung ke N1, jadi RA mencatat {N1, 1}.",
+          "RA mengirim kabar ke N2. RB dan RC menerimanya dan mencatat {N1, 2} lewat RA.",
+          "RB dan RC mengirim kabar ke N3. RD menerimanya dan mencatat {N1, 3} lewat RC (atau RB, mana yang sampai lebih dulu; kabar kedua dengan hop sama diabaikan).",
+          "Jika dibuat jalur langsung RC ke N1, RC kini mencatat {N1, 1} dan mengabarkannya ke N3.",
+          "RD menerima {N1, 1} dari RC, jadi jaraknya 1 + 1 = 2 hop, lebih pendek dari 3, sehingga tabel RD diperbarui."
+        ],
+        "jawaban": "Awalnya 3 hop {N1, RC, 3}. Setelah ada jalur RC ke N1, menjadi 2 hop {N1, RC, 2} karena RIP selalu memilih rute yang lebih pendek."
+      },
+      "gambar": "ripospf"
+    },
+    {
+      "id": 5,
+      "judul": "Routing dan switching",
+      "uraian": "Switch meneruskan frame di dalam satu jaringan berdasarkan MAC address, sedangkan router meneruskan paket antarjaringan berdasarkan IP address.",
+      "poin": [
+        "Switch: lapisan 2, tabel MAC, satu jaringan lokal",
+        "Router: lapisan 3, tabel routing, menghubungkan jaringan berbeda",
+        "Router memisahkan broadcast domain; switch tidak"
+      ],
+      "cek": {
+        "pertanyaan": "Perangkat yang dibutuhkan agar dua subnet berbeda bisa saling berkomunikasi adalah…",
+        "opsi": [
+          "Hub",
+          "Switch",
+          "Router"
+        ],
+        "benar": 2,
+        "penjelasan": "Router menghubungkan jaringan berbeda berdasarkan IP. Switch dan hub hanya bekerja di dalam satu jaringan lokal."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Switch bekerja di lapisan 2. Ia membaca MAC tujuan, mencocokkannya dengan tabel MAC, lalu meneruskan frame ke port yang tepat. Semua port switch (tanpa VLAN) berada di satu jaringan dan satu broadcast domain.",
+          "Router bekerja di lapisan 3. Ia membaca IP tujuan, mencocokkannya dengan tabel routing, lalu mengirim paket ke jaringan lain. Setiap port router adalah jaringan terpisah, sehingga broadcast berhenti di router.",
+          "Dalam perjalanan satu paket, keduanya bekerja sama: switch mengantar frame sampai ke router di jaringan lokal, router memilih jaringan berikutnya, lalu switch di jaringan tujuan mengantar frame terakhir ke perangkat tujuan."
+        ],
+        "analogi": "Switch seperti kurir di dalam satu kompleks yang hafal letak setiap rumah. Router seperti kantor pos yang mengirim paket ke kota lain.",
+        "contoh": "Di Lab Jar'ecom, misi 10 (Router dan Default Gateway) memperlihatkannya: PC di dua jaringan berbeda baru bisa saling ping setelah router dipasang di antara kedua switch dan setiap PC diisi Default Gateway.",
+        "istilah": [
+          {
+            "istilah": "Switching",
+            "arti": "meneruskan frame di dalam satu jaringan berdasarkan MAC"
+          },
+          {
+            "istilah": "Routing",
+            "arti": "meneruskan paket antarjaringan berdasarkan IP"
+          }
+        ]
+      },
+      "gambar": "swvsr"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Pada tabel routing Cisco, baris berawalan C menandakan…",
+      "opsi": [
+        "Rute dari protokol RIP",
+        "Default route",
+        "Jaringan yang tersambung langsung ke router",
+        "Rute statis"
+      ],
+      "benar": 2,
+      "penjelasan": "C berarti connected: jaringan yang tersambung langsung ke port router yang aktif. S untuk static, R untuk RIP, S* untuk default route."
+    },
+    {
+      "pertanyaan": "Default route ditulis sebagai…",
+      "opsi": [
+        "255.255.255.255/32",
+        "127.0.0.1/8",
+        "0.0.0.0/0",
+        "192.168.0.0/16"
+      ],
+      "benar": 2,
+      "penjelasan": "0.0.0.0/0 cocok dengan semua alamat, sehingga dipakai saat tidak ada rute yang lebih spesifik."
+    },
+    {
+      "pertanyaan": "Router punya rute 172.16.0.0/16 dan 172.16.5.0/24. Paket ke 172.16.5.9 dikirim lewat rute…",
+      "opsi": [
+        "172.16.0.0/16",
+        "172.16.5.0/24",
+        "Default route",
+        "Dibuang"
+      ],
+      "benar": 1,
+      "penjelasan": "Keduanya cocok, tetapi /24 lebih panjang dan lebih spesifik, jadi dipilih (longest prefix match)."
+    },
+    {
+      "pertanyaan": "Urutan administrative distance dari paling dipercaya ke paling kurang dipercaya adalah…",
+      "opsi": [
+        "RIP, OSPF, static, connected",
+        "Connected, static, OSPF, RIP",
+        "Static, connected, RIP, OSPF",
+        "OSPF, RIP, connected, static"
+      ],
+      "benar": 1,
+      "penjelasan": "Pada router Cisco: connected 0, static 1, OSPF 110, RIP 120. Makin kecil makin dipercaya."
+    },
+    {
+      "pertanyaan": "Arti perintah ip route 192.168.2.0 255.255.255.0 10.0.0.2 adalah…",
+      "opsi": [
+        "Memberi IP 10.0.0.2 ke port router",
+        "Untuk ke jaringan 192.168.2.0/24, kirim paket ke 10.0.0.2",
+        "Menghapus rute ke 192.168.2.0",
+        "Mengaktifkan RIP di jaringan 10.0.0.0"
+      ],
+      "benar": 1,
+      "penjelasan": "Perintah ip route menulis rute statis: jaringan tujuan, mask, lalu next hop."
+    },
+    {
+      "pertanyaan": "Routing statis paling cocok dipakai untuk…",
+      "opsi": [
+        "Jaringan besar dengan banyak jalur cadangan",
+        "Internet global",
+        "Jaringan yang sering berubah",
+        "Kantor cabang kecil dengan satu jalur keluar"
+      ],
+      "benar": 3,
+      "penjelasan": "Routing statis ringan dan sederhana, ideal jika jalurnya hanya satu dan jarang berubah."
+    },
+    {
+      "pertanyaan": "Pada RIP, jarak 16 hop berarti…",
+      "opsi": [
+        "Jalur paling cepat",
+        "Default route",
+        "Jaringan tidak terjangkau",
+        "Jalur cadangan"
+      ],
+      "benar": 2,
+      "penjelasan": "RIP membatasi jarak maksimal 15 hop. Nilai 16 dianggap tidak terjangkau."
+    },
+    {
+      "pertanyaan": "OSPF termasuk protokol routing jenis…",
+      "opsi": [
+        "Distance vector",
+        "Default",
+        "Static",
+        "Link-state"
+      ],
+      "benar": 3,
+      "penjelasan": "OSPF adalah link-state: setiap router punya peta jaringan lengkap dan menghitung jalur dengan cost terkecil."
+    },
+    {
+      "pertanyaan": "Jalur A melewati 2 router dengan kabel 10 Mbps, jalur B melewati 3 router dengan kabel 1 Gbps. OSPF akan memilih…",
+      "opsi": [
+        "Jalur B, karena cost dari bandwidth lebih kecil",
+        "Jalur A, karena hop lebih sedikit",
+        "Keduanya bergantian",
+        "Tidak memilih keduanya"
+      ],
+      "benar": 0,
+      "penjelasan": "OSPF memakai cost yang dihitung dari bandwidth. Kabel 1 Gbps punya cost jauh lebih kecil, jadi jalur B menang walau hop-nya lebih banyak. RIP akan memilih jalur A."
+    },
+    {
+      "pertanyaan": "Pernyataan yang benar tentang switch dan router adalah…",
+      "opsi": [
+        "Switch meneruskan berdasarkan IP, router berdasarkan MAC",
+        "Router bekerja di lapisan 2",
+        "Switch menghubungkan jaringan berbeda",
+        "Router memisahkan broadcast domain, switch tidak"
+      ],
+      "benar": 3,
+      "penjelasan": "Router bekerja di lapisan 3 dan menghentikan broadcast. Switch bekerja di lapisan 2 dengan MAC, di dalam satu broadcast domain."
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "level": 7,
+  "judul": "IPv6, ARP, dan Neighbor Discovery",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 7 dan 10: IPv6 Addressing dan Address Resolution, acuan Cisco CCNAv7 Introduction to Networks). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Kenapa IPv6",
+      "uraian": "Alamat IPv4 hampir habis, sehingga dibuat IPv6 dengan panjang 128 bit dan jumlah alamat yang jauh lebih banyak.",
+      "poin": [
+        "IPv4 32 bit, sekitar 4,3 miliar alamat; tidak cukup untuk semua perangkat",
+        "IPv6 128 bit, cukup untuk setiap perangkat tanpa NAT",
+        "Keduanya kini berjalan berdampingan (dual stack)"
+      ],
+      "cek": {
+        "pertanyaan": "Berapa panjang alamat IPv6?",
+        "opsi": [
+          "32 bit",
+          "64 bit",
+          "128 bit"
+        ],
+        "benar": 2,
+        "penjelasan": "IPv6 panjangnya 128 bit, empat kali IPv4 yang 32 bit."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat IPv4 dirancang, 4,3 miliar alamat terasa sangat banyak. Kini satu orang bisa punya HP, laptop, jam pintar, dan perangkat rumah pintar, sehingga alamat IPv4 baru praktis sudah habis dibagikan. NAT dan IP privat hanya menunda masalah.",
+          "IPv6 memakai 128 bit, sehingga jumlah alamatnya 2 pangkat 128, angka yang sangat besar. Setiap perangkat bisa punya alamat global sendiri tanpa harus bersembunyi di balik NAT.",
+          "Peralihan ke IPv6 berlangsung bertahap. Banyak jaringan memakai dual stack: setiap perangkat punya alamat IPv4 dan IPv6 sekaligus, lalu memakai yang didukung lawan bicaranya."
+        ],
+        "analogi": "IPv4 seperti nomor telepon 4 digit untuk satu kota besar: cepat habis. IPv6 seperti nomor telepon dengan jauh lebih banyak digit, cukup untuk setiap orang dan setiap barang.",
+        "contoh": "Jalankan ipconfig di Windows. Jika jaringanmu mendukung IPv6, kamu akan melihat baris IPv6 Address di samping IPv4 Address: itulah dual stack.",
+        "istilah": [
+          {
+            "istilah": "Dual stack",
+            "arti": "perangkat menjalankan IPv4 dan IPv6 bersamaan"
+          },
+          {
+            "istilah": "Habisnya IPv4",
+            "arti": "kondisi ketika alamat IPv4 baru tidak lagi tersedia untuk dibagikan"
+          }
+        ]
+      },
+      "gambar": "ipv6"
+    },
+    {
+      "id": 2,
+      "judul": "Penulisan dan penyingkatan IPv6",
+      "uraian": "IPv6 ditulis sebagai 8 kelompok 4 digit heksadesimal, dan bisa disingkat dengan menghapus nol di depan serta mengganti satu deretan kelompok nol dengan ::.",
+      "poin": [
+        "Contoh lengkap: 2001:0db8:0000:0000:0000:0000:0000:0001",
+        "Aturan 1: hapus nol di depan tiap kelompok (0db8 menjadi db8)",
+        "Aturan 2: ganti satu deretan kelompok nol dengan ::, hanya sekali"
+      ],
+      "cek": {
+        "pertanyaan": "Bentuk singkat 2001:0db8:0000:0000:0000:0000:0000:0001 adalah…",
+        "opsi": [
+          "2001:db8::1",
+          "2001:db8:0:1",
+          "2001::db8::1"
+        ],
+        "benar": 0,
+        "penjelasan": "Nol di depan dihapus (0db8 menjadi db8, 0001 menjadi 1), lalu enam kelompok nol diganti ::. Tanda :: tidak boleh muncul dua kali."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "128 bit dibagi menjadi 8 kelompok 16 bit. Setiap kelompok ditulis sebagai 4 digit heksadesimal dan dipisah titik dua. Huruf a sampai f boleh huruf kecil atau besar.",
+          "Aturan pertama: nol di depan setiap kelompok boleh dihapus. 0db8 menjadi db8, 0000 menjadi 0, tetapi nol di belakang tidak boleh dihapus (db80 tetap db80).",
+          "Aturan kedua: satu deretan kelompok yang semuanya nol boleh diganti ::. Aturan ini hanya boleh dipakai sekali dalam satu alamat; jika dua kali, tidak bisa diketahui berapa nol di masing-masing tempat."
+        ],
+        "analogi": "Menyingkat IPv6 seperti menulis 007 menjadi 7 dan menulis \"dan seterusnya\" untuk deretan angka nol. Tetapi \"dan seterusnya\" hanya boleh ditulis sekali, supaya pembaca tahu di mana nolnya.",
+        "contoh": "fe80:0000:0000:0000:0a1b:00ff:fe2c:0001 disingkat menjadi fe80::a1b:ff:fe2c:1.",
+        "istilah": [
+          {
+            "istilah": "Hextet",
+            "arti": "satu kelompok 16 bit (4 digit heksadesimal) pada IPv6"
+          },
+          {
+            "istilah": "::",
+            "arti": "tanda pengganti satu deretan kelompok nol, hanya sekali per alamat"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Singkat alamat 2001:0db8:00a0:0000:0000:0bc0:0000:0012.",
+        "langkah": [
+          "Tulis per kelompok: 2001, 0db8, 00a0, 0000, 0000, 0bc0, 0000, 0012.",
+          "Hapus nol di depan: 2001, db8, a0, 0, 0, bc0, 0, 12.",
+          "Cari deretan kelompok nol terpanjang: kelompok 4 dan 5 (dua kelompok). Kelompok 7 hanya satu.",
+          "Ganti deretan terpanjang dengan :: dan biarkan nol tunggal di kelompok 7 tetap ditulis 0."
+        ],
+        "jawaban": "2001:db8:a0::bc0:0:12"
+      },
+      "gambar": "ipv6singkat"
+    },
+    {
+      "id": 3,
+      "judul": "Jenis alamat IPv6",
+      "uraian": "Jenis alamat IPv6 yang paling sering ditemui adalah global unicast, link-local, loopback, dan multicast; IPv6 tidak punya broadcast.",
+      "poin": [
+        "Global unicast (2000::/3): alamat publik yang bisa dijangkau di internet",
+        "Link-local (fe80::/10): otomatis di setiap kartu jaringan, hanya untuk satu jaringan lokal",
+        "Loopback ::1 untuk perangkat sendiri; multicast (ff00::/8) menggantikan broadcast"
+      ],
+      "cek": {
+        "pertanyaan": "Alamat IPv6 yang otomatis ada di setiap kartu jaringan dan hanya berlaku di satu jaringan lokal adalah…",
+        "opsi": [
+          "Global unicast",
+          "Link-local",
+          "Loopback"
+        ],
+        "benar": 1,
+        "penjelasan": "Link-local (diawali fe80) dibuat otomatis dan hanya dipakai di link yang sama; router tidak meneruskannya."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Global unicast adalah alamat yang unik di seluruh internet, setara dengan IP publik di IPv4. Saat ini dibagikan dari rentang 2000::/3, sehingga biasanya diawali angka 2 atau 3.",
+          "Link-local diawali fe80 dan dibuat otomatis begitu IPv6 aktif, bahkan sebelum ada router atau DHCP. Alamat ini dipakai untuk berkomunikasi dengan tetangga di jaringan yang sama, misalnya dengan router gateway.",
+          "Loopback IPv6 adalah ::1, setara 127.0.0.1. IPv6 tidak mengenal broadcast; pengiriman ke banyak perangkat sekaligus memakai multicast (diawali ff), sehingga hanya perangkat yang bergabung ke grup itu yang memproses paketnya."
+        ],
+        "analogi": "Global unicast seperti alamat rumah yang bisa dikirimi surat dari mana saja. Link-local seperti panggilan \"tetangga sebelah\" yang hanya berlaku di satu gang. Multicast seperti grup WhatsApp: hanya anggota grup yang menerima pesan.",
+        "contoh": "Di Windows, baris Link-local IPv6 Address yang diawali fe80:: selalu muncul di ipconfig walaupun jaringanmu tidak memberi IPv6 global.",
+        "istilah": [
+          {
+            "istilah": "Global unicast",
+            "arti": "alamat IPv6 unik yang bisa dijangkau dari internet"
+          },
+          {
+            "istilah": "Link-local",
+            "arti": "alamat fe80::/10 untuk komunikasi di satu jaringan lokal saja"
+          },
+          {
+            "istilah": "Multicast",
+            "arti": "pengiriman ke sekelompok perangkat yang bergabung ke grup"
+          }
+        ]
+      },
+      "gambar": "ipv6jenis"
+    },
+    {
+      "id": 4,
+      "judul": "Cara mendapat alamat IPv6",
+      "uraian": "Perangkat bisa mendapat alamat IPv6 secara statis, lewat SLAAC dari pengumuman router, atau lewat DHCPv6.",
+      "poin": [
+        "Statis: diisi manual, biasanya untuk router dan server",
+        "SLAAC: router mengumumkan prefiks, perangkat membuat sendiri sisa alamatnya",
+        "DHCPv6: server membagikan alamat seperti DHCP di IPv4"
+      ],
+      "cek": {
+        "pertanyaan": "Pada SLAAC, bagian alamat yang diberikan router kepada perangkat adalah…",
+        "opsi": [
+          "Seluruh 128 bit alamat",
+          "Prefiks jaringan, biasanya /64",
+          "MAC address perangkat"
+        ],
+        "benar": 1,
+        "penjelasan": "Router hanya mengumumkan prefiks (biasanya /64). Perangkat membuat sendiri 64 bit sisanya (interface ID)."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Dengan cara statis, admin mengisi alamat, prefiks, dan gateway sendiri, sama seperti IP statis di IPv4. Cara ini dipakai untuk perangkat yang alamatnya harus tetap.",
+          "Dengan SLAAC (Stateless Address Autoconfiguration), router mengirim Router Advertisement berisi prefiks jaringan, misalnya 2001:db8:1::/64. Perangkat lalu membuat 64 bit sisanya sendiri, dari MAC address (EUI-64) atau angka acak demi privasi. Tidak perlu server DHCP.",
+          "Dengan DHCPv6, server membagikan alamat dan mencatat siapa memakai apa, mirip DHCP di IPv4. Router Advertisement memberi tahu perangkat cara mana yang dipakai di jaringan itu."
+        ],
+        "analogi": "SLAAC seperti pengurus kompleks yang mengumumkan nama jalannya, lalu setiap warga memilih sendiri nomor rumah yang belum dipakai. DHCPv6 seperti pengurus yang membagikan nomor rumah satu per satu dan mencatatnya.",
+        "contoh": "HP yang tersambung ke Wi-Fi dengan IPv6 biasanya mendapat alamat lewat SLAAC: awal alamatnya sama untuk semua perangkat di Wi-Fi itu, bagian belakangnya berbeda-beda.",
+        "istilah": [
+          {
+            "istilah": "SLAAC",
+            "arti": "perangkat membentuk alamat sendiri dari prefiks yang diumumkan router"
+          },
+          {
+            "istilah": "Interface ID",
+            "arti": "64 bit terakhir alamat IPv6, penanda perangkat"
+          },
+          {
+            "istilah": "DHCPv6",
+            "arti": "DHCP untuk IPv6"
+          }
+        ]
+      },
+      "gambar": "slaac"
+    },
+    {
+      "id": 5,
+      "judul": "ARP di IPv4",
+      "uraian": "ARP mencari MAC address dari sebuah IP address di jaringan lokal: pertanyaan dikirim broadcast, jawaban dikirim unicast, lalu hasilnya disimpan di tabel ARP.",
+      "poin": [
+        "ARP Request: \"Siapa pemilik 192.168.1.20?\" ke FF:FF:FF:FF:FF:FF",
+        "ARP Reply: pemilik IP menjawab langsung dengan MAC-nya",
+        "Tabel ARP menyimpan pasangan IP dan MAC agar tidak bertanya terus"
+      ],
+      "cek": {
+        "pertanyaan": "ARP Request dikirim dengan cara…",
+        "opsi": [
+          "Unicast ke router",
+          "Multicast ke grup server",
+          "Broadcast ke semua perangkat di jaringan lokal"
+        ],
+        "benar": 2,
+        "penjelasan": "Pengirim belum tahu MAC tujuan, jadi pertanyaannya dikirim broadcast. Hanya pemilik IP yang menjawab, dan jawabannya unicast."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Untuk membuat frame Ethernet, pengirim butuh MAC tujuan, padahal yang ia tahu hanya IP tujuan. ARP (Address Resolution Protocol) menjembatani keduanya.",
+          "Pengirim mengirim ARP Request secara broadcast: \"Siapa yang punya 192.168.1.20? Beri tahu 192.168.1.10.\" Semua perangkat menerimanya, tetapi hanya pemilik 192.168.1.20 yang menjawab dengan ARP Reply berisi MAC-nya, dikirim unicast ke penanya.",
+          "Hasilnya disimpan di tabel ARP (ARP cache) selama beberapa menit. Jika tujuan berada di jaringan lain, pengirim tidak mencari MAC tujuan akhir, melainkan MAC router gateway."
+        ],
+        "analogi": "ARP seperti bertanya di kelas: \"Yang namanya Budi, angkat tangan!\" Semua mendengar, tetapi hanya Budi yang menjawab, lalu kamu mengingat tempat duduknya supaya tidak perlu bertanya lagi.",
+        "contoh": "Ketik arp -a di Command Prompt Windows. Daftar yang muncul adalah tabel ARP laptopmu: pasangan IP dan Physical Address (MAC) perangkat yang baru diajak bicara.",
+        "istilah": [
+          {
+            "istilah": "ARP",
+            "arti": "Address Resolution Protocol, pencari MAC dari IP di IPv4"
+          },
+          {
+            "istilah": "ARP cache",
+            "arti": "tabel sementara berisi pasangan IP dan MAC"
+          }
+        ]
+      },
+      "gambar": "arp"
+    },
+    {
+      "id": 6,
+      "judul": "Neighbor Discovery di IPv6",
+      "uraian": "IPv6 tidak memakai ARP; tugasnya digantikan Neighbor Discovery, yaitu pesan ICMPv6 yang dikirim lewat multicast.",
+      "poin": [
+        "Neighbor Solicitation dan Advertisement (NS/NA): mencari MAC dari IPv6, pengganti ARP",
+        "Router Solicitation dan Advertisement (RS/RA): mencari router dan prefiks jaringan",
+        "Memakai multicast, bukan broadcast, sehingga lebih hemat"
+      ],
+      "cek": {
+        "pertanyaan": "Pesan Neighbor Discovery yang menggantikan ARP Request di IPv6 adalah…",
+        "opsi": [
+          "Neighbor Solicitation",
+          "Router Advertisement",
+          "DHCP Discover"
+        ],
+        "benar": 0,
+        "penjelasan": "Neighbor Solicitation bertanya MAC dari sebuah alamat IPv6, dan dijawab Neighbor Advertisement. Router Advertisement dipakai router untuk mengumumkan prefiks."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Neighbor Discovery (ND) memakai pesan ICMPv6. Untuk mencari MAC tetangga, perangkat mengirim Neighbor Solicitation (NS) ke alamat multicast khusus milik alamat tujuan; pemiliknya menjawab dengan Neighbor Advertisement (NA).",
+          "Untuk mencari router, perangkat mengirim Router Solicitation (RS) ke grup multicast semua router. Router menjawab, dan juga mengirim secara berkala, Router Advertisement (RA) yang berisi prefiks jaringan dan gateway. RA inilah yang dipakai SLAAC.",
+          "Karena memakai multicast, hanya perangkat yang relevan yang memproses pesan, berbeda dengan broadcast ARP yang membuat semua perangkat berhenti sejenak untuk membacanya. ND juga dipakai untuk memastikan alamat buatan sendiri belum dipakai perangkat lain."
+        ],
+        "analogi": "Jika ARP seperti berteriak di aula, Neighbor Discovery seperti mengirim pesan ke grup kecil yang hanya berisi orang yang mungkin kamu cari.",
+        "contoh": "Di Windows, perintah netsh interface ipv6 show neighbors menampilkan tabel tetangga IPv6, setara dengan arp -a di IPv4.",
+        "istilah": [
+          {
+            "istilah": "ICMPv6",
+            "arti": "protokol pesan kendali IPv6, pembawa pesan Neighbor Discovery"
+          },
+          {
+            "istilah": "NS/NA",
+            "arti": "Neighbor Solicitation dan Advertisement, pengganti ARP"
+          },
+          {
+            "istilah": "RS/RA",
+            "arti": "Router Solicitation dan Advertisement, untuk menemukan router dan prefiks"
+          }
+        ]
+      },
+      "gambar": "ndp"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Alasan utama IPv6 dibuat adalah…",
+      "opsi": [
+        "Agar kabel jaringan lebih cepat",
+        "Untuk menggantikan MAC address",
+        "Karena alamat IPv4 hampir habis",
+        "Agar tidak perlu router"
+      ],
+      "benar": 2,
+      "penjelasan": "IPv4 hanya punya sekitar 4,3 miliar alamat yang hampir habis dibagikan. IPv6 dengan 128 bit menyediakan alamat jauh lebih banyak."
+    },
+    {
+      "pertanyaan": "Satu alamat IPv6 terdiri dari berapa kelompok heksadesimal?",
+      "opsi": [
+        "4",
+        "6",
+        "16",
+        "8"
+      ],
+      "benar": 3,
+      "penjelasan": "128 bit dibagi menjadi 8 kelompok 16 bit, masing-masing 4 digit heksadesimal."
+    },
+    {
+      "pertanyaan": "Penulisan IPv6 mana yang TIDAK sah?",
+      "opsi": [
+        "2001::db8::1",
+        "fe80::1",
+        "2001:db8::1",
+        "::1"
+      ],
+      "benar": 0,
+      "penjelasan": "Tanda :: hanya boleh dipakai sekali dalam satu alamat. Jika dua kali, jumlah kelompok nol di tiap tempat tidak bisa ditentukan."
+    },
+    {
+      "pertanyaan": "Bentuk singkat yang benar dari 2001:0db8:0000:0000:0000:ff00:0042:8329 adalah…",
+      "opsi": [
+        "2001:db8:0:ff:42:8329",
+        "2001:db8::ff00:42:8329",
+        "2001:db8::ff:42:8329",
+        "2001:db8:ff00::42:8329"
+      ],
+      "benar": 1,
+      "penjelasan": "Nol di depan dihapus (0042 menjadi 42), tiga kelompok nol diganti ::, dan ff00 tetap ff00 karena nol di belakang tidak boleh dihapus."
+    },
+    {
+      "pertanyaan": "Alamat IPv6 yang diawali fe80 adalah…",
+      "opsi": [
+        "Global unicast",
+        "Loopback",
+        "Multicast",
+        "Link-local"
+      ],
+      "benar": 3,
+      "penjelasan": "fe80::/10 adalah link-local, dibuat otomatis dan hanya berlaku di satu jaringan lokal."
+    },
+    {
+      "pertanyaan": "Alamat loopback IPv6 adalah…",
+      "opsi": [
+        "fe80::1",
+        "::1",
+        "127.0.0.1",
+        "ff02::1"
+      ],
+      "benar": 1,
+      "penjelasan": "::1 adalah loopback IPv6, setara 127.0.0.1 di IPv4. ff02::1 adalah multicast ke semua perangkat."
+    },
+    {
+      "pertanyaan": "Pernyataan yang benar tentang IPv6 adalah…",
+      "opsi": [
+        "IPv6 tidak punya broadcast; pengiriman ke banyak perangkat memakai multicast",
+        "IPv6 memakai broadcast seperti IPv4",
+        "IPv6 tidak bisa mengirim ke banyak perangkat",
+        "IPv6 memakai ARP untuk mencari MAC"
+      ],
+      "benar": 0,
+      "penjelasan": "IPv6 menghapus broadcast dan memakai multicast. Pencarian MAC memakai Neighbor Discovery, bukan ARP."
+    },
+    {
+      "pertanyaan": "Cara perangkat IPv6 membentuk alamatnya sendiri dari prefiks yang diumumkan router disebut…",
+      "opsi": [
+        "DHCPv6",
+        "NAT",
+        "SLAAC",
+        "ARP"
+      ],
+      "benar": 2,
+      "penjelasan": "SLAAC (Stateless Address Autoconfiguration): router mengumumkan prefiks lewat RA, perangkat membuat interface ID-nya sendiri."
+    },
+    {
+      "pertanyaan": "Pada ARP, jawaban dari pemilik IP (ARP Reply) dikirim dengan cara…",
+      "opsi": [
+        "Broadcast",
+        "Tidak dikirim, hanya disimpan",
+        "Multicast ke semua router",
+        "Unicast langsung ke penanya"
+      ],
+      "benar": 3,
+      "penjelasan": "Pemilik IP sudah tahu MAC penanya dari isi request, jadi jawabannya dikirim unicast langsung."
+    },
+    {
+      "pertanyaan": "Laptop 192.168.1.10/24 ingin mengirim paket ke 8.8.8.8. MAC yang dicari lewat ARP adalah MAC…",
+      "opsi": [
+        "Server 8.8.8.8",
+        "Router gateway",
+        "Semua perangkat di LAN",
+        "Switch"
+      ],
+      "benar": 1,
+      "penjelasan": "8.8.8.8 berada di jaringan lain, jadi frame dikirim ke router gateway. Laptop mencari MAC gateway, bukan MAC server tujuan."
+    }
+  ]
+}

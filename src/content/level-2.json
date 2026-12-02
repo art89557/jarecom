@@ -1,349 +1,367 @@
 {
- "level": 2,
- "judul": "IP Address",
- "sumber": "P-02 IP ADDRESS.pptx (Drive). Slide sebagian besar berupa gambar dan tangkapan video; isinya dibaca dari gambar. Beberapa angka di slide dikoreksi: kelas E dimulai 240.0.0.0, rentang privat kelas B sampai 172.31.255.255. Analogi dan contoh ditambahkan tim, perlu diperiksa dosen.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Pengertian dan fungsi IP Address",
-   "uraian": "IP Address (Internet Protocol Address) adalah serangkaian angka unik yang menjadi identitas perangkat di jaringan internet maupun lokal (LAN). Cara kerjanya mirip alamat rumah pada sistem pos: data dikirim ke alamat yang tepat.",
-   "poin": [
-    "Mengidentifikasi perangkat di jaringan",
-    "Membantu routing data ke tujuan yang benar"
-   ],
-   "cek": {
-    "pertanyaan": "Apa fungsi utama IP Address?",
-    "opsi": [
-     "Mempercepat prosesor",
-     "Mengidentifikasi perangkat dan membantu routing data ke tujuan",
-     "Menyimpan berkas pengguna"
-    ],
-    "benar": 1,
-    "penjelasan": "IP Address menjadi identitas perangkat dan dipakai untuk mengarahkan data."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP Address adalah label angka yang diberikan ke setiap antarmuka jaringan (interface) pada perangkat, misalnya port kabel LAN (RJ45) atau kartu Wi-Fi. Jadi satu laptop bisa punya dua IP jika tersambung lewat kabel dan Wi-Fi sekaligus.",
-     "IP Address punya dua peran. Pertama sebagai identitas: menandai perangkat mana yang mengirim dan menerima data. Kedua sebagai alamat lokasi: menunjukkan di jaringan mana perangkat itu berada, sehingga router tahu ke arah mana data harus diteruskan.",
-     "Saat kamu membuka sebuah situs, data dipecah menjadi paket-paket kecil. Setiap paket membawa IP pengirim dan IP tujuan. Router di sepanjang jalan membaca IP tujuan untuk meneruskan paket sampai ke server, lalu jawabannya dikirim balik ke IP kamu."
-    ],
-    "analogi": "Seperti mengirim paket lewat kurir: di kardus tertulis alamat pengirim dan alamat penerima. Kurir di setiap kota tidak perlu mengenal penerimanya, cukup membaca alamat. Agar dipahami semua kurir, alamat harus punya standar dan format penulisan yang sama, begitu pula IP Address.",
-    "contoh": "Di Windows, ketik ipconfig di Command Prompt untuk melihat IP laptopmu, misalnya 192.168.1.5.",
-    "istilah": [
-     {
-      "istilah": "Interface",
-      "arti": "titik sambungan perangkat ke jaringan, misalnya port LAN atau Wi-Fi"
-     },
-     {
-      "istilah": "Paket",
-      "arti": "potongan kecil data yang dikirim lewat jaringan"
-     },
-     {
-      "istilah": "Host",
-      "arti": "perangkat yang memiliki IP, seperti komputer, HP, atau server"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "IPv4 dan IPv6",
-   "uraian": "IPv4 terdiri dari 32 bit, ditulis sebagai empat bagian angka seperti 192.168.0.1. Jumlah alamatnya terbatas. IPv6 terdiri dari 128 bit dan ditulis dalam heksadesimal, dikembangkan untuk mengatasi keterbatasan IPv4.",
-   "poin": [
-    "IPv4: 32 bit, contoh 192.168.0.1",
-    "IPv6: 128 bit, format heksadesimal"
-   ],
-   "cek": {
-    "pertanyaan": "Berapa bit panjang alamat IPv4?",
-    "opsi": [
-     "16 bit",
-     "32 bit",
-     "64 bit"
-    ],
-    "benar": 1,
-    "penjelasan": "IPv4 terdiri dari 32 bit."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IPv4 panjangnya 32 bit, dibagi menjadi empat bagian 8 bit yang disebut oktet. Setiap oktet ditulis sebagai angka desimal 0 sampai 255 dan dipisahkan titik (dotted decimal). Contoh: 172.16.254.1 dalam biner adalah 10101100.00010000.11111110.00000001.",
-     "Karena hanya 32 bit, jumlah alamat IPv4 maksimal 2 pangkat 32 (2³²), sekitar 4,3 miliar. Jumlah ini sudah tidak cukup untuk semua perangkat di dunia.",
-     "IPv6 dibuat untuk mengatasi itu. Panjangnya 128 bit, ditulis sebagai delapan kelompok heksadesimal yang dipisahkan titik dua, misalnya 2001:cdba:0000:0000:0000:0000:3257:9652. Penulisannya boleh disingkat: nol di depan tiap kelompok boleh dihapus, dan satu deretan kelompok nol boleh diganti \"::\" (hanya sekali), menjadi 2001:cdba::3257:9652."
-    ],
-    "analogi": "IPv4 seperti nomor telepon yang digitnya sedikit: cepat habis ketika penduduk bertambah. IPv6 menambah digitnya sangat banyak sehingga cukup untuk setiap perangkat di bumi.",
-    "istilah": [
-     {
-      "istilah": "Bit",
-      "arti": "satuan data terkecil, bernilai 0 atau 1"
-     },
-     {
-      "istilah": "Oktet",
-      "arti": "8 bit atau 1 byte; IPv4 punya 4 oktet"
-     },
-     {
-      "istilah": "Heksadesimal",
-      "arti": "bilangan basis 16, memakai angka 0 sampai 9 dan huruf a sampai f"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Ubah IP 192.168.10.5 ke bentuk biner.",
-    "langkah": [
-     "Pisahkan per oktet: 192, 168, 10, dan 5. Setiap oktet diubah menjadi 8 bit.",
-     "Siapkan nilai posisi 8 bit dari kiri: 128, 64, 32, 16, 8, 4, 2, 1. Beri angka 1 pada posisi yang dipakai, 0 pada yang tidak.",
-     "192 = 128 + 64, jadi 11000000.",
-     "168 = 128 + 32 + 8, jadi 10101000.",
-     "10 = 8 + 2, jadi 00001010.",
-     "5 = 4 + 1, jadi 00000101."
-    ],
-    "jawaban": "192.168.10.5 = 11000000.10101000.00001010.00000101"
-   }
-  },
-  {
-   "id": 3,
-   "judul": "IP publik dan IP privat",
-   "uraian": "IP publik bisa diakses langsung dari internet, contohnya alamat server web. IP privat hanya dipakai di dalam jaringan lokal (LAN) dan tidak bisa diakses langsung dari internet.",
-   "poin": [
-    "Publik: dapat diakses lewat internet",
-    "Privat: hanya di dalam LAN"
-   ],
-   "cek": {
-    "pertanyaan": "IP yang hanya dipakai di dalam jaringan lokal disebut?",
-    "opsi": [
-     "IP publik",
-     "IP privat",
-     "IP global"
-    ],
-    "benar": 1,
-    "penjelasan": "IP privat tidak dapat diakses langsung dari internet."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP publik unik di seluruh internet dan bisa dihubungi langsung dari mana saja. IP ini dipakai perangkat yang memang harus dijangkau umum, seperti server website, server email, dan sisi luar router Wi-Fi.",
-     "IP privat hanya berlaku di dalam jaringan lokal (LAN). Alamat yang sama boleh dipakai di banyak rumah atau kantor berbeda karena tidak pernah tampil langsung di internet. Rentang yang disediakan untuk IP privat: 10.0.0.0 sampai 10.255.255.255, 172.16.0.0 sampai 172.31.255.255, dan 192.168.0.0 sampai 192.168.255.255.",
-     "Agar perangkat ber-IP privat tetap bisa membuka internet, router memakai NAT (Network Address Translation): saat data keluar, IP privat pengirim diganti dengan IP publik milik router, lalu jawabannya dikembalikan ke perangkat yang tepat. Ada juga alamat khusus 127.0.0.1 (localhost) untuk menghubungi perangkat itu sendiri."
-    ],
-    "analogi": "IP privat seperti nomor kamar hotel: kamar 101 ada di banyak hotel. IP publik seperti alamat hotelnya. Surat dari luar dikirim ke alamat hotel, lalu resepsionis (router dengan NAT) meneruskannya ke kamar yang tepat.",
-    "contoh": "Laptopmu di kos mungkin ber-IP 192.168.1.5 (privat), tetapi situs pengecek IP akan menampilkan IP publik milik router atau ISP.",
-    "istilah": [
-     {
-      "istilah": "NAT",
-      "arti": "penerjemahan IP privat ke IP publik oleh router"
-     },
-     {
-      "istilah": "Localhost",
-      "arti": "alamat 127.0.0.1 untuk menghubungi perangkat itu sendiri"
-     },
-     {
-      "istilah": "ISP",
-      "arti": "penyedia layanan internet"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "IP statis dan IP dinamis",
-   "uraian": "IP statis adalah alamat yang tidak berubah. IP dinamis berubah secara berkala, biasanya diatur oleh ISP.",
-   "poin": [
-    "Statis: tetap",
-    "Dinamis: berubah berkala oleh ISP"
-   ],
-   "cek": {
-    "pertanyaan": "Alamat IP yang berubah secara berkala disebut?",
-    "opsi": [
-     "Statis",
-     "Dinamis",
-     "Loopback"
-    ],
-    "benar": 1,
-    "penjelasan": "IP dinamis diberikan dan diganti secara berkala."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP statis diisi manual dan tidak berubah. Cocok untuk perangkat yang harus selalu ditemukan di alamat yang sama, seperti server, printer jaringan, dan router.",
-     "IP dinamis diberikan otomatis oleh server DHCP, biasanya dijalankan oleh router di rumah, kampus, atau ISP. Saat perangkat terhubung, ia \"meminjam\" satu alamat untuk jangka waktu tertentu (lease). Setelah masa pinjam habis atau perangkat lama tidak terhubung, alamatnya bisa berganti.",
-     "Di Windows, pilihannya terlihat di pengaturan IPv4: \"Obtain an IP address automatically\" berarti dinamis (DHCP), sedangkan \"Use the following IP address\" berarti statis, lalu IP address, subnet mask, dan default gateway diisi sendiri."
-    ],
-    "analogi": "IP statis seperti kursi bernama di ruang rapat yang selalu ditempati orang yang sama. IP dinamis seperti kursi kantin: siapa yang datang memakai kursi yang sedang kosong.",
-    "contoh": "Printer kantor diberi IP statis agar semua komputer selalu menemukannya, sedangkan HP pengunjung kafe mendapat IP dinamis dari DHCP router kafe.",
-    "istilah": [
-     {
-      "istilah": "DHCP",
-      "arti": "layanan yang membagikan IP secara otomatis"
-     },
-     {
-      "istilah": "Lease",
-      "arti": "masa pinjam IP dari DHCP"
-     },
-     {
-      "istilah": "Default gateway",
-      "arti": "alamat router yang menjadi pintu keluar ke jaringan lain"
-     }
-    ]
-   }
-  },
-  {
-   "id": 5,
-   "judul": "Prefix dan subnet mask",
-   "uraian": "Prefix menunjukkan berapa bit pertama dari alamat yang menjadi bagian jaringan. Subnet mask menuliskan hal yang sama dalam bentuk empat angka. Contoh: /24 sama dengan 255.255.255.0.",
-   "poin": [
-    "/24 = 255.255.255.0",
-    "Bagian jaringan menentukan perangkat berada di jaringan mana"
-   ],
-   "cek": {
-    "pertanyaan": "Subnet mask untuk prefix /24 adalah…",
-    "opsi": [
-     "255.255.0.0",
-     "255.255.255.0",
-     "255.0.0.0"
-    ],
-    "benar": 1,
-    "penjelasan": "24 bit pertama bernilai 1, sehingga 255.255.255.0."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Setiap IPv4 terdiri dari dua bagian: Network ID (penanda jaringan) dan Host ID (penanda perangkat di jaringan itu). Subnet mask atau netmask menunjukkan batas keduanya: bit bernilai 1 menandai bagian jaringan, bit 0 menandai bagian host.",
-     "Prefix adalah cara singkat menulis netmask, yaitu jumlah bit 1 berurutan dari kiri. 255.255.255.0 = 11111111.11111111.11111111.00000000, ada 24 bit 1, jadi ditulis /24. Begitu juga 255.255.0.0 = /16 dan 255.0.0.0 = /8.",
-     "Dari IP dan netmask bisa ditentukan tiga jenis alamat. Network address adalah IP pertama (semua bit host 0). Broadcast address adalah IP terakhir (semua bit host 1), untuk mengirim ke semua host sekaligus. Di antaranya adalah host address yang boleh dipasang ke perangkat. Contoh 192.168.0.1/24: network 192.168.0.0, broadcast 192.168.0.255, host 192.168.0.1 sampai 192.168.0.254."
-    ],
-    "analogi": "Seperti nomor polisi kendaraan B 9999 XYZ: huruf B menunjukkan wilayah (seperti Network ID), sedangkan 9999 menunjukkan kendaraannya di wilayah itu (seperti Host ID).",
-    "istilah": [
-     {
-      "istilah": "Network ID",
-      "arti": "bagian IP yang menunjukkan jaringan"
-     },
-     {
-      "istilah": "Host ID",
-      "arti": "bagian IP yang menunjukkan perangkat"
-     },
-     {
-      "istilah": "Broadcast",
-      "arti": "alamat terakhir dalam jaringan, untuk mengirim ke semua host"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Ubah prefix /19 menjadi netmask.",
-    "langkah": [
-     "/19 berarti ada 19 bit bernilai 1 dari kiri; sisanya 32 - 19 = 13 bit bernilai 0.",
-     "Isi per oktet (8 bit): oktet 1 berisi 8 bit 1, oktet 2 berisi 8 bit 1, sisa 19 - 16 = 3 bit 1 masuk ke oktet 3.",
-     "Tulis dalam biner: 11111111.11111111.11100000.00000000.",
-     "Ubah tiap oktet ke desimal: 11111111 = 255, 11100000 = 128 + 64 + 32 = 224, 00000000 = 0."
-    ],
-    "jawaban": "/19 = 255.255.224.0. Coba sendiri dengan cara yang sama: /29 = 255.255.255.248."
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "IP Address berfungsi sebagai…",
-   "opsi": [
-    "Kata sandi jaringan",
-    "Identitas dan alamat perangkat di jaringan",
-    "Ukuran kabel",
-    "Nama pengguna email"
-   ],
-   "benar": 1,
-   "penjelasan": "IP Address mengidentifikasi perangkat dan mengarahkan data."
-  },
-  {
-   "pertanyaan": "IP Address dapat dianalogikan dengan…",
-   "opsi": [
-    "Nomor rekening",
-    "Alamat rumah pada sistem pos",
-    "Plat nomor kendaraan di jalan tol",
-    "Nama panggilan"
-   ],
-   "benar": 1,
-   "penjelasan": "Data dikirim ke alamat yang tepat seperti paket pos."
-  },
-  {
-   "pertanyaan": "IPv4 terdiri dari berapa bit?",
-   "opsi": [
-    "8",
-    "32",
-    "64",
-    "128"
-   ],
-   "benar": 1,
-   "penjelasan": "IPv4 memakai 32 bit."
-  },
-  {
-   "pertanyaan": "IPv6 dikembangkan karena…",
-   "opsi": [
-    "IPv4 terlalu cepat",
-    "Jumlah alamat IPv4 terbatas",
-    "IPv4 tidak bisa dipakai di LAN",
-    "IPv6 memakai kabel khusus"
-   ],
-   "benar": 1,
-   "penjelasan": "IPv6 (128 bit) menyediakan alamat jauh lebih banyak."
-  },
-  {
-   "pertanyaan": "Contoh penulisan IPv4 yang benar adalah…",
-   "opsi": [
-    "192.168.0.1",
-    "192.168.0",
-    "300.1.1.1.1",
-    "2001:db8"
-   ],
-   "benar": 0,
-   "penjelasan": "IPv4 ditulis empat bagian angka dipisah titik."
-  },
-  {
-   "pertanyaan": "Alamat web server yang bisa diakses lewat internet termasuk…",
-   "opsi": [
-    "IP privat",
-    "IP publik",
-    "IP loopback",
-    "IP broadcast"
-   ],
-   "benar": 1,
-   "penjelasan": "IP publik dapat diakses langsung dari internet."
-  },
-  {
-   "pertanyaan": "IP privat dipakai…",
-   "opsi": [
-    "Hanya di dalam jaringan lokal",
-    "Langsung di internet",
-    "Hanya di satelit",
-    "Hanya di server cloud"
-   ],
-   "benar": 0,
-   "penjelasan": "IP privat tidak bisa diakses langsung dari internet."
-  },
-  {
-   "pertanyaan": "IP yang tidak berubah disebut…",
-   "opsi": [
-    "IP dinamis",
-    "IP statis",
-    "IP sementara",
-    "IP acak"
-   ],
-   "benar": 1,
-   "penjelasan": "IP statis tetap."
-  },
-  {
-   "pertanyaan": "IP yang diganti secara berkala oleh ISP adalah…",
-   "opsi": [
-    "IP statis",
-    "IP dinamis",
-    "IP privat",
-    "IP manual"
-   ],
-   "benar": 1,
-   "penjelasan": "IP dinamis berubah berkala."
-  },
-  {
-   "pertanyaan": "Prefix /24 setara dengan subnet mask…",
-   "opsi": [
-    "255.0.0.0",
-    "255.255.0.0",
-    "255.255.255.0",
-    "255.255.255.255"
-   ],
-   "benar": 2,
-   "penjelasan": "24 bit pertama bernilai 1 sehingga 255.255.255.0."
-  }
- ]
+  "level": 2,
+  "judul": "Topologi dan Media Transmisi",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 1) dan RPS Jaringan Komputer UNESA 2026 (minggu 3). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Topologi fisik dan logis",
+      "uraian": "Topologi fisik adalah susunan kabel dan perangkat yang terlihat, sedangkan topologi logis adalah jalur yang ditempuh data.",
+      "poin": [
+        "Fisik: di mana perangkat diletakkan dan bagaimana kabel dipasang",
+        "Logis: bagaimana data mengalir dari pengirim ke penerima",
+        "Keduanya bisa berbeda: fisiknya star, alur datanya bisa lain"
+      ],
+      "cek": {
+        "pertanyaan": "Gambar denah kabel dan letak switch di lab termasuk topologi…",
+        "opsi": [
+          "Logis",
+          "Fisik",
+          "Nirkabel"
+        ],
+        "benar": 1,
+        "penjelasan": "Denah kabel dan letak perangkat adalah topologi fisik. Topologi logis menggambarkan jalur aliran data, bukan letak kabel."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Topologi fisik menjawab pertanyaan \"kabelnya ke mana saja?\". Gambarnya mirip denah: PC di meja mana, switch di rak mana, dan kabel mana menyambung ke port mana.",
+          "Topologi logis menjawab pertanyaan \"datanya lewat mana?\". Dua jaringan bisa punya kabel yang sama persis, tetapi aturan pengirimannya berbeda, sehingga jalur datanya berbeda.",
+          "Contoh klasiknya hub: kabelnya tersusun star ke satu hub, tetapi hub mengirim setiap data ke semua port seperti satu kabel bersama, sehingga secara logis ia bekerja seperti bus. Switch modern mengirim data hanya ke port tujuan."
+        ],
+        "analogi": "Topologi fisik seperti peta jalan sebuah kota. Topologi logis seperti rute bus kota: jalannya sama, tetapi trayek yang dilewati bus bisa diatur berbeda.",
+        "contoh": "Di Lab Jar'ecom, susunan perangkat dan kabel yang kamu gambar adalah topologi fisik. Saat kamu mengirim Simple PDU, jalur paket yang terlihat bergerak adalah topologi logisnya.",
+        "istilah": [
+          {
+            "istilah": "Topologi fisik",
+            "arti": "susunan nyata kabel dan perangkat"
+          },
+          {
+            "istilah": "Topologi logis",
+            "arti": "jalur yang ditempuh data di jaringan"
+          }
+        ]
+      },
+      "gambar": "fisiklogis"
+    },
+    {
+      "id": 2,
+      "judul": "Bus, ring, star, mesh, dan tree",
+      "uraian": "Lima bentuk topologi dasar adalah bus, ring, star, mesh, dan tree atau hybrid; star paling umum dipakai di LAN modern.",
+      "poin": [
+        "Bus dan ring: murah tetapi satu kabel putus bisa mengganggu semuanya",
+        "Star: semua ke satu switch pusat, mudah dirawat, pusatnya jadi titik lemah",
+        "Mesh: banyak jalur cadangan, paling tahan putus; tree/hybrid: gabungan"
+      ],
+      "cek": {
+        "pertanyaan": "Topologi LAN modern yang menghubungkan semua perangkat ke satu switch pusat adalah…",
+        "opsi": [
+          "Bus",
+          "Star",
+          "Ring"
+        ],
+        "benar": 1,
+        "penjelasan": "Star memakai satu perangkat pusat, biasanya switch. Bus memakai satu kabel utama, dan ring membentuk lingkaran."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada bus, semua perangkat menempel di satu kabel utama. Pada ring, perangkat tersambung melingkar dan data berputar dari satu perangkat ke perangkat berikutnya. Keduanya hemat kabel, tetapi satu kerusakan di kabel utama atau di lingkaran bisa memutus banyak perangkat.",
+          "Pada star, setiap perangkat punya kabel sendiri ke switch pusat. Kabel satu PC putus hanya memutus PC itu, dan menambah perangkat cukup dengan menambah kabel. Kelemahannya: jika switch pusat mati, semua ikut terputus.",
+          "Pada mesh, perangkat tersambung ke banyak perangkat lain, sehingga selalu ada jalur cadangan. Biayanya mahal, jadi biasanya dipakai antar-router inti. Tree atau hybrid menggabungkan beberapa bentuk, misalnya star bertingkat dari switch inti ke switch tiap lantai."
+        ],
+        "analogi": "Star seperti kamar-kamar kos yang semuanya punya pintu ke ruang tengah. Mesh seperti kota dengan banyak jalan alternatif: satu jalan ditutup, masih ada jalan lain.",
+        "contoh": "Lab komputer kampus biasanya star: semua PC ke switch di meja dosen. Gedung bertingkat biasanya tree: switch inti di ruang server, lalu switch di tiap lantai.",
+        "istilah": [
+          {
+            "istilah": "Single point of failure",
+            "arti": "satu titik yang jika rusak membuat seluruh jaringan terputus"
+          },
+          {
+            "istilah": "Redundansi",
+            "arti": "jalur atau perangkat cadangan agar jaringan tetap jalan saat ada yang rusak"
+          }
+        ]
+      },
+      "gambar": "topologi5"
+    },
+    {
+      "id": 3,
+      "judul": "Media tembaga: kabel UTP",
+      "uraian": "Kabel UTP berisi 4 pasang kabel tembaga terpilin, dipasang konektor RJ45, dan dirakit sebagai straight-through atau crossover.",
+      "poin": [
+        "Cat5e dan Cat6: sampai 1 Gbps, panjang maksimal 100 meter",
+        "Straight-through (T568B di kedua ujung): untuk perangkat berbeda, misalnya PC ke switch",
+        "Crossover (T568A di satu ujung): untuk perangkat sejenis, misalnya PC ke PC"
+      ],
+      "cek": {
+        "pertanyaan": "Kabel yang tepat untuk menyambung PC ke switch adalah…",
+        "opsi": [
+          "Straight-through",
+          "Crossover",
+          "Kabel koaksial"
+        ],
+        "benar": 0,
+        "penjelasan": "PC dan switch adalah perangkat berbeda jenis, jadi memakai straight-through. Crossover untuk perangkat sejenis, seperti PC ke PC atau switch ke switch."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "UTP (Unshielded Twisted Pair) berisi 8 kabel tembaga kecil yang dipilin berpasangan. Pilinan itu mengurangi gangguan listrik dari luar dan dari pasangan di sebelahnya. Ujungnya dipasang konektor RJ45 dengan urutan warna standar T568A atau T568B.",
+          "Kategori kabel menentukan kecepatan: Cat5e dan Cat6 sanggup 1 Gbps, dan Cat6 bisa 10 Gbps untuk jarak pendek. Panjang satu ruas kabel UTP maksimal 100 meter; lebih dari itu sinyal terlalu lemah.",
+          "Straight-through memakai urutan yang sama di kedua ujung, untuk menyambung perangkat berbeda jenis (PC ke switch, switch ke router). Crossover menukar pasangan kirim dan terima, untuk perangkat sejenis. Banyak perangkat modern punya Auto-MDIX yang menyesuaikan sendiri, tetapi aturan ini tetap diuji dan dipakai di Packet Tracer."
+        ],
+        "analogi": "Pilinan kabel UTP seperti dua orang yang berjalan berdampingan sambil bergandengan: gangguan dari luar mengenai keduanya sama besar, sehingga saling meniadakan.",
+        "contoh": "Kabel LAN biru yang menyambung PC lab ke stopkontak jaringan di dinding biasanya UTP Cat5e atau Cat6 straight-through dengan konektor RJ45.",
+        "istilah": [
+          {
+            "istilah": "UTP",
+            "arti": "Unshielded Twisted Pair, kabel tembaga terpilin tanpa pelindung logam"
+          },
+          {
+            "istilah": "RJ45",
+            "arti": "konektor 8 pin untuk kabel Ethernet"
+          },
+          {
+            "istilah": "Auto-MDIX",
+            "arti": "fitur port yang otomatis menyesuaikan straight atau crossover"
+          }
+        ]
+      },
+      "gambar": "rj45"
+    },
+    {
+      "id": 4,
+      "judul": "Serat optik",
+      "uraian": "Serat optik mengirim data sebagai cahaya lewat inti kaca, sehingga cepat, jauh, dan kebal gangguan listrik.",
+      "poin": [
+        "Single-mode: inti sangat kecil, sinar laser, untuk puluhan kilometer",
+        "Multimode: inti lebih besar, untuk jarak dekat di dalam gedung",
+        "Tidak terganggu medan listrik, tetapi lebih mahal dan perlu penyambungan khusus"
+      ],
+      "cek": {
+        "pertanyaan": "Jenis serat optik untuk menghubungkan dua kota yang berjarak puluhan kilometer adalah…",
+        "opsi": [
+          "Multimode",
+          "Single-mode",
+          "UTP Cat6"
+        ],
+        "benar": 1,
+        "penjelasan": "Single-mode memakai inti sangat kecil dan sinar laser, sehingga sinyal tetap kuat sampai puluhan kilometer. Multimode untuk jarak dekat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Kabel serat optik berisi inti kaca setipis rambut yang dibungkus lapisan pemantul (cladding). Cahaya yang masuk terus dipantulkan di dalam inti sampai ke ujung kabel, membawa data sebagai kedipan nyala dan padam.",
+          "Single-mode punya inti sekitar 9 mikrometer, sehingga cahaya berjalan hampir lurus dalam satu jalur. Hasilnya sinyal tetap rapi sampai puluhan kilometer, cocok untuk antarkota dan kabel bawah laut. Multimode punya inti lebih besar (50 atau 62,5 mikrometer), cahaya memantul dalam banyak jalur, dan dipakai untuk jarak ratusan meter di dalam gedung atau kampus.",
+          "Karena membawa cahaya, bukan listrik, serat optik tidak terpengaruh gangguan elektromagnetik dari mesin, kabel listrik, atau petir. Kekurangannya: harga perangkat lebih mahal, dan menyambung kabel butuh alat penyambung khusus (fusion splicer)."
+        ],
+        "analogi": "Serat optik seperti senter yang disorotkan ke dalam pipa berdinding cermin. Pipa sempit (single-mode) membuat cahaya lurus dan tetap terang sampai jauh; pipa lebar (multimode) membuat cahaya memantul ke segala arah dan cepat berantakan.",
+        "contoh": "Layanan internet rumah berbasis fiber memakai kabel serat optik sampai ke modem (ONT) di rumahmu. Antarpulau di Indonesia tersambung kabel serat optik bawah laut.",
+        "istilah": [
+          {
+            "istilah": "Core",
+            "arti": "inti kaca tempat cahaya merambat"
+          },
+          {
+            "istilah": "Cladding",
+            "arti": "lapisan pembungkus inti yang memantulkan cahaya"
+          },
+          {
+            "istilah": "EMI",
+            "arti": "Electromagnetic Interference, gangguan dari medan listrik dan magnet"
+          }
+        ]
+      },
+      "gambar": "fiber"
+    },
+    {
+      "id": 5,
+      "judul": "Media nirkabel",
+      "uraian": "Media nirkabel mengirim data lewat gelombang radio, seperti Wi-Fi dan seluler, sehingga bebas kabel tetapi lebih mudah terganggu.",
+      "poin": [
+        "Wi-Fi 2,4 GHz: jangkauan lebih jauh tetapi lebih padat dan lambat",
+        "Wi-Fi 5 dan 6 GHz: lebih cepat tetapi jangkauan lebih pendek",
+        "Gangguan: tembok tebal, jarak, perangkat lain di frekuensi yang sama"
+      ],
+      "cek": {
+        "pertanyaan": "Dibanding 5 GHz, frekuensi Wi-Fi 2,4 GHz umumnya…",
+        "opsi": [
+          "Jangkauannya lebih jauh tetapi lebih lambat",
+          "Lebih cepat dan jangkauan lebih pendek",
+          "Tidak bisa menembus tembok sama sekali"
+        ],
+        "benar": 0,
+        "penjelasan": "Frekuensi lebih rendah menjangkau lebih jauh dan lebih mudah menembus tembok, tetapi kapasitasnya lebih kecil dan kanalnya lebih padat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Perangkat nirkabel mengubah data menjadi gelombang radio yang dipancarkan antena. Di LAN, access point atau router Wi-Fi menjadi pusatnya; di luar ruangan, menara seluler 4G dan 5G melakukan hal yang sama dalam jangkauan lebih luas.",
+          "Wi-Fi bekerja di pita 2,4 GHz, 5 GHz, dan pada Wi-Fi 6E serta 7 juga 6 GHz. Pita rendah menjangkau lebih jauh dan lebih tembus tembok, tetapi lebih padat karena dipakai banyak perangkat, termasuk Bluetooth dan microwave. Pita tinggi lebih lega dan cepat, tetapi jangkauannya pendek.",
+          "Karena sinyal menyebar di udara, siapa pun di jangkauan bisa menangkapnya. Itu sebabnya Wi-Fi perlu kata sandi dan enkripsi, misalnya WPA2 atau WPA3, yang dibahas di Level 10."
+        ],
+        "analogi": "Gelombang 2,4 GHz seperti suara bas dari speaker tetangga: terdengar sampai jauh dan menembus tembok, tapi kurang jelas. Gelombang 5 GHz seperti suara nyaring: jelas di dekat, cepat hilang di balik tembok.",
+        "contoh": "Router rumah sering menampilkan dua nama Wi-Fi, misalnya Rumah dan Rumah-5G. Di kamar dekat router, pilih yang 5G agar lebih cepat; di kamar jauh, yang 2,4 GHz biasanya lebih stabil.",
+        "istilah": [
+          {
+            "istilah": "Access point",
+            "arti": "pemancar Wi-Fi yang menyambungkan perangkat nirkabel ke jaringan"
+          },
+          {
+            "istilah": "Interferensi",
+            "arti": "gangguan sinyal dari sinyal lain di frekuensi yang sama"
+          }
+        ]
+      },
+      "gambar": "nirkabel"
+    },
+    {
+      "id": 6,
+      "judul": "Memilih media",
+      "uraian": "Media dipilih berdasarkan jarak, kecepatan, biaya, dan ketahanan terhadap gangguan di lokasi pemasangan.",
+      "poin": [
+        "UTP: murah dan mudah dipasang, untuk jarak sampai 100 meter",
+        "Serat optik: untuk jarak jauh, kecepatan tinggi, atau lokasi banyak gangguan listrik",
+        "Nirkabel: untuk perangkat yang berpindah atau lokasi yang sulit dipasangi kabel"
+      ],
+      "cek": {
+        "pertanyaan": "Media yang paling tahan gangguan elektromagnetik untuk jarak jauh adalah…",
+        "opsi": [
+          "UTP Cat5e",
+          "Wi-Fi 2,4 GHz",
+          "Serat optik"
+        ],
+        "benar": 2,
+        "penjelasan": "Serat optik membawa cahaya, bukan listrik, sehingga tidak terganggu medan elektromagnetik dan sanggup menjangkau jarak jauh."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Tidak ada media yang terbaik untuk semua keadaan. Mulailah dari empat pertanyaan: seberapa jauh jaraknya, seberapa cepat yang dibutuhkan, berapa anggarannya, dan adakah sumber gangguan di sekitar (mesin pabrik, kabel listrik besar).",
+          "Untuk meja kerja dan lab dengan jarak di bawah 100 meter, UTP biasanya pilihan paling masuk akal: murah, mudah dirakit, dan cukup cepat. Untuk menghubungkan antargedung, antarlantai yang jauh, atau lokasi industri, serat optik lebih tepat.",
+          "Nirkabel cocok untuk HP dan laptop yang berpindah-pindah, ruang pertemuan, atau bangunan cagar budaya yang tidak boleh dibor. Banyak jaringan memakai gabungan: serat optik di inti, UTP ke meja, dan Wi-Fi untuk perangkat bergerak."
+        ],
+        "analogi": "Memilih media seperti memilih kendaraan: motor praktis untuk jarak dekat (UTP), kereta cepat untuk jarak jauh (serat optik), dan ojek daring untuk yang terus berpindah (nirkabel).",
+        "contoh": "Kampus biasanya memakai serat optik dari ruang server ke tiap gedung, UTP dari switch lantai ke ruang kelas dan lab, lalu access point Wi-Fi di koridor dan ruang dosen.",
+        "istilah": [
+          {
+            "istilah": "Bandwidth",
+            "arti": "kapasitas maksimal data yang bisa dibawa media per detik"
+          },
+          {
+            "istilah": "Backbone",
+            "arti": "jalur utama yang menghubungkan bagian-bagian jaringan"
+          }
+        ]
+      },
+      "gambar": "pilihmedia"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Topologi yang menggambarkan jalur aliran data, bukan letak kabel, disebut…",
+      "opsi": [
+        "Topologi logis",
+        "Topologi fisik",
+        "Topologi bintang",
+        "Topologi kabel"
+      ],
+      "benar": 0,
+      "penjelasan": "Topologi logis menggambarkan jalur data. Topologi fisik menggambarkan susunan nyata kabel dan perangkat."
+    },
+    {
+      "pertanyaan": "Pada topologi star, jika switch pusat mati, yang terjadi adalah…",
+      "opsi": [
+        "Hanya satu PC yang terputus",
+        "Jaringan menjadi lebih cepat",
+        "Data berputar lewat jalur cadangan",
+        "Seluruh perangkat di topologi itu terputus"
+      ],
+      "benar": 3,
+      "penjelasan": "Switch pusat adalah titik lemah (single point of failure) pada star. Semua perangkat bergantung padanya."
+    },
+    {
+      "pertanyaan": "Topologi yang paling tahan terhadap kabel putus karena punya banyak jalur cadangan adalah…",
+      "opsi": [
+        "Bus",
+        "Ring",
+        "Star",
+        "Mesh"
+      ],
+      "benar": 3,
+      "penjelasan": "Mesh menyambungkan perangkat ke banyak perangkat lain, sehingga data masih bisa lewat jalur lain saat satu jalur putus."
+    },
+    {
+      "pertanyaan": "Gedung bertingkat dengan switch inti di ruang server yang bercabang ke switch tiap lantai memakai topologi…",
+      "opsi": [
+        "Bus",
+        "Tree",
+        "Ring",
+        "Point-to-point"
+      ],
+      "benar": 1,
+      "penjelasan": "Beberapa star yang bertingkat dari satu pusat disebut tree (pohon), salah satu bentuk hybrid."
+    },
+    {
+      "pertanyaan": "Panjang maksimal satu ruas kabel UTP Cat5e atau Cat6 adalah…",
+      "opsi": [
+        "10 meter",
+        "50 meter",
+        "100 meter",
+        "2 kilometer"
+      ],
+      "benar": 2,
+      "penjelasan": "Standar Ethernet membatasi kabel UTP sampai 100 meter per ruas. Lebih dari itu sinyal melemah."
+    },
+    {
+      "pertanyaan": "Kabel crossover dipakai untuk menyambung…",
+      "opsi": [
+        "PC ke PC",
+        "Switch ke router",
+        "PC ke switch",
+        "PC ke access point lewat Wi-Fi"
+      ],
+      "benar": 0,
+      "penjelasan": "Crossover untuk perangkat sejenis, seperti PC ke PC atau switch ke switch. Perangkat berbeda jenis memakai straight-through."
+    },
+    {
+      "pertanyaan": "Fungsi pilinan pada kabel UTP adalah…",
+      "opsi": [
+        "Mengurangi gangguan listrik dari luar dan antarpasangan",
+        "Membuat kabel lebih lentur",
+        "Menambah panjang maksimal kabel",
+        "Menandai urutan warna"
+      ],
+      "benar": 0,
+      "penjelasan": "Pilinan membuat gangguan mengenai kedua kabel pasangan sama besar, sehingga saling meniadakan."
+    },
+    {
+      "pertanyaan": "Kelebihan utama serat optik dibanding kabel tembaga adalah…",
+      "opsi": [
+        "Harga perangkat lebih murah",
+        "Bisa dipasang konektor RJ45",
+        "Mudah disambung tanpa alat khusus",
+        "Tidak terpengaruh gangguan elektromagnetik dan menjangkau jarak jauh"
+      ],
+      "benar": 3,
+      "penjelasan": "Serat optik membawa cahaya, sehingga kebal gangguan listrik dan sanggup puluhan kilometer. Biaya dan penyambungannya justru lebih sulit."
+    },
+    {
+      "pertanyaan": "Serat optik multimode paling cocok untuk…",
+      "opsi": [
+        "Kabel bawah laut antarbenua",
+        "Jarak ratusan meter di dalam gedung atau kampus",
+        "Jaringan antarkota",
+        "Sambungan Bluetooth"
+      ],
+      "benar": 1,
+      "penjelasan": "Multimode untuk jarak dekat. Untuk antarkota dan bawah laut dipakai single-mode."
+    },
+    {
+      "pertanyaan": "Pabrik dengan banyak mesin besar ingin menghubungkan dua gedung berjarak 400 meter. Media yang paling tepat adalah…",
+      "opsi": [
+        "UTP Cat6",
+        "Serat optik",
+        "Wi-Fi 2,4 GHz",
+        "Bluetooth"
+      ],
+      "benar": 1,
+      "penjelasan": "Jaraknya melebihi 100 meter (batas UTP) dan lingkungannya penuh gangguan listrik, jadi serat optik paling tepat."
+    }
+  ]
 }

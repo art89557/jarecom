@@ -1,0 +1,367 @@
+{
+  "level": 2,
+  "judul": "Topologi dan Media Transmisi",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 1) dan RPS Jaringan Komputer UNESA 2026 (minggu 3). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Topologi fisik dan logis",
+      "uraian": "Topologi fisik adalah susunan kabel dan perangkat yang terlihat, sedangkan topologi logis adalah jalur yang ditempuh data.",
+      "poin": [
+        "Fisik: di mana perangkat diletakkan dan bagaimana kabel dipasang",
+        "Logis: bagaimana data mengalir dari pengirim ke penerima",
+        "Keduanya bisa berbeda: fisiknya star, alur datanya bisa lain"
+      ],
+      "cek": {
+        "pertanyaan": "Gambar denah kabel dan letak switch di lab termasuk topologi…",
+        "opsi": [
+          "Logis",
+          "Fisik",
+          "Nirkabel"
+        ],
+        "benar": 1,
+        "penjelasan": "Denah kabel dan letak perangkat adalah topologi fisik. Topologi logis menggambarkan jalur aliran data, bukan letak kabel."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Topologi fisik menjawab pertanyaan \"kabelnya ke mana saja?\". Gambarnya mirip denah: PC di meja mana, switch di rak mana, dan kabel mana menyambung ke port mana.",
+          "Topologi logis menjawab pertanyaan \"datanya lewat mana?\". Dua jaringan bisa punya kabel yang sama persis, tetapi aturan pengirimannya berbeda, sehingga jalur datanya berbeda.",
+          "Contoh klasiknya hub: kabelnya tersusun star ke satu hub, tetapi hub mengirim setiap data ke semua port seperti satu kabel bersama, sehingga secara logis ia bekerja seperti bus. Switch modern mengirim data hanya ke port tujuan."
+        ],
+        "analogi": "Topologi fisik seperti peta jalan sebuah kota. Topologi logis seperti rute bus kota: jalannya sama, tetapi trayek yang dilewati bus bisa diatur berbeda.",
+        "contoh": "Di Lab Jar'ecom, susunan perangkat dan kabel yang kamu gambar adalah topologi fisik. Saat kamu mengirim Simple PDU, jalur paket yang terlihat bergerak adalah topologi logisnya.",
+        "istilah": [
+          {
+            "istilah": "Topologi fisik",
+            "arti": "susunan nyata kabel dan perangkat"
+          },
+          {
+            "istilah": "Topologi logis",
+            "arti": "jalur yang ditempuh data di jaringan"
+          }
+        ]
+      },
+      "gambar": "fisiklogis"
+    },
+    {
+      "id": 2,
+      "judul": "Bus, ring, star, mesh, dan tree",
+      "uraian": "Lima bentuk topologi dasar adalah bus, ring, star, mesh, dan tree atau hybrid; star paling umum dipakai di LAN modern.",
+      "poin": [
+        "Bus dan ring: murah tetapi satu kabel putus bisa mengganggu semuanya",
+        "Star: semua ke satu switch pusat, mudah dirawat, pusatnya jadi titik lemah",
+        "Mesh: banyak jalur cadangan, paling tahan putus; tree/hybrid: gabungan"
+      ],
+      "cek": {
+        "pertanyaan": "Topologi LAN modern yang menghubungkan semua perangkat ke satu switch pusat adalah…",
+        "opsi": [
+          "Bus",
+          "Star",
+          "Ring"
+        ],
+        "benar": 1,
+        "penjelasan": "Star memakai satu perangkat pusat, biasanya switch. Bus memakai satu kabel utama, dan ring membentuk lingkaran."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada bus, semua perangkat menempel di satu kabel utama. Pada ring, perangkat tersambung melingkar dan data berputar dari satu perangkat ke perangkat berikutnya. Keduanya hemat kabel, tetapi satu kerusakan di kabel utama atau di lingkaran bisa memutus banyak perangkat.",
+          "Pada star, setiap perangkat punya kabel sendiri ke switch pusat. Kabel satu PC putus hanya memutus PC itu, dan menambah perangkat cukup dengan menambah kabel. Kelemahannya: jika switch pusat mati, semua ikut terputus.",
+          "Pada mesh, perangkat tersambung ke banyak perangkat lain, sehingga selalu ada jalur cadangan. Biayanya mahal, jadi biasanya dipakai antar-router inti. Tree atau hybrid menggabungkan beberapa bentuk, misalnya star bertingkat dari switch inti ke switch tiap lantai."
+        ],
+        "analogi": "Star seperti kamar-kamar kos yang semuanya punya pintu ke ruang tengah. Mesh seperti kota dengan banyak jalan alternatif: satu jalan ditutup, masih ada jalan lain.",
+        "contoh": "Lab komputer kampus biasanya star: semua PC ke switch di meja dosen. Gedung bertingkat biasanya tree: switch inti di ruang server, lalu switch di tiap lantai.",
+        "istilah": [
+          {
+            "istilah": "Single point of failure",
+            "arti": "satu titik yang jika rusak membuat seluruh jaringan terputus"
+          },
+          {
+            "istilah": "Redundansi",
+            "arti": "jalur atau perangkat cadangan agar jaringan tetap jalan saat ada yang rusak"
+          }
+        ]
+      },
+      "gambar": "topologi5"
+    },
+    {
+      "id": 3,
+      "judul": "Media tembaga: kabel UTP",
+      "uraian": "Kabel UTP berisi 4 pasang kabel tembaga terpilin, dipasang konektor RJ45, dan dirakit sebagai straight-through atau crossover.",
+      "poin": [
+        "Cat5e dan Cat6: sampai 1 Gbps, panjang maksimal 100 meter",
+        "Straight-through (T568B di kedua ujung): untuk perangkat berbeda, misalnya PC ke switch",
+        "Crossover (T568A di satu ujung): untuk perangkat sejenis, misalnya PC ke PC"
+      ],
+      "cek": {
+        "pertanyaan": "Kabel yang tepat untuk menyambung PC ke switch adalah…",
+        "opsi": [
+          "Straight-through",
+          "Crossover",
+          "Kabel koaksial"
+        ],
+        "benar": 0,
+        "penjelasan": "PC dan switch adalah perangkat berbeda jenis, jadi memakai straight-through. Crossover untuk perangkat sejenis, seperti PC ke PC atau switch ke switch."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "UTP (Unshielded Twisted Pair) berisi 8 kabel tembaga kecil yang dipilin berpasangan. Pilinan itu mengurangi gangguan listrik dari luar dan dari pasangan di sebelahnya. Ujungnya dipasang konektor RJ45 dengan urutan warna standar T568A atau T568B.",
+          "Kategori kabel menentukan kecepatan: Cat5e dan Cat6 sanggup 1 Gbps, dan Cat6 bisa 10 Gbps untuk jarak pendek. Panjang satu ruas kabel UTP maksimal 100 meter; lebih dari itu sinyal terlalu lemah.",
+          "Straight-through memakai urutan yang sama di kedua ujung, untuk menyambung perangkat berbeda jenis (PC ke switch, switch ke router). Crossover menukar pasangan kirim dan terima, untuk perangkat sejenis. Banyak perangkat modern punya Auto-MDIX yang menyesuaikan sendiri, tetapi aturan ini tetap diuji dan dipakai di Packet Tracer."
+        ],
+        "analogi": "Pilinan kabel UTP seperti dua orang yang berjalan berdampingan sambil bergandengan: gangguan dari luar mengenai keduanya sama besar, sehingga saling meniadakan.",
+        "contoh": "Kabel LAN biru yang menyambung PC lab ke stopkontak jaringan di dinding biasanya UTP Cat5e atau Cat6 straight-through dengan konektor RJ45.",
+        "istilah": [
+          {
+            "istilah": "UTP",
+            "arti": "Unshielded Twisted Pair, kabel tembaga terpilin tanpa pelindung logam"
+          },
+          {
+            "istilah": "RJ45",
+            "arti": "konektor 8 pin untuk kabel Ethernet"
+          },
+          {
+            "istilah": "Auto-MDIX",
+            "arti": "fitur port yang otomatis menyesuaikan straight atau crossover"
+          }
+        ]
+      },
+      "gambar": "rj45"
+    },
+    {
+      "id": 4,
+      "judul": "Serat optik",
+      "uraian": "Serat optik mengirim data sebagai cahaya lewat inti kaca, sehingga cepat, jauh, dan kebal gangguan listrik.",
+      "poin": [
+        "Single-mode: inti sangat kecil, sinar laser, untuk puluhan kilometer",
+        "Multimode: inti lebih besar, untuk jarak dekat di dalam gedung",
+        "Tidak terganggu medan listrik, tetapi lebih mahal dan perlu penyambungan khusus"
+      ],
+      "cek": {
+        "pertanyaan": "Jenis serat optik untuk menghubungkan dua kota yang berjarak puluhan kilometer adalah…",
+        "opsi": [
+          "Multimode",
+          "Single-mode",
+          "UTP Cat6"
+        ],
+        "benar": 1,
+        "penjelasan": "Single-mode memakai inti sangat kecil dan sinar laser, sehingga sinyal tetap kuat sampai puluhan kilometer. Multimode untuk jarak dekat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Kabel serat optik berisi inti kaca setipis rambut yang dibungkus lapisan pemantul (cladding). Cahaya yang masuk terus dipantulkan di dalam inti sampai ke ujung kabel, membawa data sebagai kedipan nyala dan padam.",
+          "Single-mode punya inti sekitar 9 mikrometer, sehingga cahaya berjalan hampir lurus dalam satu jalur. Hasilnya sinyal tetap rapi sampai puluhan kilometer, cocok untuk antarkota dan kabel bawah laut. Multimode punya inti lebih besar (50 atau 62,5 mikrometer), cahaya memantul dalam banyak jalur, dan dipakai untuk jarak ratusan meter di dalam gedung atau kampus.",
+          "Karena membawa cahaya, bukan listrik, serat optik tidak terpengaruh gangguan elektromagnetik dari mesin, kabel listrik, atau petir. Kekurangannya: harga perangkat lebih mahal, dan menyambung kabel butuh alat penyambung khusus (fusion splicer)."
+        ],
+        "analogi": "Serat optik seperti senter yang disorotkan ke dalam pipa berdinding cermin. Pipa sempit (single-mode) membuat cahaya lurus dan tetap terang sampai jauh; pipa lebar (multimode) membuat cahaya memantul ke segala arah dan cepat berantakan.",
+        "contoh": "Layanan internet rumah berbasis fiber memakai kabel serat optik sampai ke modem (ONT) di rumahmu. Antarpulau di Indonesia tersambung kabel serat optik bawah laut.",
+        "istilah": [
+          {
+            "istilah": "Core",
+            "arti": "inti kaca tempat cahaya merambat"
+          },
+          {
+            "istilah": "Cladding",
+            "arti": "lapisan pembungkus inti yang memantulkan cahaya"
+          },
+          {
+            "istilah": "EMI",
+            "arti": "Electromagnetic Interference, gangguan dari medan listrik dan magnet"
+          }
+        ]
+      },
+      "gambar": "fiber"
+    },
+    {
+      "id": 5,
+      "judul": "Media nirkabel",
+      "uraian": "Media nirkabel mengirim data lewat gelombang radio, seperti Wi-Fi dan seluler, sehingga bebas kabel tetapi lebih mudah terganggu.",
+      "poin": [
+        "Wi-Fi 2,4 GHz: jangkauan lebih jauh tetapi lebih padat dan lambat",
+        "Wi-Fi 5 dan 6 GHz: lebih cepat tetapi jangkauan lebih pendek",
+        "Gangguan: tembok tebal, jarak, perangkat lain di frekuensi yang sama"
+      ],
+      "cek": {
+        "pertanyaan": "Dibanding 5 GHz, frekuensi Wi-Fi 2,4 GHz umumnya…",
+        "opsi": [
+          "Jangkauannya lebih jauh tetapi lebih lambat",
+          "Lebih cepat dan jangkauan lebih pendek",
+          "Tidak bisa menembus tembok sama sekali"
+        ],
+        "benar": 0,
+        "penjelasan": "Frekuensi lebih rendah menjangkau lebih jauh dan lebih mudah menembus tembok, tetapi kapasitasnya lebih kecil dan kanalnya lebih padat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Perangkat nirkabel mengubah data menjadi gelombang radio yang dipancarkan antena. Di LAN, access point atau router Wi-Fi menjadi pusatnya; di luar ruangan, menara seluler 4G dan 5G melakukan hal yang sama dalam jangkauan lebih luas.",
+          "Wi-Fi bekerja di pita 2,4 GHz, 5 GHz, dan pada Wi-Fi 6E serta 7 juga 6 GHz. Pita rendah menjangkau lebih jauh dan lebih tembus tembok, tetapi lebih padat karena dipakai banyak perangkat, termasuk Bluetooth dan microwave. Pita tinggi lebih lega dan cepat, tetapi jangkauannya pendek.",
+          "Karena sinyal menyebar di udara, siapa pun di jangkauan bisa menangkapnya. Itu sebabnya Wi-Fi perlu kata sandi dan enkripsi, misalnya WPA2 atau WPA3, yang dibahas di Level 10."
+        ],
+        "analogi": "Gelombang 2,4 GHz seperti suara bas dari speaker tetangga: terdengar sampai jauh dan menembus tembok, tapi kurang jelas. Gelombang 5 GHz seperti suara nyaring: jelas di dekat, cepat hilang di balik tembok.",
+        "contoh": "Router rumah sering menampilkan dua nama Wi-Fi, misalnya Rumah dan Rumah-5G. Di kamar dekat router, pilih yang 5G agar lebih cepat; di kamar jauh, yang 2,4 GHz biasanya lebih stabil.",
+        "istilah": [
+          {
+            "istilah": "Access point",
+            "arti": "pemancar Wi-Fi yang menyambungkan perangkat nirkabel ke jaringan"
+          },
+          {
+            "istilah": "Interferensi",
+            "arti": "gangguan sinyal dari sinyal lain di frekuensi yang sama"
+          }
+        ]
+      },
+      "gambar": "nirkabel"
+    },
+    {
+      "id": 6,
+      "judul": "Memilih media",
+      "uraian": "Media dipilih berdasarkan jarak, kecepatan, biaya, dan ketahanan terhadap gangguan di lokasi pemasangan.",
+      "poin": [
+        "UTP: murah dan mudah dipasang, untuk jarak sampai 100 meter",
+        "Serat optik: untuk jarak jauh, kecepatan tinggi, atau lokasi banyak gangguan listrik",
+        "Nirkabel: untuk perangkat yang berpindah atau lokasi yang sulit dipasangi kabel"
+      ],
+      "cek": {
+        "pertanyaan": "Media yang paling tahan gangguan elektromagnetik untuk jarak jauh adalah…",
+        "opsi": [
+          "UTP Cat5e",
+          "Wi-Fi 2,4 GHz",
+          "Serat optik"
+        ],
+        "benar": 2,
+        "penjelasan": "Serat optik membawa cahaya, bukan listrik, sehingga tidak terganggu medan elektromagnetik dan sanggup menjangkau jarak jauh."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Tidak ada media yang terbaik untuk semua keadaan. Mulailah dari empat pertanyaan: seberapa jauh jaraknya, seberapa cepat yang dibutuhkan, berapa anggarannya, dan adakah sumber gangguan di sekitar (mesin pabrik, kabel listrik besar).",
+          "Untuk meja kerja dan lab dengan jarak di bawah 100 meter, UTP biasanya pilihan paling masuk akal: murah, mudah dirakit, dan cukup cepat. Untuk menghubungkan antargedung, antarlantai yang jauh, atau lokasi industri, serat optik lebih tepat.",
+          "Nirkabel cocok untuk HP dan laptop yang berpindah-pindah, ruang pertemuan, atau bangunan cagar budaya yang tidak boleh dibor. Banyak jaringan memakai gabungan: serat optik di inti, UTP ke meja, dan Wi-Fi untuk perangkat bergerak."
+        ],
+        "analogi": "Memilih media seperti memilih kendaraan: motor praktis untuk jarak dekat (UTP), kereta cepat untuk jarak jauh (serat optik), dan ojek daring untuk yang terus berpindah (nirkabel).",
+        "contoh": "Kampus biasanya memakai serat optik dari ruang server ke tiap gedung, UTP dari switch lantai ke ruang kelas dan lab, lalu access point Wi-Fi di koridor dan ruang dosen.",
+        "istilah": [
+          {
+            "istilah": "Bandwidth",
+            "arti": "kapasitas maksimal data yang bisa dibawa media per detik"
+          },
+          {
+            "istilah": "Backbone",
+            "arti": "jalur utama yang menghubungkan bagian-bagian jaringan"
+          }
+        ]
+      },
+      "gambar": "pilihmedia"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Topologi yang menggambarkan jalur aliran data, bukan letak kabel, disebut…",
+      "opsi": [
+        "Topologi logis",
+        "Topologi fisik",
+        "Topologi bintang",
+        "Topologi kabel"
+      ],
+      "benar": 0,
+      "penjelasan": "Topologi logis menggambarkan jalur data. Topologi fisik menggambarkan susunan nyata kabel dan perangkat."
+    },
+    {
+      "pertanyaan": "Pada topologi star, jika switch pusat mati, yang terjadi adalah…",
+      "opsi": [
+        "Hanya satu PC yang terputus",
+        "Jaringan menjadi lebih cepat",
+        "Data berputar lewat jalur cadangan",
+        "Seluruh perangkat di topologi itu terputus"
+      ],
+      "benar": 3,
+      "penjelasan": "Switch pusat adalah titik lemah (single point of failure) pada star. Semua perangkat bergantung padanya."
+    },
+    {
+      "pertanyaan": "Topologi yang paling tahan terhadap kabel putus karena punya banyak jalur cadangan adalah…",
+      "opsi": [
+        "Bus",
+        "Ring",
+        "Star",
+        "Mesh"
+      ],
+      "benar": 3,
+      "penjelasan": "Mesh menyambungkan perangkat ke banyak perangkat lain, sehingga data masih bisa lewat jalur lain saat satu jalur putus."
+    },
+    {
+      "pertanyaan": "Gedung bertingkat dengan switch inti di ruang server yang bercabang ke switch tiap lantai memakai topologi…",
+      "opsi": [
+        "Bus",
+        "Tree",
+        "Ring",
+        "Point-to-point"
+      ],
+      "benar": 1,
+      "penjelasan": "Beberapa star yang bertingkat dari satu pusat disebut tree (pohon), salah satu bentuk hybrid."
+    },
+    {
+      "pertanyaan": "Panjang maksimal satu ruas kabel UTP Cat5e atau Cat6 adalah…",
+      "opsi": [
+        "10 meter",
+        "50 meter",
+        "100 meter",
+        "2 kilometer"
+      ],
+      "benar": 2,
+      "penjelasan": "Standar Ethernet membatasi kabel UTP sampai 100 meter per ruas. Lebih dari itu sinyal melemah."
+    },
+    {
+      "pertanyaan": "Kabel crossover dipakai untuk menyambung…",
+      "opsi": [
+        "PC ke PC",
+        "Switch ke router",
+        "PC ke switch",
+        "PC ke access point lewat Wi-Fi"
+      ],
+      "benar": 0,
+      "penjelasan": "Crossover untuk perangkat sejenis, seperti PC ke PC atau switch ke switch. Perangkat berbeda jenis memakai straight-through."
+    },
+    {
+      "pertanyaan": "Fungsi pilinan pada kabel UTP adalah…",
+      "opsi": [
+        "Mengurangi gangguan listrik dari luar dan antarpasangan",
+        "Membuat kabel lebih lentur",
+        "Menambah panjang maksimal kabel",
+        "Menandai urutan warna"
+      ],
+      "benar": 0,
+      "penjelasan": "Pilinan membuat gangguan mengenai kedua kabel pasangan sama besar, sehingga saling meniadakan."
+    },
+    {
+      "pertanyaan": "Kelebihan utama serat optik dibanding kabel tembaga adalah…",
+      "opsi": [
+        "Harga perangkat lebih murah",
+        "Bisa dipasang konektor RJ45",
+        "Mudah disambung tanpa alat khusus",
+        "Tidak terpengaruh gangguan elektromagnetik dan menjangkau jarak jauh"
+      ],
+      "benar": 3,
+      "penjelasan": "Serat optik membawa cahaya, sehingga kebal gangguan listrik dan sanggup puluhan kilometer. Biaya dan penyambungannya justru lebih sulit."
+    },
+    {
+      "pertanyaan": "Serat optik multimode paling cocok untuk…",
+      "opsi": [
+        "Kabel bawah laut antarbenua",
+        "Jarak ratusan meter di dalam gedung atau kampus",
+        "Jaringan antarkota",
+        "Sambungan Bluetooth"
+      ],
+      "benar": 1,
+      "penjelasan": "Multimode untuk jarak dekat. Untuk antarkota dan bawah laut dipakai single-mode."
+    },
+    {
+      "pertanyaan": "Pabrik dengan banyak mesin besar ingin menghubungkan dua gedung berjarak 400 meter. Media yang paling tepat adalah…",
+      "opsi": [
+        "UTP Cat6",
+        "Serat optik",
+        "Wi-Fi 2,4 GHz",
+        "Bluetooth"
+      ],
+      "benar": 1,
+      "penjelasan": "Jaraknya melebihi 100 meter (batas UTP) dan lingkungannya penuh gangguan listrik, jadi serat optik paling tepat."
+    }
+  ]
+}

@@ -1,350 +1,358 @@
 {
- "level": 6,
- "judul": "IP, Netmask dan Subnetting",
- "sumber": "P-06 IP_Netmask_dan_Subnetting_pptx.pdf (Drive). Slide yang berupa gambar sudah dibaca (skema IP, NetID, netmask, operasi AND, jangkauan network). Analogi dan contoh soal ditambahkan tim, perlu diperiksa dosen.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Pengertian IP Address",
-   "uraian": "Agar saling berkomunikasi, komputer memerlukan IP Address, yaitu alamat pengenal standar untuk perangkat di jaringan berprotokol internet. IP menjadi label ke mana paket data dikirim dan diterima.",
-   "poin": [
-    "Menurut panjang bit: IPv4 dan IPv6",
-    "Menurut fungsi: IP publik dan IP privat",
-    "Menurut sifat: IP dinamis dan IP statis"
-   ],
-   "cek": {
-    "pertanyaan": "IP Address berfungsi sebagai…",
-    "opsi": [
-     "Label tujuan pengiriman paket data",
-     "Pengganti kabel",
-     "Kata sandi Wi-Fi"
-    ],
-    "benar": 0,
-    "penjelasan": "IP menjadi label alamat kirim dan terima paket."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP Address panjangnya 32 bit. Supaya mudah dibaca, 32 bit itu dibagi menjadi empat bagian 8 bit lalu ditulis dalam desimal, misalnya 131.108.122.204.",
-     "Setiap IP terdiri dari dua bagian. Network ID (NetID) menunjukkan jaringan; semua perangkat dalam satu jaringan memiliki NetID yang sama. Host ID menunjukkan perangkat di jaringan itu; dalam satu jaringan tidak boleh ada Host ID yang sama. Batas kedua bagian ditentukan oleh netmask.",
-     "Router bekerja dengan NetID: untuk meneruskan paket ke jaringan lain, router cukup melihat bagian jaringan dari IP tujuan, tidak perlu mengenal setiap perangkat. Di dalam satu jaringan, perangkat bisa langsung berkomunikasi jika NetID-nya sama."
-    ],
-    "analogi": "NetID seperti nama jalan dan Host ID seperti nomor rumah. Kurir antarkota cukup tahu nama jalannya; nomor rumah baru dipakai setelah sampai di jalan itu.",
-    "istilah": [
-     {
-      "istilah": "NetID",
-      "arti": "bagian IP penanda jaringan"
-     },
-     {
-      "istilah": "Host ID",
-      "arti": "bagian IP penanda perangkat"
-     },
-     {
-      "istilah": "32 bit",
-      "arti": "panjang alamat IPv4, dibagi 4 oktet"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "IP dinamis dan statis",
-   "uraian": "IP dinamis berganti, misalnya ketika modem direstart atau saat terhubung ke hotspot, dan dialokasikan otomatis oleh DHCP Server. IP statis dipasang manual atau dialokasikan khusus sehingga tidak berubah.",
-   "poin": [
-    "Dinamis: otomatis lewat DHCP, tanpa pengaturan manual",
-    "Statis: manual, tetap setelah restart",
-    "Cara cek: restart modem lalu bandingkan IP-nya"
-   ],
-   "cek": {
-    "pertanyaan": "Yang mengalokasikan IP dinamis secara otomatis adalah…",
-    "opsi": [
-     "DNS Server",
-     "DHCP Server",
-     "Web server"
-    ],
-    "benar": 1,
-    "penjelasan": "DHCP Server membagikan IP otomatis."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP dinamis dibagikan otomatis oleh DHCP Server yang biasanya berjalan di router. Perangkat tidak perlu diatur manual; begitu tersambung ke hotspot atau modem, ia langsung mendapat IP. Akibatnya alamat bisa berganti, misalnya setelah modem direstart.",
-     "IP statis dipasang manual, atau dicadangkan khusus oleh router untuk satu perangkat, sehingga tidak berubah walaupun perangkat direstart. IP statis dipakai untuk perangkat yang harus selalu ditemukan di alamat yang sama, seperti server, printer jaringan, CCTV, dan router itu sendiri.",
-     "Hal yang perlu dijaga: IP statis sebaiknya dipilih di luar rentang yang dibagikan DHCP, agar tidak bentrok dengan perangkat lain (IP conflict)."
-    ],
-    "analogi": "IP dinamis seperti nomor antrean di bank: setiap datang dapat nomor baru. IP statis seperti nomor rumah: tetap selama kamu tinggal di sana.",
-    "contoh": "Laptop yang tersambung ke Wi-Fi kampus memakai IP dinamis; printer di ruang dosen diberi IP statis agar semua laptop bisa mencetak ke alamat yang sama.",
-    "istilah": [
-     {
-      "istilah": "DHCP Server",
-      "arti": "layanan pembagi IP otomatis"
-     },
-     {
-      "istilah": "IP conflict",
-      "arti": "dua perangkat memakai IP yang sama sehingga koneksi terganggu"
-     },
-     {
-      "istilah": "Reservasi IP",
-      "arti": "router selalu memberi IP yang sama ke satu perangkat"
-     }
-    ]
-   }
-  },
-  {
-   "id": 3,
-   "judul": "IP publik dan IP privat",
-   "uraian": "IP publik dipakai di internet global dan bisa diakses langsung, biasanya oleh server. IP privat hanya bisa diakses di jaringan lokal dan perlu bantuan router (NAT) untuk ke internet. IP privat dialokasikan standar oleh IANA dan tidak perlu didaftarkan.",
-   "poin": [
-    "Publik: dari ISP, dibagi menurut negara",
-    "Privat: tidak perlu registrasi, diatur IANA",
-    "Contoh publik: web server, mail server, DNS server"
-   ],
-   "cek": {
-    "pertanyaan": "IP yang tidak bisa diakses langsung dari internet adalah…",
-    "opsi": [
-     "IP publik",
-     "Keduanya",
-     "IP privat"
-    ],
-    "benar": 2,
-    "penjelasan": "IP privat hanya untuk jaringan lokal dan butuh NAT."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "IP publik dipakai di jaringan internet global dan bisa diakses langsung. Perangkat ber-IP publik biasanya berperan sebagai server, seperti web server, mail server, DNS server, dan game server, agar bisa dijangkau dari mana saja. IP publik harus didaftarkan dan didapat dari ISP, dan pembagiannya diatur per negara, sehingga dari IP publik bisa diketahui negara dan pemiliknya lewat layanan whois.",
-     "IP privat hanya dipakai di jaringan lokal dan tidak perlu didaftarkan. Rentangnya ditetapkan IANA: 10.0.0.0 sampai 10.255.255.255, 172.16.0.0 sampai 172.31.255.255, dan 192.168.0.0 sampai 192.168.255.255.",
-     "Perangkat ber-IP privat keluar ke internet lewat router yang menjalankan NAT: router menukar IP privat dengan IP publik miliknya, lalu mengembalikan balasan ke perangkat yang meminta."
-    ],
-    "analogi": "IP publik seperti nomor telepon kantor yang tercantum di direktori, IP privat seperti nomor ekstensi di dalam kantor. Telepon dari luar masuk ke nomor kantor, lalu operator (NAT) menyambungkannya ke ekstensi yang tepat.",
-    "istilah": [
-     {
-      "istilah": "IANA",
-      "arti": "lembaga yang mengatur pembagian alamat IP dunia"
-     },
-     {
-      "istilah": "Whois",
-      "arti": "layanan untuk melihat pemilik dan negara suatu IP publik"
-     },
-     {
-      "istilah": "NAT",
-      "arti": "penerjemahan IP privat ke IP publik"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Netmask, network ID, dan alamat khusus",
-   "uraian": "Netmask menentukan bagian network dan bagian host dari sebuah IP. Network address mewakili sekumpulan host dalam satu jaringan. Broadcast address dipakai untuk mengirim paket ke semua host dalam jaringan itu.",
-   "poin": [
-    "Network address menandai jaringan agar berbeda dari jaringan lain",
-    "Broadcast: ke semua host satu jaringan, tidak untuk jaringan lain",
-    "Ada directed broadcast dan limited broadcast"
-   ],
-   "cek": {
-    "pertanyaan": "Alamat untuk mengirim ke semua host dalam satu jaringan adalah…",
-    "opsi": [
-     "Broadcast address",
-     "Network address",
-     "Gateway"
-    ],
-    "benar": 0,
-    "penjelasan": "Broadcast address mengarah ke semua host di jaringan itu."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Netmask (subnet mask) panjangnya juga 32 bit. Bit bernilai 1 menandai bagian network, bit 0 menandai bagian host. Tiga netmask dasar: 255.0.0.0 untuk kelas A, 255.255.0.0 untuk kelas B, dan 255.255.255.0 untuk kelas C.",
-     "Untuk mencari NetID, IP dan netmask dioperasikan AND bit demi bit: 1 AND 1 = 1, selain itu 0. Hasilnya adalah network address, yaitu alamat pertama yang mewakili seluruh jaringan dan tidak boleh dipakai perangkat.",
-     "Broadcast address adalah alamat terakhir dalam jaringan (semua bit host bernilai 1). Paket yang dikirim ke alamat ini diterima semua host di jaringan tersebut, jadi pengirim tidak perlu membuat salinan untuk tiap host. Directed broadcast ditujukan ke semua host di satu jaringan tertentu, misalnya 203.15.5.255, dan bisa diteruskan router. Limited broadcast 255.255.255.255 hanya berlaku di jaringan sendiri dan diblok router. Ada juga 127.0.0.1 (localhost) untuk menghubungi diri sendiri."
-    ],
-    "analogi": "Broadcast seperti Ketua RT yang mengumumkan lewat pengeras suara: semua rumah di gang itu mendengar, tetapi gang lain tidak.",
-    "istilah": [
-     {
-      "istilah": "Operasi AND",
-      "arti": "1 jika kedua bit 1, selain itu 0"
-     },
-     {
-      "istilah": "Network address",
-      "arti": "alamat pertama jaringan, mewakili jaringan"
-     },
-     {
-      "istilah": "Broadcast address",
-      "arti": "alamat terakhir jaringan, untuk semua host"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Tentukan network address dari IP 10.252.240.6 dengan netmask 255.255.240.0.",
-    "langkah": [
-     "Oktet yang netmask-nya 255 langsung disalin: 10 dan 252 tetap.",
-     "Oktet yang netmask-nya 0 menjadi 0: oktet keempat 6 menjadi 0.",
-     "Oktet ketiga harus dihitung dengan AND. 240 = 11110000 (IP) dan 240 = 11110000 (netmask).",
-     "11110000 AND 11110000 = 11110000 = 240."
-    ],
-    "jawaban": "Network address = 10.252.240.0. Perangkat dengan IP di jaringan yang sama akan menghasilkan NetID yang sama."
-   }
-  },
-  {
-   "id": 5,
-   "judul": "Subnetting dan CIDR",
-   "uraian": "Subnetting memecah jaringan menjadi subjaringan lebih kecil agar pengelolaan lebih mudah. CIDR menuliskan subnet mask secara ringkas, misalnya /24 yang sama dengan 255.255.255.0.",
-   "poin": [
-    "/24 = 11111111.11111111.11111111.00000000",
-    "Slide: kelas A /8 sampai /15, B /16 sampai /23, C /24 sampai /28",
-    "/31 dan /32 tidak ada dalam jaringan nyata (menurut slide)"
-   ],
-   "cek": {
-    "pertanyaan": "Notasi /24 sama dengan subnet mask…",
-    "opsi": [
-     "255.255.0.0",
-     "255.255.255.0",
-     "255.0.0.0"
-    ],
-    "benar": 1,
-    "penjelasan": "24 bit pertama bernilai 1."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Subnetting memecah satu jaringan besar menjadi beberapa jaringan kecil (subnet) dengan meminjam sebagian bit host untuk dijadikan bit network. Tujuannya agar alamat IP tidak terbuang, lalu lintas broadcast tidak membanjiri satu jaringan besar, dan pengelolaan lebih mudah.",
-     "CIDR adalah cara menulis netmask secara ringkas dengan garis miring dan jumlah bit network, misalnya 192.168.0.0/24 berarti 24 bit network dan 8 bit host. Dari prefix langsung bisa dihitung jumlah host: 2 pangkat (32 - prefix) dikurangi 2, karena alamat pertama dipakai network dan alamat terakhir dipakai broadcast.",
-     "Slide mengelompokkan prefix: kelas A /8 sampai /15, kelas B /16 sampai /23, dan kelas C /24 sampai /28 (dalam praktik sampai /30). Slide juga menyebut /31 dan /32 tidak dipakai untuk jaringan biasa karena tidak menyisakan host yang bisa dipasang; dalam praktik /31 kadang dipakai untuk sambungan antar dua router dan /32 untuk menunjuk satu perangkat."
-    ],
-    "analogi": "Subnetting seperti membagi satu aula besar menjadi beberapa ruang kelas dengan sekat: tiap kelas lebih tertib dan pengumuman di satu kelas tidak mengganggu kelas lain.",
-    "istilah": [
-     {
-      "istilah": "Subnet",
-      "arti": "jaringan kecil hasil pemecahan"
-     },
-     {
-      "istilah": "CIDR",
-      "arti": "penulisan netmask dengan /jumlah bit network"
-     },
-     {
-      "istilah": "Prefix",
-      "arti": "angka setelah garis miring"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Berapa netmask dan jumlah host yang bisa dipasang pada jaringan 192.168.10.0/26?",
-    "langkah": [
-     "Bit host = 32 - 26 = 6 bit.",
-     "Jumlah alamat = 2 pangkat 6 = 64. Dikurangi 2 (network dan broadcast) = 62 host.",
-     "Netmask: 26 bit 1 = 8 + 8 + 8 + 2. Oktet keempat berisi 2 bit 1: 11000000 = 128 + 64 = 192.",
-     "Jadi netmask = 255.255.255.192."
-    ],
-    "jawaban": "Netmask 255.255.255.192, dan ada 62 host yang bisa dipasang."
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "IPv4 dan IPv6 dibedakan menurut…",
-   "opsi": [
-    "Fungsi",
-    "Sifat",
-    "Negara",
-    "Panjang bit"
-   ],
-   "benar": 3,
-   "penjelasan": "Pembagian berdasarkan panjang bit."
-  },
-  {
-   "pertanyaan": "IP yang berganti setiap modem direstart adalah…",
-   "opsi": [
-    "IP statis",
-    "IP dinamis",
-    "IP broadcast",
-    "IP loopback"
-   ],
-   "benar": 1,
-   "penjelasan": "Itu ciri IP dinamis."
-  },
-  {
-   "pertanyaan": "IP dinamis dibagikan otomatis oleh…",
-   "opsi": [
-    "DHCP Server",
-    "Firewall",
-    "Switch",
-    "Hub"
-   ],
-   "benar": 0,
-   "penjelasan": "DHCP Server."
-  },
-  {
-   "pertanyaan": "IP publik biasanya dimiliki perangkat berperan sebagai…",
-   "opsi": [
-    "Printer rumah",
-    "Remote TV",
-    "Server",
-    "Kabel"
-   ],
-   "benar": 2,
-   "penjelasan": "Server web, mail, DNS memakai IP publik."
-  },
-  {
-   "pertanyaan": "IP publik didapat dari…",
-   "opsi": [
-    "Router rumah",
-    "ISP",
-    "Kabel UTP",
-    "Hub"
-   ],
-   "benar": 1,
-   "penjelasan": "IP publik dialokasikan lewat ISP."
-  },
-  {
-   "pertanyaan": "Lembaga yang menetapkan alokasi IP privat adalah…",
-   "opsi": [
-    "ISO",
-    "DARPA",
-    "IEEE",
-    "IANA"
-   ],
-   "benar": 3,
-   "penjelasan": "IP privat diatur IANA."
-  },
-  {
-   "pertanyaan": "IP privat bisa mengakses internet dengan bantuan…",
-   "opsi": [
-    "NAT pada router",
-    "Hub",
-    "Kabel coaxial",
-    "Repeater"
-   ],
-   "benar": 0,
-   "penjelasan": "Router dengan NAT menerjemahkan IP privat."
-  },
-  {
-   "pertanyaan": "Fungsi network address adalah…",
-   "opsi": [
-    "Mengirim ke semua host",
-    "Menentukan warna kabel",
-    "Menandai jaringan agar berbeda dari jaringan lain",
-    "Menyimpan data"
-   ],
-   "benar": 2,
-   "penjelasan": "Network address mewakili satu jaringan."
-  },
-  {
-   "pertanyaan": "Subnetting bertujuan…",
-   "opsi": [
-    "Menggabungkan semua jaringan",
-    "Mengganti kabel",
-    "Memecah jaringan menjadi subjaringan lebih kecil",
-    "Mempercepat prosesor"
-   ],
-   "benar": 2,
-   "penjelasan": "Subnetting memecah jaringan agar mudah dikelola."
-  },
-  {
-   "pertanyaan": "CIDR digunakan untuk…",
-   "opsi": [
-    "Menulis subnet mask dengan ringkas",
-    "Membuat kabel",
-    "Mengenkripsi data",
-    "Mengirim email"
-   ],
-   "benar": 0,
-   "penjelasan": "CIDR meringkas notasi subnet mask, misal /24."
-  }
- ]
+  "level": 6,
+  "judul": "Subnetting dan VLSM",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 9) dan RPS Jaringan Komputer UNESA 2026 (minggu 6); contoh soal dari materi Level 6 dan 7 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Kenapa subnetting",
+      "uraian": "Subnetting membagi satu jaringan besar menjadi beberapa jaringan kecil agar lebih rapi, lebih aman, dan hemat alamat.",
+      "poin": [
+        "Rapi: setiap bagian, misalnya lab, dosen, dan keuangan, punya jaringan sendiri",
+        "Aman dan ringan: broadcast tidak menyebar ke seluruh gedung",
+        "Hemat: ukuran jaringan disesuaikan dengan jumlah perangkat"
+      ],
+      "cek": {
+        "pertanyaan": "Salah satu manfaat subnetting adalah…",
+        "opsi": [
+          "Broadcast hanya menyebar di subnetnya sendiri",
+          "Semua perangkat menjadi satu jaringan besar",
+          "Router tidak diperlukan lagi"
+        ],
+        "benar": 0,
+        "penjelasan": "Setiap subnet adalah broadcast domain sendiri, sehingga broadcast tidak membanjiri seluruh jaringan. Antarsubnet justru tetap perlu router."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Bayangkan satu kampus memakai satu jaringan /16 berisi puluhan ribu alamat. Setiap broadcast, misalnya permintaan ARP atau DHCP, akan sampai ke semua perangkat di kampus, dan jaringan menjadi lambat serta sulit diatur.",
+          "Dengan subnetting, jaringan itu dipotong menjadi beberapa subnet, misalnya satu untuk lab, satu untuk dosen, dan satu untuk keuangan. Lalu lintas di dalam subnet tetap lokal, sedangkan lalu lintas antarsubnet lewat router yang bisa diberi aturan keamanan.",
+          "Subnetting juga menghemat alamat. Ruang server yang hanya berisi 10 perangkat tidak perlu diberi 254 alamat; cukup subnet kecil sesuai kebutuhan."
+        ],
+        "analogi": "Subnetting seperti menyekat aula besar menjadi beberapa ruang kelas. Suara di satu kelas tidak mengganggu kelas lain, dan setiap kelas bisa diberi aturan masuk sendiri.",
+        "contoh": "Kantor dengan bagian Keuangan dan bagian Umum memakai dua subnet berbeda. Router di antara keduanya bisa diatur agar komputer bagian Umum tidak bisa membuka server keuangan.",
+        "istilah": [
+          {
+            "istilah": "Subnet",
+            "arti": "jaringan kecil hasil pembagian jaringan yang lebih besar"
+          },
+          {
+            "istilah": "Broadcast domain",
+            "arti": "area yang dijangkau satu broadcast; dibatasi router"
+          }
+        ]
+      },
+      "gambar": "subnetkantor"
+    },
+    {
+      "id": 2,
+      "judul": "Meminjam bit host",
+      "uraian": "Subnetting dilakukan dengan meminjam n bit dari bagian host, sehingga terbentuk 2^n subnet dengan 2^h − 2 host per subnet (h = sisa bit host).",
+      "poin": [
+        "Jumlah subnet = 2 pangkat bit yang dipinjam",
+        "Host per subnet = 2 pangkat sisa bit host, dikurangi 2",
+        "Blok subnet = 256 dikurangi nilai oktet mask yang dipinjam"
+      ],
+      "cek": {
+        "pertanyaan": "Jika jaringan /24 meminjam 3 bit host, terbentuk berapa subnet?",
+        "opsi": [
+          "3",
+          "8",
+          "6"
+        ],
+        "benar": 1,
+        "penjelasan": "Jumlah subnet = 2 pangkat 3 = 8. Prefiksnya menjadi /27 dengan 5 bit host, jadi 30 host per subnet."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Setiap bit yang dipinjam dari bagian host menggandakan jumlah subnet tetapi membagi dua jumlah alamat per subnet. /24 menjadi /25 memberi 2 subnet berisi 128 alamat; /26 memberi 4 subnet berisi 64 alamat; /27 memberi 8 subnet berisi 32 alamat.",
+          "Dari setiap subnet, dua alamat tidak bisa dipakai perangkat: alamat network (awal) dan broadcast (akhir). Karena itu jumlah host = 2 pangkat h dikurangi 2, dengan h jumlah bit host yang tersisa.",
+          "Cara cepat mencari awal setiap subnet adalah menghitung blok: 256 dikurangi nilai oktet mask yang berubah. Untuk mask 255.255.255.224, blok = 256 − 224 = 32, sehingga subnet dimulai di 0, 32, 64, 96, dan seterusnya."
+        ],
+        "analogi": "Meminjam bit seperti memotong kue: setiap potongan tambahan menggandakan jumlah potong, tetapi setiap potong menjadi setengah lebih kecil.",
+        "contoh": "Lab dengan 25 PC cukup memakai /27 (30 host). Memakai /24 (254 host) untuk lab itu membuang lebih dari 200 alamat.",
+        "istilah": [
+          {
+            "istilah": "Blok subnet",
+            "arti": "jarak antara awal satu subnet dan subnet berikutnya"
+          },
+          {
+            "istilah": "Bit host",
+            "arti": "bit bernilai 0 di mask, dipakai untuk alamat perangkat"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Hitung subnetting untuk jaringan 192.168.1.0/27.",
+        "langkah": [
+          "/27 berarti oktet terakhir mask berisi 3 bit 1: 11100000 = 224, jadi mask 255.255.255.224.",
+          "Jumlah subnet = 2 pangkat 3 = 8.",
+          "Bit host = 5, jadi host per subnet = 2 pangkat 5 - 2 = 30.",
+          "Blok subnet = 256 - 224 = 32, sehingga subnet dimulai di 0, 32, 64, 96, 128, 160, 192, 224.",
+          "Subnet pertama: network 192.168.1.0, host 192.168.1.1 sampai 192.168.1.30, broadcast 192.168.1.31."
+        ],
+        "jawaban": "8 subnet, masing-masing 30 host, blok 32. Subnet pertama 192.168.1.0 sampai 192.168.1.31."
+      },
+      "gambar": "kelasc"
+    },
+    {
+      "id": 3,
+      "judul": "Contoh /24 menjadi /26",
+      "uraian": "Jaringan /24 yang dibagi menjadi /26 menghasilkan 4 subnet dengan blok 64, masing-masing berisi 62 host.",
+      "poin": [
+        "Mask /26 = 255.255.255.192, meminjam 2 bit host",
+        "Subnet dimulai di .0, .64, .128, dan .192",
+        "Setiap subnet: 64 alamat, 62 bisa dipakai perangkat"
+      ],
+      "cek": {
+        "pertanyaan": "Berapa host yang bisa dipakai pada subnet /26?",
+        "opsi": [
+          "64",
+          "62",
+          "126"
+        ],
+        "benar": 1,
+        "penjelasan": "/26 menyisakan 6 bit host: 2 pangkat 6 = 64 alamat, dikurangi network dan broadcast = 62 host. 126 adalah jumlah host /25."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "/24 punya 8 bit host. Meminjam 2 bit menghasilkan /26, dengan 2 pangkat 2 = 4 subnet dan 6 bit host tersisa.",
+          "Oktet terakhir mask berisi 2 bit 1 di kiri: 11000000 = 192, jadi mask 255.255.255.192. Blok = 256 − 192 = 64.",
+          "Keempat subnet: 192.168.10.0, 192.168.10.64, 192.168.10.128, dan 192.168.10.192. Setiap subnet punya 64 alamat; alamat pertama network, alamat terakhir broadcast, dan 62 di antaranya untuk perangkat."
+        ],
+        "analogi": "Satu lantai berisi 256 kursi dibagi menjadi 4 ruang berisi 64 kursi. Di setiap ruang, satu kursi untuk papan nama ruang dan satu untuk pengeras suara, sisanya 62 kursi untuk peserta.",
+        "contoh": "Kantor dengan 4 bagian yang masing-masing punya kurang dari 60 komputer bisa membagi 192.168.10.0/24 menjadi 4 subnet /26.",
+        "istilah": [
+          {
+            "istilah": "/26",
+            "arti": "prefiks 26 bit, mask 255.255.255.192, 62 host"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Berapa mask dan jumlah host yang bisa dipasang pada jaringan 192.168.10.0/26?",
+        "langkah": [
+          "Bit host = 32 - 26 = 6 bit.",
+          "Jumlah alamat = 2 pangkat 6 = 64. Dikurangi 2 (network dan broadcast) = 62 host.",
+          "Mask: 26 bit 1 = 8 + 8 + 8 + 2. Oktet keempat berisi 2 bit 1: 11000000 = 128 + 64 = 192.",
+          "Jadi mask = 255.255.255.192."
+        ],
+        "jawaban": "Mask 255.255.255.192, dan ada 62 host yang bisa dipasang."
+      },
+      "gambar": "cidr"
+    },
+    {
+      "id": 4,
+      "judul": "Network ID, broadcast, dan rentang host",
+      "uraian": "Setiap subnet punya alamat network di awal, alamat broadcast di akhir, dan rentang host di antaranya.",
+      "poin": [
+        "Network ID: alamat awal blok, semua bit host 0",
+        "Broadcast: satu alamat sebelum subnet berikutnya",
+        "Rentang host: network + 1 sampai broadcast − 1"
+      ],
+      "cek": {
+        "pertanyaan": "Alamat broadcast untuk 192.168.1.0/26 adalah…",
+        "opsi": [
+          "192.168.1.62",
+          "192.168.1.64",
+          "192.168.1.63"
+        ],
+        "benar": 2,
+        "penjelasan": "Blok /26 adalah 64, jadi subnet berikutnya dimulai di .64. Broadcast adalah satu alamat sebelumnya: 192.168.1.63."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Untuk mencari subnet sebuah IP, hitung dulu bloknya, lalu cari kelipatan blok terbesar yang tidak melebihi nilai oktet IP itu. Kelipatan itulah network ID.",
+          "Broadcast adalah network ID subnet berikutnya dikurangi satu. Host pertama adalah network ID ditambah satu, dan host terakhir adalah broadcast dikurangi satu.",
+          "Kesalahan yang sering terjadi adalah memasang alamat network atau broadcast ke perangkat. Perangkat dengan alamat seperti itu tidak bisa berkomunikasi dengan benar."
+        ],
+        "analogi": "Satu blok rumah bernomor 128 sampai 191: nomor 128 dipakai untuk gapura (network), nomor 191 untuk pengeras suara (broadcast), dan rumah warga bernomor 129 sampai 190.",
+        "contoh": "Jika laptop diberi 192.168.1.63/26 lalu tidak bisa ping ke mana pun, periksa: itu alamat broadcast subnet .0/26, bukan alamat host.",
+        "istilah": [
+          {
+            "istilah": "Host pertama",
+            "arti": "network ID + 1, biasanya dipakai gateway"
+          },
+          {
+            "istilah": "Host terakhir",
+            "arti": "broadcast − 1"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "IP 192.168.1.138/26 berada di subnet mana? Tentukan network, rentang host, dan broadcast-nya.",
+        "langkah": [
+          "/26 punya blok 64, jadi subnet dimulai di 0, 64, 128, 192.",
+          "Cari blok yang memuat 138: 128 <= 138 < 192, jadi subnetnya dimulai di 128.",
+          "Network address = 192.168.1.128.",
+          "Broadcast = satu angka sebelum subnet berikutnya (192): 192.168.1.191.",
+          "Host valid = di antara keduanya: 192.168.1.129 sampai 192.168.1.190."
+        ],
+        "jawaban": "Network 192.168.1.128, host 192.168.1.129 sampai 192.168.1.190, broadcast 192.168.1.191."
+      },
+      "gambar": "rentang"
+    },
+    {
+      "id": 5,
+      "judul": "CIDR dan VLSM",
+      "uraian": "VLSM memberi ukuran subnet yang berbeda-beda sesuai kebutuhan, dan pembagiannya selalu dimulai dari subnet dengan host terbanyak.",
+      "poin": [
+        "CIDR: prefiks bebas, tidak terikat kelas A, B, atau C",
+        "VLSM: tiap subnet memakai prefiks sesuai jumlah host-nya",
+        "Urutkan kebutuhan dari terbesar, lalu bagikan alamat berurutan"
+      ],
+      "cek": {
+        "pertanyaan": "Saat menyusun VLSM, subnet yang dibagikan lebih dulu adalah…",
+        "opsi": [
+          "Subnet dengan host paling banyak",
+          "Subnet dengan host paling sedikit",
+          "Subnet yang namanya paling awal"
+        ],
+        "benar": 0,
+        "penjelasan": "Mulai dari yang terbesar agar blok besar mendapat tempat yang rapi di awal, dan subnet kecil mengisi sisa ruang tanpa tumpang tindih."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Dengan subnetting biasa, semua subnet berukuran sama. Jika satu bagian butuh 100 host dan sambungan antar-router hanya butuh 2 host, memakai ukuran sama untuk keduanya akan memboroskan alamat.",
+          "VLSM (Variable Length Subnet Mask) memberi prefiks berbeda untuk setiap subnet. Untuk setiap kebutuhan, cari prefiks terkecil yang cukup: 100 host butuh /25 (126 host), 50 host butuh /26 (62 host), 20 host butuh /27 (30 host), dan sambungan antar-router cukup /30 (2 host).",
+          "Kebutuhan diurutkan dari host terbanyak, lalu alamat dibagikan berurutan mulai dari awal blok. Setiap subnet baru dimulai tepat setelah broadcast subnet sebelumnya."
+        ],
+        "analogi": "VLSM seperti menata barang di bagasi: koper terbesar dimasukkan dulu, baru tas kecil mengisi celah yang tersisa.",
+        "contoh": "Kampus memakai /30 untuk kabel antara dua router, /24 untuk Wi-Fi mahasiswa yang padat, dan /28 untuk ruang server kecil, semuanya dari satu blok alamat yang sama.",
+        "istilah": [
+          {
+            "istilah": "VLSM",
+            "arti": "Variable Length Subnet Mask, subnet dengan ukuran berbeda-beda"
+          },
+          {
+            "istilah": "/30",
+            "arti": "subnet dengan 2 host, biasa untuk sambungan antar-router"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Bagi 192.168.1.0/24 dengan VLSM untuk: bagian A 100 host, bagian B 50 host, bagian C 20 host, dan satu sambungan antar-router (2 host).",
+        "langkah": [
+          "Urutkan dari terbesar: A (100), B (50), C (20), sambungan (2).",
+          "A butuh 100 host: /25 memberi 126 host. A = 192.168.1.0/25, host .1 sampai .126, broadcast .127.",
+          "B butuh 50 host: /26 memberi 62 host. B dimulai setelah .127: 192.168.1.128/26, host .129 sampai .190, broadcast .191.",
+          "C butuh 20 host: /27 memberi 30 host. C = 192.168.1.192/27, host .193 sampai .222, broadcast .223.",
+          "Sambungan butuh 2 host: /30. Sambungan = 192.168.1.224/30, host .225 dan .226, broadcast .227."
+        ],
+        "jawaban": "A 192.168.1.0/25, B 192.168.1.128/26, C 192.168.1.192/27, sambungan 192.168.1.224/30. Sisa .228 sampai .255 masih bebas untuk kebutuhan berikutnya."
+      },
+      "gambar": "vlsm"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Alasan utama sebuah kantor memakai subnetting adalah…",
+      "opsi": [
+        "Agar jaringan lebih rapi, aman, dan alamat tidak terbuang",
+        "Agar semua komputer berada di satu broadcast domain",
+        "Agar tidak perlu subnet mask",
+        "Agar kabel bisa lebih panjang"
+      ],
+      "benar": 0,
+      "penjelasan": "Subnetting memisahkan bagian-bagian jaringan, membatasi broadcast, memudahkan aturan keamanan, dan menyesuaikan ukuran jaringan dengan kebutuhan."
+    },
+    {
+      "pertanyaan": "Jaringan /24 dipecah menjadi /27. Berapa jumlah subnet yang terbentuk?",
+      "opsi": [
+        "4",
+        "32",
+        "16",
+        "8"
+      ],
+      "benar": 3,
+      "penjelasan": "Bit yang dipinjam = 27 − 24 = 3, jadi 2 pangkat 3 = 8 subnet."
+    },
+    {
+      "pertanyaan": "Berapa host yang bisa dipakai pada subnet /28?",
+      "opsi": [
+        "16",
+        "14",
+        "30",
+        "62"
+      ],
+      "benar": 1,
+      "penjelasan": "/28 menyisakan 4 bit host: 2 pangkat 4 = 16 alamat, dikurangi 2 = 14 host."
+    },
+    {
+      "pertanyaan": "Subnet mask untuk prefiks /26 adalah…",
+      "opsi": [
+        "255.255.255.128",
+        "255.255.255.240",
+        "255.255.255.224",
+        "255.255.255.192"
+      ],
+      "benar": 3,
+      "penjelasan": "Oktet terakhir berisi 2 bit 1: 11000000 = 192. 128 untuk /25, 224 untuk /27, 240 untuk /28."
+    },
+    {
+      "pertanyaan": "Blok subnet untuk mask 255.255.255.224 adalah…",
+      "opsi": [
+        "16",
+        "32",
+        "24",
+        "64"
+      ],
+      "benar": 1,
+      "penjelasan": "Blok = 256 − 224 = 32. Subnet dimulai di 0, 32, 64, 96, dan seterusnya."
+    },
+    {
+      "pertanyaan": "IP 192.168.1.100/26 berada di subnet dengan network ID…",
+      "opsi": [
+        "192.168.1.0",
+        "192.168.1.96",
+        "192.168.1.64",
+        "192.168.1.128"
+      ],
+      "benar": 2,
+      "penjelasan": "Blok /26 adalah 64. Kelipatan 64 terbesar yang tidak melebihi 100 adalah 64, jadi network ID 192.168.1.64."
+    },
+    {
+      "pertanyaan": "Alamat broadcast subnet 10.0.0.32/27 adalah…",
+      "opsi": [
+        "10.0.0.31",
+        "10.0.0.62",
+        "10.0.0.63",
+        "10.0.0.64"
+      ],
+      "benar": 2,
+      "penjelasan": "Blok /27 adalah 32, jadi subnet berikutnya dimulai di .64. Broadcast = .64 − 1 = 10.0.0.63."
+    },
+    {
+      "pertanyaan": "Alamat mana yang boleh dipasang ke perangkat di subnet 192.168.1.128/26?",
+      "opsi": [
+        "192.168.1.128",
+        "192.168.1.191",
+        "192.168.1.150",
+        "192.168.1.200"
+      ],
+      "benar": 2,
+      "penjelasan": "Rentang host subnet ini .129 sampai .190. 128 adalah network, 191 adalah broadcast, dan 200 di luar subnet."
+    },
+    {
+      "pertanyaan": "Prefiks terkecil yang cukup untuk bagian dengan 50 host adalah…",
+      "opsi": [
+        "/25",
+        "/28",
+        "/27",
+        "/26"
+      ],
+      "benar": 3,
+      "penjelasan": "/26 memberi 62 host, cukup untuk 50. /27 hanya 30 host, terlalu kecil; /25 (126 host) cukup tetapi boros."
+    },
+    {
+      "pertanyaan": "Sambungan antara dua router hanya butuh 2 alamat. Prefiks paling hemat untuknya adalah…",
+      "opsi": [
+        "/30",
+        "/28",
+        "/29",
+        "/24"
+      ],
+      "benar": 0,
+      "penjelasan": "/30 punya 4 alamat: network, 2 host, dan broadcast. Pas untuk dua router."
+    }
+  ]
 }

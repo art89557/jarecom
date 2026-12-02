@@ -28,7 +28,7 @@ export interface ContohSoal { soal: string; langkah: string[]; jawaban: string }
  * Satu sub-topik materi: uraian ringkas, poin, satu soal cek pemahaman,
  * lalu (opsional) penjelasan lengkap dan contoh soal bertahap.
  */
-export interface SubTopik { id: number; judul: string; uraian: string; poin: string[]; cek: CekQ; lengkap?: Lengkap; contohSoal?: ContohSoal }
+export interface SubTopik { id: number; judul: string; uraian: string; poin: string[]; cek: CekQ; lengkap?: Lengkap; contohSoal?: ContohSoal; gambar?: string } // gambar: kunci DIAGRAMS di Art.tsx
 /** Isi satu level: materi per sub-topik, lalu soal kuis akhir. */
 export interface LevelContent { level: number; judul: string; sumber: string; subtopik: SubTopik[]; kuis: CekQ[] }
 

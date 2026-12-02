@@ -14,6 +14,8 @@ import { ErrorMsg, Netty, XpBadge } from '../components/ui'
 import { Diagram, quizDiagram } from '../components/Art'
 import Confirm from '../components/Confirm'
 import { useLeaveGuard } from '../lib/useLeaveGuard'
+import { babCocok, getVideo } from '../content/video'
+import { KlipAdegan } from '../components/VideoMateri'
 
 /** Filter daftar kuis. */
 type Filter = 'semua' | 'siap' | 'lulus' | 'belum-emas'
@@ -280,6 +282,8 @@ export function QuizPlay() {
               <p className="pb-3 leading-relaxed text-ink">{sb.uraian}</p>
             </details>
           ) })()}
+          {/* Tonton lagi: adegan video level ini yang paling cocok dengan soal, diputar di tempat. */}
+          {!right && (() => { const v = getVideo(n); const bb = v && babCocok(v, `${q.pertanyaan} ${fb.penjelasan}`); return v && bb ? <KlipAdegan key={`${i}-${bb.t}`} data={v} awal={bb.t} /> : null })()}
           <button className="btn" disabled={busy} onClick={() => void next()}>{lastQ ? 'Lihat hasil' : 'Soal berikutnya'}</button>
         </div>
       ) : (

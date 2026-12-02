@@ -1,290 +1,389 @@
 {
- "level": 10,
- "judul": "Manajemen Jaringan Komputer",
- "sumber": "P-10 Manajemen Jaringan Komputer.pptx (Drive). Isi Level ini kini mengikuti slide (dibaca dari gambar): pengertian, aktivitas pengelolaan, aset, tujuan, serta pemeliharaan, perbaikan, dan penambahan fasilitas. FCAPS dan SNMP disebut sebagai pengetahuan tambahan.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Tujuan manajemen jaringan",
-   "uraian": "Manajemen jaringan adalah pekerjaan memelihara seluruh sumber daya jaringan agar tetap dalam keadaan baik, karena jaringan kompleks, dinamis, dan komponennya tidak bisa diandalkan 100%.",
-   "poin": [
-    "Menjaga jaringan tetap berjalan dan memantau kesehatannya",
-    "Memelihara kinerja dan kualitas layanan (QoS) yang disepakati",
-    "Mengurangi ongkos kepemilikan: manajemen proaktif lebih hemat daripada reaktif"
-   ],
-   "cek": {
-    "pertanyaan": "Manajemen jaringan yang terencana sebelum masalah muncul disebut…",
-    "opsi": [
-     "Reaktif",
-     "Proaktif",
-     "Pasif"
-    ],
-    "benar": 1,
-    "penjelasan": "Manajemen proaktif menekan biaya dibanding reaktif yang baru bertindak setelah ada masalah."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Manajemen jaringan adalah pekerjaan memelihara seluruh sumber daya jaringan agar tetap dalam keadaan baik. Jaringan saat ini kompleks, dinamis, dan terdiri dari komponen yang tidak bisa diandalkan 100%, sehingga perlu dikelola dengan cara dan alat yang baik.",
-     "Aset yang dikelola ada dua: perangkat keras (komputer, hub, switch, router, sentral telepon, perangkat transmisi) dan perangkat lunak (sistem operasi, network operating system, dan aplikasi).",
-     "Tujuannya tiga. Menjaga jaringan tetap berjalan: sistem tetap beroperasi dan \"kesehatan\" jaringan terus dipantau. Memelihara kinerja: jaringan memberi manfaat optimal, kualitas layanan (QoS) yang disepakati terjaga, dan tersedia data untuk analisis. Mengurangi ongkos kepemilikan: manajemen proaktif (terencana) lebih hemat daripada manajemen reaktif yang baru bertindak setelah masalah muncul."
-    ],
-    "analogi": "Manajemen jaringan seperti merawat kendaraan: servis berkala (proaktif) lebih murah daripada menunggu mogok di jalan (reaktif).",
-    "istilah": [
-     {
-      "istilah": "QoS",
-      "arti": "Quality of Service, kualitas layanan yang disepakati"
-     },
-     {
-      "istilah": "Proaktif",
-      "arti": "bertindak terencana sebelum masalah terjadi"
-     },
-     {
-      "istilah": "Reaktif",
-      "arti": "bertindak setelah masalah terjadi"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "Aktivitas pengelolaan jaringan",
-   "uraian": "Pengelolaan administrasi jaringan terdiri dari beberapa aktivitas yang masing-masing mengurus satu aspek.",
-   "poin": [
-    "Fault (kesalahan) dan device management (perlengkapan)",
-    "Configuration (perubahan), performance (kinerja), dan history (catatan kegagalan)",
-    "Accounting (penggunaan resources) dan security (mencegah akses tidak sah)",
-    "Di industri sering diringkas menjadi FCAPS"
-   ],
-   "cek": {
-    "pertanyaan": "Aktivitas yang mengelola kesalahan jaringan dan memperbaikinya disebut…",
-    "opsi": [
-     "Fault management",
-     "Accounting",
-     "History management"
-    ],
-    "benar": 0,
-    "penjelasan": "Fault management menangani kesalahan atau gangguan."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Slide merinci aktivitas pengelolaan jaringan: manajemen kesalahan (fault management) mengelola dan memperbaiki gangguan; manajemen perlengkapan (device management) menangani peralatan; manajemen konfigurasi mengawasi perubahan pada jaringan; manajemen kinerja memantau kerja jaringan; manajemen sejarah mencatat kegagalan dan keandalan peralatan; accounting mencatat penggunaan sumber daya; dan keamanan mencegah penggunaan tanpa izin. Ditambah menangani jaringan yang besar, merawat dan meng-upgrade software, serta remote access untuk mengelola dari berbagai lokasi.",
-     "Di dunia industri, area-area itu sering diringkas menjadi FCAPS: Fault (gangguan), Configuration (pengaturan), Accounting (pemakaian), Performance (kinerja), dan Security (keamanan). Isinya sejalan dengan daftar di slide, hanya dikelompokkan menjadi lima.",
-     "Pembagian ini membantu tim admin membagi tugas dan memastikan tidak ada aspek yang terlewat."
-    ],
-    "analogi": "Seperti pengelola gedung: ada yang memperbaiki kerusakan (fault), mengatur tata ruang (configuration), mencatat pemakaian listrik (accounting), memeriksa lift tetap lancar (performance), dan menjaga pintu (security).",
-    "istilah": [
-     {
-      "istilah": "Fault management",
-      "arti": "pengelolaan gangguan"
-     },
-     {
-      "istilah": "Configuration management",
-      "arti": "pengelolaan perubahan pengaturan"
-     },
-     {
-      "istilah": "Accounting",
-      "arti": "pencatatan pemakaian sumber daya"
-     }
-    ]
-   }
-  },
-  {
-   "id": 3,
-   "judul": "Aset dan pemantauan jaringan",
-   "uraian": "Yang dikelola dalam jaringan adalah aset perangkat keras dan perangkat lunak, dan kondisinya perlu dipantau terus.",
-   "poin": [
-    "Perangkat keras: komputer, hub, switch, router, sentral telepon, perangkat transmisi",
-    "Perangkat lunak: sistem operasi, network operating system, aplikasi",
-    "Pantau kesehatan jaringan: perangkat aktif, bandwidth, dan gangguan",
-    "Alat bantu umum: protokol SNMP"
-   ],
-   "cek": {
-    "pertanyaan": "Contoh aset perangkat lunak jaringan adalah…",
-    "opsi": [
-     "Switch",
-     "Network operating system",
-     "Kabel UTP"
-    ],
-    "benar": 1,
-    "penjelasan": "Sistem operasi dan aplikasi termasuk aset perangkat lunak."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Aset yang dikelola ada dua. Perangkat keras: komputer, hub, switch, router, PBX atau sentral telepon, serta perangkat transmisi. Perangkat lunak: sistem operasi, network operating system, dan aplikasi. Semua aset ini perlu dipantau agar \"kesehatan\" jaringan diketahui, misalnya perangkat mana yang menyala, berapa pemakaian bandwidth, dan kapan terjadi gangguan.",
-     "Protokol yang umum dipakai untuk itu adalah SNMP (Simple Network Management Protocol). Aplikasi pemantau (manager) bertanya secara berkala ke perangkat seperti router dan switch; perangkat menjawab lewat agen SNMP di dalamnya. Perangkat juga bisa mengirim peringatan (trap) sendiri ketika ada masalah, misalnya port mati.",
-     "Hasil pemantauan biasanya ditampilkan dalam grafik dan dasbor, sehingga admin bisa melihat tren dan bertindak sebelum pengguna mengeluh."
-    ],
-    "analogi": "Pemantauan jaringan seperti alat pemantau detak jantung di rumah sakit: perawat bisa melihat kondisi pasien setiap saat dan alarm berbunyi jika ada yang tidak normal.",
-    "contoh": "Grafik pemakaian bandwidth harian di panel router rumah atau kantor menunjukkan jam sibuk, sehingga admin tahu kapan perlu menambah kapasitas.",
-    "istilah": [
-     {
-      "istilah": "SNMP",
-      "arti": "protokol untuk memantau dan mengelola perangkat jaringan"
-     },
-     {
-      "istilah": "Agen",
-      "arti": "program di perangkat yang menjawab permintaan SNMP"
-     },
-     {
-      "istilah": "Trap",
-      "arti": "peringatan otomatis dari perangkat ke pemantau"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Pemeliharaan, perbaikan, dan penambahan",
-   "uraian": "Pengelolaan jaringan dibagi menjadi tiga langkah yang dijalankan sistematis, periodik, dan sesuai kebutuhan organisasi.",
-   "poin": [
-    "Pemeliharaan dan perlindungan: kabel, server, data, pengguna dari virus dan peretas",
-    "Perbaikan: server, kabel, dan perangkat yang rusak; admin perlu menguasai troubleshooting",
-    "Penambahan fasilitas: misalnya hotspot atau server aplikasi baru sesuai kebutuhan"
-   ],
-   "cek": {
-    "pertanyaan": "Langkah yang baik sebelum mengubah konfigurasi perangkat adalah…",
-    "opsi": [
-     "Menghapus log",
-     "Mencadangkan konfigurasi",
-     "Mematikan semua alat"
-    ],
-    "benar": 1,
-    "penjelasan": "Cadangan memungkinkan pemulihan jika perubahan gagal."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Slide membagi pengelolaan jaringan menjadi tiga langkah, dan semuanya harus didasarkan pada kebutuhan organisasi. Pertama, pemeliharaan dan perlindungan: merawat kabel dan konektor, sistem operasi server dan aplikasinya, melindungi data di server, melindungi pengguna dari virus, spam, dan peretas, merawat genset bila ada, serta menyediakan server autentikasi agar kinerja tidak jenuh.",
-     "Kedua, perbaikan: umumnya pada server, kabel, dan perangkat jaringan yang rusak. Admin perlu menguasai langkah troubleshooting server dan alat ukur kabel jarak dekat maupun jauh. Pada jaringan besar, pengguna dianjurkan bisa mengatur IP, nama host, dan antivirus sendiri dengan petunjuk dari admin.",
-     "Ketiga, penambahan fasilitas sesuai kebutuhan, misalnya hotspot atau internet nirkabel, serta server aplikasi seperti MySQL, PHP, Apache, atau Samba. Saat memperbaiki, cara yang sistematis adalah memeriksa dari lapisan OSI paling bawah ke atas, mencatat setiap perubahan, dan mencadangkan konfigurasi sebelum mengubahnya."
-    ],
-    "analogi": "Seperti merawat rumah: membersihkan dan mengunci pintu (pemeliharaan), memperbaiki genteng bocor (perbaikan), lalu menambah kamar ketika keluarga bertambah (penambahan fasilitas).",
-    "istilah": [
-     {
-      "istilah": "Troubleshooting",
-      "arti": "langkah sistematis mencari dan memperbaiki masalah"
-     },
-     {
-      "istilah": "Backup konfigurasi",
-      "arti": "salinan pengaturan perangkat sebelum diubah"
-     },
-     {
-      "istilah": "Server autentikasi",
-      "arti": "server yang memeriksa identitas pengguna"
-     }
-    ]
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "Manajemen jaringan bertujuan…",
-   "opsi": [
-    "Menghapus jaringan",
-    "Menjaga ketersediaan, kinerja, dan keamanan",
-    "Menambah virus",
-    "Mengurangi pengguna"
-   ],
-   "benar": 1,
-   "penjelasan": "Tujuan utamanya."
-  },
-  {
-   "pertanyaan": "Aktivitas yang mengelola kesalahan jaringan dan memperbaikinya disebut…",
-   "opsi": [
-    "Accounting",
-    "Remote access",
-    "History management",
-    "Fault management"
-   ],
-   "benar": 3,
-   "penjelasan": "Fault management."
-  },
-  {
-   "pertanyaan": "Configuration management mengurus…",
-   "opsi": [
-    "Perubahan pengaturan pada jaringan",
-    "Tagihan",
-    "Gangguan saja",
-    "Enkripsi saja"
-   ],
-   "benar": 0,
-   "penjelasan": "Manajemen konfigurasi mengawasi perubahan yang terjadi pada jaringan."
-  },
-  {
-   "pertanyaan": "Performance management memantau…",
-   "opsi": [
-    "Warna kabel",
-    "Nama pengguna",
-    "Kinerja jaringan",
-    "Tagihan listrik"
-   ],
-   "benar": 2,
-   "penjelasan": "P = Performance."
-  },
-  {
-   "pertanyaan": "Security dalam manajemen jaringan berarti…",
-   "opsi": [
-    "Kecepatan CPU saja",
-    "Jumlah kabel",
-    "Mencegah penggunaan resources secara tidak sah",
-    "Tagihan"
-   ],
-   "benar": 2,
-   "penjelasan": "Keamanan mencegah penggunaan resources tanpa izin."
-  },
-  {
-   "pertanyaan": "Accounting dalam manajemen jaringan berarti…",
-   "opsi": [
-    "Mencatat penggunaan resources",
-    "Mengirim email",
-    "Mengunduh film",
-    "Mengenkripsi disk"
-   ],
-   "benar": 0,
-   "penjelasan": "Accounting mencatat penggunaan sumber daya."
-  },
-  {
-   "pertanyaan": "Tiga langkah pengelolaan jaringan menurut materi adalah…",
-   "opsi": [
-    "Membeli, menjual, menyewa",
-    "Instal, hapus, instal ulang",
-    "Mematikan, menyalakan, menunggu",
-    "Pemeliharaan, perbaikan, dan penambahan fasilitas"
-   ],
-   "benar": 3,
-   "penjelasan": "Pemeliharaan dan perlindungan, perbaikan, serta penambahan fasilitas."
-  },
-  {
-   "pertanyaan": "Troubleshooting sistematis dapat dilakukan…",
-   "opsi": [
-    "Acak",
-    "Per lapisan OSI",
-    "Dengan mematikan listrik",
-    "Dengan mengganti semua alat"
-   ],
-   "benar": 1,
-   "penjelasan": "Pendekatan per lapisan."
-  },
-  {
-   "pertanyaan": "Manajemen proaktif lebih menguntungkan daripada reaktif karena…",
-   "opsi": [
-    "Dapat menekan biaya penanganan masalah",
-    "Tidak perlu admin",
-    "Menghapus semua gangguan selamanya",
-    "Membuat jaringan tanpa kabel"
-   ],
-   "benar": 0,
-   "penjelasan": "Tindakan terencana mencegah masalah besar yang mahal."
-  },
-  {
-   "pertanyaan": "Mencadangkan konfigurasi perangkat penting karena…",
-   "opsi": [
-    "Menambah noise",
-    "Mengganti ISP",
-    "Bisa dipulihkan saat gagal",
-    "Menghapus firewall"
-   ],
-   "benar": 2,
-   "penjelasan": "Cadangan untuk pemulihan."
-  }
- ]
+  "level": 10,
+  "judul": "Keamanan Jaringan dan WLAN",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 13) dan RPS Jaringan Komputer UNESA 2026 (minggu 11–12); bagian VPN dan firewall dari materi Level 9 dan 11 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Ancaman jaringan",
+      "uraian": "Ancaman jaringan yang paling sering dihadapi adalah malware, phishing, DoS/DDoS, penyadapan, man-in-the-middle, dan akses tidak sah.",
+      "poin": [
+        "Malware dan phishing: program jahat dan tipuan agar korban menyerahkan data",
+        "DoS/DDoS: membanjiri layanan sampai tidak bisa melayani pengguna asli",
+        "Penyadapan dan man-in-the-middle: membaca atau mengubah data di tengah jalan"
+      ],
+      "cek": {
+        "pertanyaan": "Serangan yang membanjiri server dengan lalu lintas dari banyak perangkat sampai layanannya lumpuh disebut…",
+        "opsi": [
+          "Phishing",
+          "Penyadapan",
+          "DDoS"
+        ],
+        "benar": 2,
+        "penjelasan": "DDoS (Distributed Denial of Service) memakai banyak perangkat sekaligus untuk membanjiri layanan. Phishing menipu pengguna, dan penyadapan membaca data diam-diam."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Malware adalah program jahat, seperti virus, worm, dan ransomware yang mengunci file lalu meminta tebusan. Phishing menipu pengguna lewat email, pesan, atau situs palsu agar menyerahkan kata sandi atau kode OTP.",
+          "DoS (Denial of Service) membuat layanan tidak tersedia dengan membanjirinya permintaan. Jika serangannya berasal dari ribuan perangkat yang dikendalikan penyerang (botnet), disebut DDoS.",
+          "Penyadapan (sniffing) menangkap data yang lewat, terutama di jaringan tanpa enkripsi. Man-in-the-middle menempatkan penyerang di antara dua pihak sehingga ia bisa membaca dan mengubah data, misalnya lewat Wi-Fi palsu bernama sama dengan Wi-Fi kafe. Akses tidak sah terjadi saat penyerang masuk memakai kata sandi lemah atau celah perangkat yang tidak diperbarui."
+        ],
+        "analogi": "Phishing seperti orang yang menyamar sebagai kurir untuk meminta kunci rumah. DDoS seperti ratusan orang sengaja mengantre di satu loket supaya pelanggan asli tidak bisa dilayani.",
+        "contoh": "Pesan \"paket Anda tertahan, klik tautan ini\" yang meminta login m-banking adalah phishing. Situs yang tiba-tiba tidak bisa diakses saat pengumuman penting bisa jadi sedang terkena DDoS.",
+        "istilah": [
+          {
+            "istilah": "Malware",
+            "arti": "perangkat lunak jahat, termasuk virus dan ransomware"
+          },
+          {
+            "istilah": "Botnet",
+            "arti": "kumpulan perangkat yang diambil alih dan dikendalikan penyerang"
+          },
+          {
+            "istilah": "Man-in-the-middle",
+            "arti": "penyerang yang diam-diam berada di tengah jalur komunikasi"
+          }
+        ]
+      },
+      "gambar": "ancaman"
+    },
+    {
+      "id": 2,
+      "judul": "Prinsip CIA",
+      "uraian": "Keamanan jaringan menjaga tiga hal yang disebut CIA: kerahasiaan (confidentiality), keutuhan (integrity), dan ketersediaan (availability).",
+      "poin": [
+        "Kerahasiaan: hanya pihak berhak yang bisa membaca, misalnya lewat enkripsi",
+        "Keutuhan: data tidak diubah diam-diam, misalnya dicek dengan hash",
+        "Ketersediaan: layanan tetap bisa dipakai, misalnya dengan cadangan dan perlindungan DDoS"
+      ],
+      "cek": {
+        "pertanyaan": "Serangan DDoS terutama mengganggu aspek CIA yang mana?",
+        "opsi": [
+          "Ketersediaan",
+          "Keutuhan",
+          "Kerahasiaan"
+        ],
+        "benar": 0,
+        "penjelasan": "DDoS membuat layanan tidak bisa dipakai, jadi yang diserang adalah ketersediaan (availability)."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Kerahasiaan (confidentiality) berarti data hanya bisa dibaca pihak yang berhak. Alatnya: enkripsi, kata sandi, dan pengaturan hak akses.",
+          "Keutuhan (integrity) berarti data tidak berubah tanpa ketahuan, baik karena serangan maupun kerusakan. Alatnya: hash, tanda tangan digital, dan pencatatan perubahan.",
+          "Ketersediaan (availability) berarti layanan bisa dipakai saat dibutuhkan. Alatnya: perangkat dan jalur cadangan, backup, listrik cadangan, dan perlindungan dari DoS. Setiap langkah keamanan bisa dinilai dari aspek CIA mana yang dilindunginya."
+        ],
+        "analogi": "Rapor sekolah: kerahasiaan berarti nilaimu tidak dibaca teman tanpa izin, keutuhan berarti nilainya tidak diubah orang lain, dan ketersediaan berarti rapor bisa diambil saat hari pembagian.",
+        "contoh": "Sistem nilai kampus memakai HTTPS (kerahasiaan), mencatat siapa yang mengubah nilai (keutuhan), dan punya server cadangan saat masa pengisian KRS (ketersediaan).",
+        "istilah": [
+          {
+            "istilah": "Confidentiality",
+            "arti": "kerahasiaan data dari pihak yang tidak berhak"
+          },
+          {
+            "istilah": "Integrity",
+            "arti": "keutuhan data, tidak diubah tanpa ketahuan"
+          },
+          {
+            "istilah": "Availability",
+            "arti": "ketersediaan layanan saat dibutuhkan"
+          }
+        ]
+      },
+      "gambar": "cia"
+    },
+    {
+      "id": 3,
+      "judul": "Hardening perangkat",
+      "uraian": "Hardening adalah memperkuat perangkat jaringan dengan kata sandi kuat, mematikan layanan yang tidak dipakai, memakai SSH alih-alih Telnet, dan memperbarui firmware.",
+      "poin": [
+        "Ganti kata sandi bawaan dengan kata sandi kuat dan unik",
+        "Matikan layanan dan port yang tidak dipakai",
+        "Akses jarak jauh lewat SSH, bukan Telnet; firmware selalu diperbarui"
+      ],
+      "cek": {
+        "pertanyaan": "Akses perangkat jaringan sebaiknya memakai SSH, bukan Telnet, karena…",
+        "opsi": [
+          "SSH lebih mudah diingat",
+          "SSH mengenkripsi data, Telnet mengirim teks polos",
+          "Telnet tidak bisa dipakai di router"
+        ],
+        "benar": 1,
+        "penjelasan": "Telnet mengirim semua isi sesi, termasuk kata sandi, sebagai teks polos yang mudah disadap. SSH mengenkripsinya."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Banyak serangan berhasil bukan karena teknik canggih, tetapi karena perangkat masih memakai kata sandi bawaan pabrik seperti admin/admin. Langkah pertama hardening adalah mengganti semua kata sandi bawaan dengan kata sandi panjang dan unik.",
+          "Setiap layanan yang aktif adalah pintu yang bisa dicoba penyerang. Layanan yang tidak dipakai, seperti Telnet, server web bawaan, atau port yang tidak tersambung, sebaiknya dimatikan. Akses pengelolaan memakai SSH yang terenkripsi.",
+          "Pabrik rutin merilis pembaruan firmware untuk menutup celah keamanan. Perangkat yang tidak pernah diperbarui bisa diserang lewat celah yang sudah diketahui publik. Pengaturan juga perlu dicadangkan agar bisa dipulihkan."
+        ],
+        "analogi": "Hardening seperti mengamankan rumah baru: mengganti kunci bawaan dari pengembang, mengunci jendela yang tidak dipakai, dan memperbaiki pagar yang rusak.",
+        "contoh": "Di router Cisco, perintah transport input ssh membuat akses jarak jauh hanya menerima SSH, dan enable secret memasang kata sandi terenkripsi untuk mode admin.",
+        "istilah": [
+          {
+            "istilah": "Hardening",
+            "arti": "mengurangi celah perangkat dengan pengaturan yang lebih aman"
+          },
+          {
+            "istilah": "Firmware",
+            "arti": "perangkat lunak bawaan di dalam perangkat keras"
+          }
+        ]
+      },
+      "gambar": "hardening"
+    },
+    {
+      "id": 4,
+      "judul": "Firewall dan ACL",
+      "uraian": "Firewall dan ACL menyaring lalu lintas dengan aturan permit (izinkan) dan deny (tolak) berdasarkan alamat dan port, dibaca dari atas ke bawah.",
+      "poin": [
+        "Aturan dibaca berurutan; aturan pertama yang cocok yang dipakai",
+        "Di akhir ACL ada deny tersirat: yang tidak diizinkan otomatis ditolak",
+        "ACL standar menyaring IP sumber; ACL extended juga tujuan dan port"
+      ],
+      "cek": {
+        "pertanyaan": "Paket yang tidak cocok dengan aturan mana pun di ACL akan…",
+        "opsi": [
+          "Diizinkan lewat",
+          "Dikirim ulang ke pengirim",
+          "Ditolak oleh deny tersirat di akhir ACL"
+        ],
+        "benar": 2,
+        "penjelasan": "Setiap ACL diakhiri deny tersirat (implicit deny). Jika tidak ada aturan yang cocok, paket ditolak."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Firewall berdiri di antara dua jaringan, misalnya antara internet dan LAN kantor, dan memeriksa setiap paket terhadap daftar aturan. Di router Cisco, daftar aturan itu disebut ACL (Access Control List).",
+          "Aturan dibaca dari atas. Begitu satu aturan cocok, keputusan permit atau deny langsung diambil dan aturan di bawahnya tidak dibaca lagi. Karena itu urutan sangat penting: aturan khusus harus di atas aturan umum. Setiap ACL diakhiri deny tersirat yang menolak semua yang belum diizinkan.",
+          "ACL standar hanya memeriksa IP sumber, sehingga dipasang dekat tujuan. ACL extended memeriksa IP sumber, IP tujuan, protokol, dan port, sehingga bisa dipasang dekat sumber agar lalu lintas terlarang dibuang sedini mungkin."
+        ],
+        "analogi": "ACL seperti satpam dengan daftar tamu: ia membaca daftar dari atas, berhenti di nama pertama yang cocok, dan siapa pun yang tidak ada di daftar tidak boleh masuk.",
+        "contoh": "Kantor mengizinkan semua karyawan membuka web (port 80 dan 443) tetapi hanya PC admin yang boleh SSH ke router. Aturan SSH untuk PC admin ditulis paling atas, lalu aturan web, dan sisanya ditolak oleh deny tersirat.",
+        "istilah": [
+          {
+            "istilah": "ACL",
+            "arti": "Access Control List, daftar aturan permit dan deny"
+          },
+          {
+            "istilah": "Implicit deny",
+            "arti": "aturan tersembunyi di akhir ACL yang menolak semuanya"
+          },
+          {
+            "istilah": "Permit dan deny",
+            "arti": "izinkan dan tolak"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "ACL berisi berurutan: (1) deny host 192.168.1.50, (2) permit 192.168.1.0 0.0.0.255. Apakah paket dari 192.168.1.50, 192.168.1.20, dan 10.0.0.5 diizinkan?",
+        "langkah": [
+          "Paket dari 192.168.1.50: cocok dengan aturan 1 (deny host 192.168.1.50). Langsung ditolak, aturan 2 tidak dibaca.",
+          "Paket dari 192.168.1.20: tidak cocok aturan 1, lalu cocok aturan 2 (semua 192.168.1.x). Diizinkan.",
+          "Paket dari 10.0.0.5: tidak cocok aturan 1 maupun 2, jadi sampai ke deny tersirat di akhir ACL. Ditolak.",
+          "Perhatikan: jika urutan aturan dibalik, 192.168.1.50 akan cocok lebih dulu dengan permit 192.168.1.0 dan ikut diizinkan."
+        ],
+        "jawaban": "192.168.1.50 ditolak, 192.168.1.20 diizinkan, 10.0.0.5 ditolak (deny tersirat). Urutan aturan menentukan hasil."
+      },
+      "gambar": "acl"
+    },
+    {
+      "id": 5,
+      "judul": "VPN",
+      "uraian": "VPN membuat terowongan terenkripsi di atas internet, sehingga data aman walau lewat jaringan publik; jenisnya site-to-site dan remote access.",
+      "poin": [
+        "Site-to-site: menghubungkan jaringan kantor pusat dan cabang",
+        "Remote access: satu perangkat, misalnya laptop di rumah, masuk ke jaringan kantor",
+        "Protokol umum: IPsec, SSL/TLS VPN, dan WireGuard"
+      ],
+      "cek": {
+        "pertanyaan": "Karyawan yang bekerja dari rumah dan perlu membuka server internal kantor memakai VPN jenis…",
+        "opsi": [
+          "Site-to-site",
+          "Tanpa VPN, cukup HTTP",
+          "Remote access"
+        ],
+        "benar": 2,
+        "penjelasan": "Remote access VPN menghubungkan satu perangkat ke jaringan kantor. Site-to-site menghubungkan dua jaringan utuh, misalnya pusat dan cabang."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "VPN (Virtual Private Network) membungkus paket asli di dalam paket baru yang terenkripsi, lalu mengirimnya lewat internet. Di ujung terowongan, paket dibuka dan diteruskan ke jaringan tujuan seolah-olah pengirim berada di dalam jaringan itu.",
+          "Site-to-site VPN dipasang di router atau firewall kedua kantor dan selalu menyala; pengguna tidak perlu melakukan apa pun. Remote access VPN dijalankan dari aplikasi di laptop atau HP pengguna, yang harus login dulu sebelum terowongan terbentuk.",
+          "IPsec bekerja di lapisan Network dan banyak dipakai untuk site-to-site. SSL/TLS VPN memakai enkripsi yang sama dengan HTTPS dan mudah menembus firewall. WireGuard adalah protokol yang lebih baru dan ringan. Kelemahan VPN: menambah beban enkripsi dan bergantung pada keamanan akun penggunanya."
+        ],
+        "analogi": "VPN seperti jalur tol khusus berdinding di tengah jalan umum: kendaraanmu tetap lewat jalan yang sama dengan orang lain, tetapi tidak ada yang bisa melihat isinya.",
+        "contoh": "Kampus bisa menyediakan VPN agar mahasiswa di rumah dapat mengakses jurnal berlangganan yang hanya bisa dibuka dari jaringan kampus.",
+        "istilah": [
+          {
+            "istilah": "Tunneling",
+            "arti": "membungkus paket di dalam paket lain untuk dikirim lewat jaringan publik"
+          },
+          {
+            "istilah": "IPsec",
+            "arti": "kumpulan protokol enkripsi di lapisan Network"
+          },
+          {
+            "istilah": "Remote access",
+            "arti": "VPN dari satu perangkat ke jaringan organisasi"
+          }
+        ]
+      },
+      "gambar": "vpn"
+    },
+    {
+      "id": 6,
+      "judul": "Keamanan dan desain WLAN",
+      "uraian": "WLAN dibangun dengan standar IEEE 802.11 (Wi-Fi 6 dan 7); keamanannya bergantung pada enkripsi WPA2/WPA3 dan pemisahan Wi-Fi tamu.",
+      "poin": [
+        "SSID adalah nama jaringan Wi-Fi yang terlihat di perangkat",
+        "Pakai WPA3 (atau minimal WPA2-AES); jangan WEP atau Wi-Fi tanpa sandi",
+        "Wi-Fi tamu dipisah dari jaringan internal; di 2,4 GHz pakai kanal 1, 6, 11"
+      ],
+      "cek": {
+        "pertanyaan": "Standar keamanan Wi-Fi yang paling disarankan saat ini adalah…",
+        "opsi": [
+          "WEP",
+          "WPA3",
+          "Tanpa sandi"
+        ],
+        "benar": 1,
+        "penjelasan": "WPA3 adalah standar terbaru dan paling kuat. WEP sudah lama bisa dibobol dalam hitungan menit."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Standar Wi-Fi ditetapkan IEEE dalam keluarga 802.11: Wi-Fi 6 adalah 802.11ax dan Wi-Fi 7 adalah 802.11be. Setiap access point memancarkan satu atau beberapa SSID, yaitu nama jaringan yang muncul di daftar Wi-Fi.",
+          "Enkripsi Wi-Fi melindungi data di udara. WEP dan WPA lama sudah tidak aman. WPA2 dengan AES masih umum, dan WPA3 lebih kuat karena memakai metode SAE yang menahan serangan menebak kata sandi. Di kantor, WPA2/WPA3-Enterprise memberi akun berbeda untuk setiap pengguna.",
+          "Desain WLAN sederhana memperhatikan tiga hal: letak access point agar jangkauan merata, pemilihan kanal agar access point bersebelahan tidak saling ganggu (di 2,4 GHz hanya kanal 1, 6, dan 11 yang tidak tumpang tindih), dan pemisahan Wi-Fi tamu dari jaringan internal, misalnya dengan SSID dan VLAN berbeda."
+        ],
+        "analogi": "SSID seperti papan nama toko, WPA3 seperti kunci pintunya, dan Wi-Fi tamu seperti ruang tunggu: tamu boleh duduk dan memakai internet, tetapi tidak bisa masuk ke gudang.",
+        "contoh": "Kafe yang baik menyediakan SSID \"Kafe-Tamu\" yang hanya memberi akses internet, terpisah dari jaringan kasir. Pengunjung tidak bisa melihat komputer kasir walau tersambung ke Wi-Fi yang sama-sama milik kafe.",
+        "istilah": [
+          {
+            "istilah": "SSID",
+            "arti": "nama jaringan Wi-Fi"
+          },
+          {
+            "istilah": "WPA3",
+            "arti": "standar keamanan Wi-Fi terbaru"
+          },
+          {
+            "istilah": "Kanal",
+            "arti": "pembagian frekuensi Wi-Fi; kanal bertumpuk saling mengganggu"
+          }
+        ]
+      },
+      "gambar": "wlan"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Email palsu yang meminta pengguna memasukkan kata sandi di situs tiruan adalah contoh…",
+      "opsi": [
+        "Phishing",
+        "DDoS",
+        "Ransomware",
+        "Sniffing"
+      ],
+      "benar": 0,
+      "penjelasan": "Phishing menipu korban agar menyerahkan data sendiri lewat pesan atau situs palsu."
+    },
+    {
+      "pertanyaan": "Wi-Fi palsu bernama sama dengan Wi-Fi kafe dipakai penyerang untuk membaca dan mengubah lalu lintas korban. Serangan ini disebut…",
+      "opsi": [
+        "DoS",
+        "Man-in-the-middle",
+        "Brute force",
+        "Botnet"
+      ],
+      "benar": 1,
+      "penjelasan": "Penyerang menempatkan diri di tengah jalur komunikasi korban, sehingga disebut man-in-the-middle."
+    },
+    {
+      "pertanyaan": "Enkripsi data terutama menjaga aspek CIA…",
+      "opsi": [
+        "Ketersediaan",
+        "Keutuhan",
+        "Kerahasiaan",
+        "Kecepatan"
+      ],
+      "benar": 2,
+      "penjelasan": "Enkripsi membuat data tidak terbaca oleh pihak yang tidak berhak, jadi menjaga kerahasiaan (confidentiality)."
+    },
+    {
+      "pertanyaan": "Langkah hardening yang paling penting saat memasang router baru adalah…",
+      "opsi": [
+        "Menyalakan Telnet",
+        "Menambah SSID sebanyak mungkin",
+        "Mengganti kata sandi bawaan pabrik",
+        "Mematikan pembaruan firmware"
+      ],
+      "benar": 2,
+      "penjelasan": "Kata sandi bawaan diketahui publik dan sering dicoba penyerang. Menggantinya adalah langkah pertama hardening."
+    },
+    {
+      "pertanyaan": "ACL dibaca router dengan cara…",
+      "opsi": [
+        "Dari bawah ke atas, semua aturan dipakai",
+        "Dari atas ke bawah, aturan pertama yang cocok dipakai",
+        "Acak",
+        "Hanya aturan terakhir yang dipakai"
+      ],
+      "benar": 1,
+      "penjelasan": "Router membaca ACL dari atas dan berhenti di aturan pertama yang cocok. Karena itu urutan aturan menentukan hasil."
+    },
+    {
+      "pertanyaan": "ACL extended berbeda dari ACL standar karena…",
+      "opsi": [
+        "Hanya bisa menyaring IP sumber",
+        "Hanya untuk IPv6",
+        "Tidak punya deny tersirat",
+        "Bisa menyaring IP sumber, IP tujuan, protokol, dan port"
+      ],
+      "benar": 3,
+      "penjelasan": "ACL standar hanya melihat IP sumber. ACL extended juga melihat tujuan, protokol, dan port."
+    },
+    {
+      "pertanyaan": "VPN yang menghubungkan jaringan kantor pusat dan kantor cabang secara permanen disebut…",
+      "opsi": [
+        "Remote access VPN",
+        "Proxy",
+        "Wi-Fi tamu",
+        "Site-to-site VPN"
+      ],
+      "benar": 3,
+      "penjelasan": "Site-to-site VPN dipasang di perangkat kedua kantor dan menyambungkan seluruh jaringan, bukan satu perangkat."
+    },
+    {
+      "pertanyaan": "Fungsi utama VPN adalah…",
+      "opsi": [
+        "Mempercepat internet",
+        "Memberi IP otomatis",
+        "Membuat terowongan terenkripsi di atas jaringan publik",
+        "Menerjemahkan nama domain"
+      ],
+      "benar": 2,
+      "penjelasan": "VPN mengenkripsi dan membungkus lalu lintas agar aman saat lewat internet, seolah pengguna berada di jaringan tujuan."
+    },
+    {
+      "pertanyaan": "Wi-Fi 6 adalah nama lain dari standar…",
+      "opsi": [
+        "802.11ax",
+        "802.3",
+        "802.11b",
+        "802.15"
+      ],
+      "benar": 0,
+      "penjelasan": "Wi-Fi 6 adalah IEEE 802.11ax. 802.3 adalah Ethernet kabel, dan 802.11b adalah standar Wi-Fi lama."
+    },
+    {
+      "pertanyaan": "Alasan Wi-Fi tamu dipisah dari jaringan internal adalah…",
+      "opsi": [
+        "Agar tamu mendapat internet lebih cepat",
+        "Agar memakai kanal yang sama",
+        "Agar tidak perlu kata sandi",
+        "Agar perangkat tamu tidak bisa menjangkau komputer dan server internal"
+      ],
+      "benar": 3,
+      "penjelasan": "Perangkat tamu tidak dikenal dan bisa membawa malware. Pemisahan membuat tamu hanya mendapat internet tanpa akses ke jaringan internal."
+    }
+  ]
 }

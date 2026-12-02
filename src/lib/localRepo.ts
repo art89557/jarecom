@@ -10,16 +10,24 @@ interface Db {
   users: Record<string, { id: string; name: string; password: string }>
   session: string | null // email pengguna yang sedang masuk, atau null
   progress: Record<string, Progress>
+  konten?: number // versi susunan konten; progres dari versi lain dimulai ulang
 }
+/** Versi susunan konten. Naik saat level disusun ulang, sehingga progres lama tidak lagi cocok. */
+const KONTEN = 2
 const KEY = 'jarecom:db'
 
 /** Baca seluruh data dari localStorage; kosong jika belum ada atau rusak. */
 function load(): Db {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return JSON.parse(raw) as Db
+    if (raw) {
+      const db = JSON.parse(raw) as Db
+      // Susunan level berubah (versi 2): akun tetap, progres belajar dimulai ulang, sama seperti di server.
+      if (db.konten !== KONTEN) { db.progress = {}; db.konten = KONTEN; save(db) }
+      return db
+    }
   } catch { /* abaikan */ }
-  return { users: {}, session: null, progress: {} }
+  return { users: {}, session: null, progress: {}, konten: KONTEN }
 }
 /** Tulis seluruh data kembali ke localStorage. */
 function save(db: Db) {
