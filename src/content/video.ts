@@ -42,12 +42,12 @@ export const V1: VideoMateri = {
   durasi: '1:59',
   bab: [
     { t: 0, judul: "Kok bisa secepat itu?" },
-    { t: 8, judul: "Jaringan = perangkat yang saling terhubung" },
-    { t: 19, judul: "3 bahan jaringan" },
-    { t: 39, judul: "PAN, LAN, MAN, WAN" },
-    { t: 56, judul: "Siapa yang boleh masuk?" },
-    { t: 71, judul: "> 99% data antarbenua lewat kabel laut" },
-    { t: 95, judul: "Pesanmu lewat banyak jaringan" }
+    { t: 9, judul: "Jaringan = perangkat yang saling terhubung" },
+    { t: 20, judul: "3 bahan jaringan" },
+    { t: 40, judul: "PAN, LAN, MAN, WAN" },
+    { t: 57, judul: "Siapa yang boleh masuk?" },
+    { t: 72, judul: "> 99% data antarbenua lewat kabel laut" },
+    { t: 96, judul: "Pesanmu lewat banyak jaringan" }
   ],
   transkrip: [
     "Kamu kirim pesan, centang dua muncul dalam hitungan detik, padahal temanmu ada di kota lain. Kok bisa secepat itu?",
@@ -71,13 +71,13 @@ export const V2: VideoMateri = {
   durasi: '2:09',
   bab: [
     { t: 0, judul: "Kok bisa beda?" },
-    { t: 10, judul: "Topologi fisik dan logis" },
-    { t: 22, judul: "Bus dan ring" },
-    { t: 39, judul: "Star, mesh, tree" },
-    { t: 62, judul: "UTP, maksimal 100 m" },
-    { t: 81, judul: "Serat optik: data jadi cahaya" },
-    { t: 94, judul: "Wi-Fi: bebas tapi bisa terganggu" },
-    { t: 104, judul: "4 pertimbangan memilih media" }
+    { t: 11, judul: "Topologi fisik dan logis" },
+    { t: 23, judul: "Bus dan ring" },
+    { t: 40, judul: "Star, mesh, tree" },
+    { t: 64, judul: "UTP, maksimal 100 m" },
+    { t: 82, judul: "Serat optik: data jadi cahaya" },
+    { t: 95, judul: "Wi-Fi: bebas tapi bisa terganggu" },
+    { t: 105, judul: "4 pertimbangan memilih media" }
   ],
   transkrip: [
     "Di satu kantor, satu kabel rusak bikin semua komputer mati. Di kantor lain, kabel rusak cuma bikin satu komputer offline. Kok bisa beda?",
@@ -102,12 +102,12 @@ export const V3: VideoMateri = {
   durasi: '1:56',
   bab: [
     { t: 0, judul: "Kok bisa saling paham?" },
-    { t: 8, judul: "Model berlapis = pembagian tugas" },
-    { t: 20, judul: "7 lapisan OSI" },
-    { t: 50, judul: "TCP/IP: 4 lapisan" },
-    { t: 68, judul: "Enkapsulasi: data, segment, packet, frame, bit" },
-    { t: 84, judul: "Protokol di lapisannya" },
-    { t: 95, judul: "Sepakat pada lapisan yang sama" }
+    { t: 9, judul: "Model berlapis = pembagian tugas" },
+    { t: 22, judul: "7 lapisan OSI" },
+    { t: 51, judul: "TCP/IP: 4 lapisan" },
+    { t: 69, judul: "Enkapsulasi: data, segment, packet, frame, bit" },
+    { t: 85, judul: "Protokol di lapisannya" },
+    { t: 96, judul: "Sepakat pada lapisan yang sama" }
   ],
   transkrip: [
     "HP-mu buatan satu merek, servernya buatan merek lain, routernya merek lain lagi. Kok bisa semuanya saling paham?",
@@ -131,13 +131,13 @@ export const V4: VideoMateri = {
   durasi: '1:57',
   bab: [
     { t: 0, judul: "Kok bisa switch tahu?" },
-    { t: 9, judul: "Data Link: frame, alamat, cek" },
-    { t: 18, judul: "MAC address: 48 bit" },
-    { t: 37, judul: "Isi frame Ethernet" },
-    { t: 48, judul: "Forward, filter, flood" },
-    { t: 68, judul: "Store-and-forward vs cut-through" },
-    { t: 86, judul: "Unicast, broadcast, multicast" },
-    { t: 96, judul: "Switch belajar dari frame" }
+    { t: 10, judul: "Data Link: frame, alamat, cek" },
+    { t: 20, judul: "MAC address: 48 bit" },
+    { t: 38, judul: "Isi frame Ethernet" },
+    { t: 49, judul: "Forward, filter, flood" },
+    { t: 69, judul: "Store-and-forward vs cut-through" },
+    { t: 87, judul: "Unicast, broadcast, multicast" },
+    { t: 98, judul: "Switch belajar dari frame" }
   ],
   transkrip: [
     "Satu switch bisa punya dua puluh empat port. Data dari laptop masuk, lalu keluar tepat di kabel menuju printer. Kok bisa switch tahu?",
@@ -162,14 +162,14 @@ export const V5: VideoMateri = {
   durasi: '2:38',
   bab: [
     { t: 0, judul: "Kok bisa paket nggak nyasar?" },
-    { t: 10, judul: "IP address = alamat perangkat" },
-    { t: 22, judul: "32 bit = 4 oktet" },
-    { t: 44, judul: "/24 = 24 bit nama jalan" },
-    { t: 66, judul: "network · broadcast · 127.0.0.1" },
-    { t: 87, judul: "≈ 4,3 miliar (2 pangkat 32)" },
-    { t: 111, judul: "NAT: privat → publik" },
-    { t: 120, judul: "statis vs dinamis (DHCP)" },
-    { t: 135, judul: "Setiap perangkat punya alamat" }
+    { t: 11, judul: "IP address = alamat perangkat" },
+    { t: 23, judul: "32 bit = 4 oktet" },
+    { t: 45, judul: "/24 = 24 bit nama jalan" },
+    { t: 67, judul: "network · broadcast · 127.0.0.1" },
+    { t: 88, judul: "≈ 4,3 miliar (2 pangkat 32)" },
+    { t: 112, judul: "NAT: privat → publik" },
+    { t: 121, judul: "statis vs dinamis (DHCP)" },
+    { t: 136, judul: "Setiap perangkat punya alamat" }
   ],
   transkrip: [
     "Setiap detik, miliaran paket data lalu lalang di internet. Tapi kok bisa, video yang kamu buka nyampe ke HP kamu, bukan ke HP temanmu?",
@@ -195,12 +195,12 @@ export const V6: VideoMateri = {
   durasi: '2:01',
   bab: [
     { t: 0, judul: "Kok bisa dibagi?" },
-    { t: 10, judul: "Subnetting = memecah jaringan" },
-    { t: 20, judul: "2^n subnet · 2^h − 2 host" },
-    { t: 34, judul: "/26 = 4 subnet × 62 host" },
-    { t: 54, judul: "Network ID · host · broadcast" },
-    { t: 77, judul: "VLSM: mulai dari yang terbesar" },
-    { t: 102, judul: "Cukup pinjam bit" }
+    { t: 11, judul: "Subnetting = memecah jaringan" },
+    { t: 22, judul: "2^n subnet · 2^h − 2 host" },
+    { t: 35, judul: "/26 = 4 subnet × 62 host" },
+    { t: 55, judul: "Network ID · host · broadcast" },
+    { t: 78, judul: "VLSM: mulai dari yang terbesar" },
+    { t: 103, judul: "Cukup pinjam bit" }
   ],
   transkrip: [
     "Kampus cuma punya satu jaringan, tapi lab, ruang dosen, dan Wi-Fi tamu harus dipisah. Kok bisa dibagi tanpa minta alamat baru?",
@@ -224,13 +224,13 @@ export const V7: VideoMateri = {
   durasi: '2:28',
   bab: [
     { t: 0, judul: "Alamat bisa habis?" },
-    { t: 13, judul: "IPv6: 128 bit" },
-    { t: 24, judul: "2001:db8::1" },
-    { t: 56, judul: "Global · link-local · loopback · multicast" },
-    { t: 74, judul: "Statis · SLAAC · DHCPv6" },
-    { t: 87, judul: "ARP: IP → MAC" },
-    { t: 105, judul: "Neighbor Discovery" },
-    { t: 123, judul: "IPv4 dan IPv6 berdampingan" }
+    { t: 14, judul: "IPv6: 128 bit" },
+    { t: 25, judul: "2001:db8::1" },
+    { t: 57, judul: "Global · link-local · loopback · multicast" },
+    { t: 75, judul: "Statis · SLAAC · DHCPv6" },
+    { t: 88, judul: "ARP: IP → MAC" },
+    { t: 106, judul: "Neighbor Discovery" },
+    { t: 124, judul: "IPv4 dan IPv6 berdampingan" }
   ],
   transkrip: [
     "Alamat IPv4 cuma sekitar 4,3 miliar, padahal perangkat yang tersambung ke internet sekarang jauh lebih banyak. Kok bisa alamat sampai habis, dan apa penggantinya?",
@@ -255,12 +255,12 @@ export const V8: VideoMateri = {
   durasi: '2:10',
   bab: [
     { t: 0, judul: "Jalan mana yang diambil?" },
-    { t: 7, judul: "Router: antarjaringan" },
-    { t: 21, judul: "Connected · static · dynamic · default" },
-    { t: 40, judul: "Statis: sederhana tapi kaku" },
-    { t: 52, judul: "RIP: hop · OSPF: cost" },
-    { t: 73, judul: "Prefix · AD · metric" },
-    { t: 102, judul: "Lompatan demi lompatan" }
+    { t: 8, judul: "Router: antarjaringan" },
+    { t: 22, judul: "Connected · static · dynamic · default" },
+    { t: 41, judul: "Statis: sederhana tapi kaku" },
+    { t: 53, judul: "RIP: hop · OSPF: cost" },
+    { t: 75, judul: "Prefix · AD · metric" },
+    { t: 103, judul: "Lompatan demi lompatan" }
   ],
   transkrip: [
     "Dari Jakarta ke server di Singapura ada banyak jalur. Kok bisa paket tahu jalan mana yang harus diambil?",
@@ -284,13 +284,13 @@ export const V9: VideoMateri = {
   durasi: '2:01',
   bab: [
     { t: 0, judul: "Kok bisa langsung muncul?" },
-    { t: 11, judul: "DHCP: D-O-R-A" },
-    { t: 23, judul: "DNS: nama → IP" },
-    { t: 35, judul: "IP + port = socket" },
-    { t: 58, judul: "TCP: andal" },
-    { t: 72, judul: "UDP: cepat" },
-    { t: 84, judul: "HTTPS terenkripsi" },
-    { t: 97, judul: "Satu Enter, banyak layanan" }
+    { t: 12, judul: "DHCP: D-O-R-A" },
+    { t: 24, judul: "DNS: nama → IP" },
+    { t: 37, judul: "IP + port = socket" },
+    { t: 60, judul: "TCP: andal" },
+    { t: 73, judul: "UDP: cepat" },
+    { t: 85, judul: "HTTPS terenkripsi" },
+    { t: 98, judul: "Satu Enter, banyak layanan" }
   ],
   transkrip: [
     "Kamu mengetik jarecom.vercel.app, tekan Enter, dan halamannya muncul dalam sekejap. Kok bisa? Di balik itu ada beberapa layanan yang bekerja bareng.",
@@ -315,13 +315,13 @@ export const V10: VideoMateri = {
   durasi: '1:59',
   bab: [
     { t: 0, judul: "Kok bisa dibaca orang?" },
-    { t: 9, judul: "6 ancaman" },
-    { t: 23, judul: "Confidentiality · Integrity · Availability" },
-    { t: 35, judul: "Hardening" },
-    { t: 50, judul: "Firewall dan ACL" },
-    { t: 60, judul: "VPN: site-to-site · remote access" },
-    { t: 72, judul: "WLAN aman" },
-    { t: 95, judul: "Lindungi datamu" }
+    { t: 10, judul: "6 ancaman" },
+    { t: 24, judul: "Confidentiality · Integrity · Availability" },
+    { t: 36, judul: "Hardening" },
+    { t: 51, judul: "Firewall dan ACL" },
+    { t: 61, judul: "VPN: site-to-site · remote access" },
+    { t: 73, judul: "WLAN aman" },
+    { t: 96, judul: "Lindungi datamu" }
   ],
   transkrip: [
     "Kamu login ke akun di Wi-Fi gratis kafe. Tanpa sadar, ada orang di meja sebelah yang ikut membaca datamu. Kok bisa?",
@@ -346,13 +346,13 @@ export const V11: VideoMateri = {
   durasi: '2:06',
   bab: [
     { t: 0, judul: "Kok tetap jalan?" },
-    { t: 8, judul: "Mulai dari kebutuhan" },
-    { t: 22, judul: "HLD dan LLD" },
-    { t: 35, judul: "Akses · distribusi · inti" },
-    { t: 53, judul: "SNMP · Syslog · NTP" },
-    { t: 69, judul: "Troubleshooting dari bawah" },
-    { t: 87, judul: "Studi kasus: lab 30 PC" },
-    { t: 103, judul: "Desain · kelola · perbaiki" }
+    { t: 9, judul: "Mulai dari kebutuhan" },
+    { t: 23, judul: "HLD dan LLD" },
+    { t: 36, judul: "Akses · distribusi · inti" },
+    { t: 54, judul: "SNMP · Syslog · NTP" },
+    { t: 70, judul: "Troubleshooting dari bawah" },
+    { t: 88, judul: "Studi kasus: lab 30 PC" },
+    { t: 104, judul: "Desain · kelola · perbaiki" }
   ],
   transkrip: [
     "Ribuan mahasiswa memakai jaringan kampus setiap hari. Satu kabel putus, tapi internet tetap jalan. Kok bisa?",
