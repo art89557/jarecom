@@ -1,340 +1,398 @@
 {
- "level": 4,
- "judul": "OSI Layer vs TCP/IP",
- "sumber": "P-04 OSI Layer vs TCP.docx (Drive). Penjelasan lengkap disusun dari dokumen itu; analogi, contoh, dan perbedaan TCP/UDP ditambahkan tim, perlu diperiksa dosen.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Model OSI dan tujuh lapisannya",
-   "uraian": "OSI (Open Systems Interconnection) membagi komunikasi data menjadi tujuh lapisan yang berbeda fungsi tetapi saling terkait. Model ini dipakai sebagai konsep dalam pendidikan dan dokumentasi, bukan diterapkan langsung di jaringan saat ini.",
-   "poin": [
-    "Physical: transmisi sinyal lewat kabel atau radio",
-    "Data Link: frame, alamat MAC, deteksi kesalahan",
-    "Network: routing dan alamat IP",
-    "Transport: pengiriman end-to-end (TCP/UDP)",
-    "Session, Presentation, Application: sesi, format data dan enkripsi, serta antarmuka ke aplikasi"
-   ],
-   "cek": {
-    "pertanyaan": "Lapisan OSI yang menangani routing dan alamat IP adalah…",
-    "opsi": [
-     "Data Link",
-     "Network",
-     "Transport"
-    ],
-    "benar": 1,
-    "penjelasan": "Network layer bertanggung jawab atas routing dan pengalamatan IP."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Mengirim data lewat jaringan melibatkan banyak pekerjaan: menyiapkan isi pesan, memecahnya, memberi alamat, memilih jalur, sampai mengubahnya menjadi sinyal listrik atau cahaya. Model OSI membagi pekerjaan itu ke tujuh lapisan, dan setiap lapisan hanya mengurus tugasnya sendiri lalu menyerahkan hasilnya ke lapisan di bawah atau di atasnya.",
-     "Dari atas ke bawah: Application (7) berhubungan langsung dengan aplikasi pengguna seperti browser; Presentation (6) mengatur format data, enkripsi, dan kompresi; Session (5) membuka, menjaga, dan menutup sesi komunikasi; Transport (4) memastikan data sampai utuh dari ujung ke ujung (TCP/UDP); Network (3) memberi alamat IP dan memilih rute; Data Link (2) membungkus data menjadi frame dengan alamat MAC dan memeriksa kesalahan; Physical (1) mengirim deretan bit lewat kabel atau gelombang radio.",
-     "Karena tugasnya terpisah, setiap lapisan bisa diganti tanpa mengubah yang lain, misalnya kabel diganti Wi-Fi tanpa mengubah browser. Pembagian ini juga memudahkan mencari gangguan: periksa dari lapisan paling bawah ke atas."
-    ],
-    "analogi": "Seperti mengirim surat lewat kantor pos: kamu menulis isi surat (Application), memasukkannya ke amplop beralamat (Network), petugas memilah dan menaruhnya di karung (Data Link), lalu truk membawanya di jalan (Physical). Di kota tujuan, urutannya dibalik sampai surat dibaca penerima.",
-    "contoh": "Saat Wi-Fi tersambung tetapi situs tidak terbuka, teknisi mengecek bertahap: lampu dan sinyal (Physical), terhubung ke router (Data Link), dapat IP atau tidak (Network), lalu aplikasinya.",
-    "istilah": [
-     {
-      "istilah": "Lapisan (layer)",
-      "arti": "bagian tugas komunikasi dengan fungsi tertentu"
-     },
-     {
-      "istilah": "Protokol",
-      "arti": "aturan komunikasi yang dipakai di satu lapisan"
-     },
-     {
-      "istilah": "Alamat MAC",
-      "arti": "alamat fisik kartu jaringan, dipakai di Data Link"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "Model TCP/IP dan empat lapisannya",
-   "uraian": "TCP/IP dikembangkan DARPA pada akhir 1970-an dan menjadi dasar ARPANET yang berkembang menjadi Internet. Berbeda dengan OSI, TCP/IP dibuat secara praktis dan langsung dipakai.",
-   "poin": [
-    "Network Interface: komunikasi dengan perangkat keras",
-    "Internet: alamat IP dan routing",
-    "Transport: TCP atau UDP",
-    "Application: gabungan application, presentation, dan session OSI"
-   ],
-   "cek": {
-    "pertanyaan": "Berapa jumlah lapisan model TCP/IP?",
-    "opsi": [
-     "5",
-     "7",
-     "4"
-    ],
-    "benar": 2,
-    "penjelasan": "TCP/IP memiliki empat lapisan."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "TCP/IP adalah model yang benar-benar dipakai internet. Model ini dikembangkan DARPA pada akhir 1970-an untuk ARPANET, cikal bakal internet, sehingga dirancang praktis dan langsung diterapkan.",
-     "Lapisannya ada empat. Network Interface mengurus pengiriman lewat perangkat keras, seperti Ethernet atau Wi-Fi. Internet memberi alamat IP dan meneruskan paket antarjaringan (routing). Transport mengatur pengiriman dari aplikasi ke aplikasi: TCP memastikan data lengkap dan berurutan dengan cara memeriksa dan mengirim ulang yang hilang, sedangkan UDP mengirim lebih cepat tanpa pemeriksaan itu. Application berisi protokol yang dipakai aplikasi, seperti HTTP untuk web, SMTP untuk email, dan DNS untuk mencari alamat situs.",
-     "Model ini lebih sederhana dari OSI dan menjadi standar terbuka, sehingga perangkat dari pembuat mana pun bisa saling berkomunikasi."
-    ],
-    "analogi": "TCP seperti mengirim paket dengan resi dan tanda terima: lebih lambat, tetapi kamu tahu barangnya sampai. UDP seperti berteriak memanggil teman di lapangan: cepat, tetapi kalau tidak terdengar ya tidak diulang.",
-    "contoh": "Mengunduh file dan membuka web memakai TCP karena data tidak boleh hilang. Panggilan video dan game online banyak memakai UDP karena lebih baik ada sedikit gambar patah daripada suara tertunda.",
-    "istilah": [
-     {
-      "istilah": "TCP",
-      "arti": "protokol transport yang andal: data dicek dan dikirim ulang jika hilang"
-     },
-     {
-      "istilah": "UDP",
-      "arti": "protokol transport yang cepat tanpa pemeriksaan pengiriman"
-     },
-     {
-      "istilah": "DNS",
-      "arti": "layanan yang menerjemahkan nama situs menjadi alamat IP"
-     }
-    ]
-   }
-  },
-  {
-   "id": 3,
-   "judul": "Perbandingan OSI dan TCP/IP",
-   "uraian": "Kedua model sama-sama membagi komunikasi ke dalam lapisan demi interoperabilitas dan standarisasi. Bedanya, OSI punya 7 lapisan dan bersifat teoritis, sedangkan TCP/IP punya 4 lapisan dan dipakai luas.",
-   "poin": [
-    "Application, Presentation, Session (OSI) setara Application (TCP/IP)",
-    "Transport setara Transport",
-    "Network setara Internet",
-    "Data Link dan Physical setara Network Interface"
-   ],
-   "cek": {
-    "pertanyaan": "Network layer OSI setara dengan lapisan TCP/IP yang mana?",
-    "opsi": [
-     "Internet",
-     "Application",
-     "Network Interface"
-    ],
-    "benar": 0,
-    "penjelasan": "Network (OSI) dipetakan ke Internet (TCP/IP)."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "OSI dan TCP/IP sama-sama membagi komunikasi ke dalam lapisan, sama-sama punya bagian untuk aplikasi, pengiriman data, dan pengalamatan, dan tujuannya sama: semua perangkat bisa saling bekerja sama (interoperabilitas) karena memakai standar yang sama.",
-     "Bedanya, OSI punya 7 lapisan dan bersifat konseptual, sedangkan TCP/IP punya 4 lapisan dan dipakai langsung. Tiga lapisan teratas OSI (Application, Presentation, Session) digabung menjadi satu Application di TCP/IP. Transport tetap Transport. Network di OSI disebut Internet di TCP/IP. Data Link dan Physical OSI digabung menjadi Network Interface.",
-     "Karena itu, dalam praktik orang sering menyebut nomor lapisan OSI walaupun jaringannya memakai TCP/IP, misalnya switch disebut perangkat \"Layer 2\" dan router perangkat \"Layer 3\"."
-    ],
-    "analogi": "OSI seperti peta yang sangat rinci untuk belajar, TCP/IP seperti peta jalan yang dipakai sehari-hari. Wilayahnya sama, hanya pembagian dan tingkat detailnya yang berbeda.",
-    "istilah": [
-     {
-      "istilah": "Interoperabilitas",
-      "arti": "kemampuan perangkat berbeda merek untuk saling bekerja"
-     },
-     {
-      "istilah": "Layer 2",
-      "arti": "lapisan Data Link; tempat kerja switch"
-     },
-     {
-      "istilah": "Layer 3",
-      "arti": "lapisan Network; tempat kerja router"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Pemetaan protokol dan studi kasus",
-   "uraian": "Protokol dapat dipetakan ke lapisannya. Saat mengakses website, data dikemas berlapis dari atas ke bawah.",
-   "poin": [
-    "HTTP dan FTP di Application",
-    "SSL/TLS di Presentation (OSI)",
-    "TCP dan UDP di Transport, IP di Network",
-    "Ethernet di Data Link dan Physical",
-    "Akses web: HTTP, dibungkus TCP, lalu header IP, lalu Ethernet atau Wi-Fi"
-   ],
-   "cek": {
-    "pertanyaan": "Pada akses website, HTTP dikemas dalam protokol…",
-    "opsi": [
-     "Ethernet",
-     "TCP",
-     "SSL"
-    ],
-    "benar": 1,
-    "penjelasan": "HTTP dikemas dalam TCP, lalu dibungkus header IP."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Setiap protokol bekerja di lapisan tertentu: HTTP dan FTP di Application, SSL/TLS (penyandian koneksi https) di Presentation, TCP dan UDP di Transport, IP di Network, dan Ethernet di Data Link serta Physical.",
-     "Saat kamu membuka sebuah situs, data dibungkus berlapis dari atas ke bawah. Browser membuat permintaan HTTP (data). Transport menambahkan header TCP berisi nomor port, sehingga menjadi segment. Network menambahkan header IP berisi alamat asal dan tujuan, sehingga menjadi packet. Data Link menambahkan header Ethernet atau Wi-Fi berisi alamat MAC, sehingga menjadi frame. Physical mengirim frame sebagai bit.",
-     "Proses membungkus ini disebut enkapsulasi. Di komputer penerima urutannya dibalik (dekapsulasi): setiap lapisan membuka bungkusnya sendiri lalu menyerahkan isinya ke lapisan di atasnya."
-    ],
-    "analogi": "Seperti mengirim kado: kado dibungkus kertas (TCP), dimasukkan ke kardus beralamat (IP), lalu kardus dimasukkan ke karung kurir (Ethernet). Penerima membuka karung, kardus, lalu kertas kadonya.",
-    "contoh": "Alamat yang diawali https menandakan ada SSL/TLS: isi komunikasi disandikan sehingga tidak bisa dibaca pihak lain di jalan.",
-    "istilah": [
-     {
-      "istilah": "Enkapsulasi",
-      "arti": "membungkus data dengan header di setiap lapisan saat dikirim"
-     },
-     {
-      "istilah": "Header",
-      "arti": "informasi tambahan di depan data, misalnya alamat"
-     },
-     {
-      "istilah": "Segment, packet, frame",
-      "arti": "nama data di lapisan Transport, Network, dan Data Link"
-     }
-    ]
-   }
-  },
-  {
-   "id": 5,
-   "judul": "Firewall dan tren modern",
-   "uraian": "Firewall bekerja di beberapa lapisan. Tren modern seperti NFV, SDN, dan application-aware networking mengaburkan batas lapisan tradisional.",
-   "poin": [
-    "Transport: memblokir port TCP",
-    "Application: memfilter URL",
-    "Network: memblokir alamat IP tertentu",
-    "SDN memisahkan control plane dan data plane"
-   ],
-   "cek": {
-    "pertanyaan": "Firewall yang memblokir alamat IP tertentu bekerja di lapisan…",
-    "opsi": [
-     "Application",
-     "Physical",
-     "Network"
-    ],
-    "benar": 2,
-    "penjelasan": "Pemblokiran IP dilakukan di Network layer."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Firewall adalah penyaring lalu lintas jaringan, dan cara menyaringnya bergantung pada lapisan tempat ia bekerja. Di lapisan Network, firewall bisa memblokir alamat IP tertentu. Di lapisan Transport, firewall bisa memblokir nomor port, misalnya menutup port yang tidak dipakai. Di lapisan Application, firewall bisa memfilter alamat situs (URL) atau isi tertentu.",
-     "Teknologi modern membuat batas antarlapisan makin kabur. NFV menjalankan fungsi seperti router, firewall, dan load balancer sebagai perangkat lunak. SDN memisahkan control plane dan data plane sehingga jaringan dikelola terpusat. Application-aware networking membuat jaringan mengenali jenis aplikasi, misalnya memprioritaskan Zoom atau Netflix.",
-     "Meski begitu, OSI dan TCP/IP tetap menjadi dasar untuk memahami, membangun, dan mengamankan jaringan, termasuk di era cloud dan IoT."
-    ],
-    "analogi": "Firewall seperti satpam berlapis di gedung: satpam gerbang memeriksa asal tamu (IP), satpam lobi memeriksa pintu mana yang boleh dimasuki (port), dan petugas ruangan memeriksa keperluannya (aplikasi).",
-    "contoh": "Jaringan kampus sering memblokir situs tertentu (filter URL di Application) dan hanya membuka port yang diperlukan, misalnya 443 untuk https.",
-    "istilah": [
-     {
-      "istilah": "Firewall",
-      "arti": "penyaring lalu lintas jaringan"
-     },
-     {
-      "istilah": "Port",
-      "arti": "nomor pintu layanan di satu perangkat, misalnya 443 untuk https"
-     },
-     {
-      "istilah": "Load balancer",
-      "arti": "pembagi beban ke beberapa server"
-     }
-    ]
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "OSI singkatan dari…",
-   "opsi": [
-    "Online System Internet",
-    "Optical Signal Interface",
-    "Open Systems Interconnection",
-    "Open Service Interface"
-   ],
-   "benar": 2,
-   "penjelasan": "OSI adalah Open Systems Interconnection."
-  },
-  {
-   "pertanyaan": "Berapa lapisan pada model OSI?",
-   "opsi": [
-    "7",
-    "4",
-    "5",
-    "6"
-   ],
-   "benar": 0,
-   "penjelasan": "OSI memiliki tujuh lapisan."
-  },
-  {
-   "pertanyaan": "Lapisan OSI yang mengatur frame dan alamat MAC adalah…",
-   "opsi": [
-    "Physical",
-    "Network",
-    "Transport",
-    "Data Link"
-   ],
-   "benar": 3,
-   "penjelasan": "Data Link menangani frame, MAC, dan deteksi kesalahan."
-  },
-  {
-   "pertanyaan": "TCP dan UDP berada di lapisan…",
-   "opsi": [
-    "Network",
-    "Transport",
-    "Session",
-    "Application"
-   ],
-   "benar": 1,
-   "penjelasan": "Keduanya protokol Transport."
-  },
-  {
-   "pertanyaan": "Lapisan Application TCP/IP menggabungkan fungsi…",
-   "opsi": [
-    "Application, Presentation, Session",
-    "Physical, Data Link, Network",
-    "Transport dan Network",
-    "Hanya Application"
-   ],
-   "benar": 0,
-   "penjelasan": "Application TCP/IP = Application + Presentation + Session OSI."
-  },
-  {
-   "pertanyaan": "Siapa yang mengembangkan model TCP/IP?",
-   "opsi": [
-    "ISO",
-    "Cisco",
-    "DARPA",
-    "IEEE"
-   ],
-   "benar": 2,
-   "penjelasan": "TCP/IP dikembangkan DARPA pada akhir 1970-an."
-  },
-  {
-   "pertanyaan": "Perbedaan utama OSI dan TCP/IP adalah…",
-   "opsi": [
-    "OSI 4 lapisan, TCP/IP 7 lapisan",
-    "OSI teoritis 7 lapisan, TCP/IP praktis 4 lapisan",
-    "Keduanya sama persis",
-    "TCP/IP tidak punya lapisan transport"
-   ],
-   "benar": 1,
-   "penjelasan": "OSI bersifat teoritis dengan 7 lapisan, TCP/IP praktis dengan 4."
-  },
-  {
-   "pertanyaan": "Ethernet berada di lapisan…",
-   "opsi": [
-    "Application",
-    "Transport",
-    "Session",
-    "Data Link dan Physical"
-   ],
-   "benar": 3,
-   "penjelasan": "Ethernet berada di Data Link/Physical (Network Interface)."
-  },
-  {
-   "pertanyaan": "SSL/TLS dipetakan ke lapisan OSI…",
-   "opsi": [
-    "Presentation",
-    "Network",
-    "Physical",
-    "Transport"
-   ],
-   "benar": 0,
-   "penjelasan": "SSL/TLS termasuk Presentation (6)."
-  },
-  {
-   "pertanyaan": "Mempelajari OSI membantu troubleshooting karena…",
-   "opsi": [
-    "Semua jaringan memakai OSI persis",
-    "OSI mempercepat kabel",
-    "Masalah bisa dicari per lapisan",
-    "OSI menggantikan TCP/IP"
-   ],
-   "benar": 2,
-   "penjelasan": "Pendekatan per lapisan mempermudah pencarian sumber masalah."
-  }
- ]
+  "level": 4,
+  "judul": "Ethernet, MAC Address, dan Switch",
+  "sumber": "RPS Computer Networks UPJ 2025 (acuan Cisco CCNAv7 Introduction to Networks, minggu 4–5: Data Link Layer dan Ethernet Switching). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Fungsi lapisan Data Link",
+      "uraian": "Lapisan Data Link (lapisan 2) membungkus paket dari lapisan Network menjadi frame, lalu mengantarnya ke perangkat berikutnya di jaringan lokal yang sama.",
+      "poin": [
+        "Frame = header (MAC address) + paket + trailer (FCS)",
+        "Memakai MAC address, bukan IP address",
+        "Dua sub-lapisan: LLC (ke lapisan Network) dan MAC (ke media)"
+      ],
+      "cek": {
+        "pertanyaan": "Satuan data di lapisan Data Link disebut…",
+        "opsi": [
+          "Packet",
+          "Frame",
+          "Segment"
+        ],
+        "benar": 1,
+        "penjelasan": "Di lapisan 2 data dibungkus menjadi frame. Packet ada di lapisan 3, segment di lapisan 4."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Lapisan Network (lapisan 3) menentukan tujuan akhir paket, misalnya server di kota lain. Tetapi paket tidak bisa melompat langsung ke sana. Ia harus diantar dari perangkat ke perangkat, satu sambungan demi satu sambungan. Mengantar di setiap sambungan itulah tugas lapisan Data Link.",
+          "Lapisan ini membungkus paket menjadi frame. Header frame berisi alamat fisik (MAC) pengirim dan tujuan di jaringan lokal itu, dan trailer-nya berisi FCS, kode untuk memeriksa apakah frame rusak di jalan. Frame yang rusak langsung dibuang; pengiriman ulang diurus lapisan di atasnya.",
+          "Data Link punya dua sub-lapisan. LLC (Logical Link Control, IEEE 802.2) menjadi penghubung ke lapisan Network dan mencatat jenis protokol yang dibawa. MAC (Media Access Control) mengatur cara frame masuk ke media, misalnya kabel Ethernet (IEEE 802.3) atau Wi-Fi (IEEE 802.11).",
+          "Setiap kali paket melewati router, frame lama dibuka dan diganti frame baru untuk sambungan berikutnya. Jadi alamat MAC berganti di setiap lompatan, sedangkan IP tujuan tetap sama sampai akhir."
+        ],
+        "analogi": "Lapisan Network seperti alamat lengkap di surat yang tidak berubah dari Jakarta sampai Medan. Lapisan Data Link seperti kurir lokal di tiap kota: setiap kota punya kurir sendiri yang hanya tahu jalan di kotanya, lalu menyerahkan surat ke kurir kota berikutnya.",
+        "contoh": "Saat laptop di lab mengirim data ke internet, frame pertama ditujukan ke MAC router lab. Router membuang frame itu, membaca IP tujuan, lalu membungkus paket yang sama dengan frame baru untuk sambungan ke penyedia internet.",
+        "istilah": [
+          {
+            "istilah": "Frame",
+            "arti": "satuan data di lapisan Data Link"
+          },
+          {
+            "istilah": "FCS",
+            "arti": "Frame Check Sequence, kode pemeriksa kerusakan frame"
+          },
+          {
+            "istilah": "LLC dan MAC",
+            "arti": "dua sub-lapisan Data Link"
+          }
+        ]
+      },
+      "gambar": "datalink"
+    },
+    {
+      "id": 2,
+      "judul": "MAC address",
+      "uraian": "MAC address adalah alamat fisik 48 bit pada kartu jaringan (NIC), ditulis 12 digit heksadesimal seperti 00:1A:2B:3C:4D:5E.",
+      "poin": [
+        "6 digit pertama OUI (kode pabrik), 6 digit sisanya nomor seri",
+        "Bisa ditulis 00:1A:2B:…, 00-1A-2B-…, atau 001A.2B3C.4D5E",
+        "FF:FF:FF:FF:FF:FF adalah broadcast, untuk semua perangkat di LAN"
+      ],
+      "cek": {
+        "pertanyaan": "Berapa panjang sebuah MAC address?",
+        "opsi": [
+          "48 bit",
+          "32 bit",
+          "128 bit"
+        ],
+        "benar": 0,
+        "penjelasan": "MAC address 48 bit. Yang 32 bit adalah IPv4, dan yang 128 bit adalah IPv6."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Setiap kartu jaringan, baik kabel maupun Wi-Fi, diberi MAC address oleh pabriknya. Alamat ini tersimpan di perangkat kerasnya, sehingga sering disebut burned-in address. Sistem operasi tetap bisa memakai MAC lain lewat software, dan HP modern sengaja memakai MAC acak di setiap Wi-Fi demi privasi.",
+          "Panjangnya 48 bit. Karena 48 bit terlalu panjang ditulis dalam biner, MAC ditulis dalam heksadesimal: setiap 4 bit menjadi satu digit 0 sampai 9 atau A sampai F, sehingga totalnya 12 digit. Penulisannya bisa memakai titik dua, tanda hubung, atau titik setiap empat digit (gaya Cisco).",
+          "Enam digit pertama adalah OUI (Organizationally Unique Identifier) yang dibagikan IEEE kepada pabrik. Enam digit sisanya diatur pabrik itu sendiri, sehingga dua kartu jaringan tidak memakai MAC yang sama.",
+          "MAC hanya berlaku di dalam satu jaringan lokal. Untuk menjangkau jaringan lain dipakai IP address, yang dibahas di Level 5."
+        ],
+        "analogi": "MAC address seperti nomor rangka kendaraan: dipasang pabrik dan tidak ada yang sama. IP address seperti pelat nomor: bisa berganti saat kendaraan pindah daerah.",
+        "contoh": "Ketik ipconfig /all di Command Prompt Windows. Baris Physical Address, misalnya 3C-52-82-1A-7F-09, adalah MAC address kartu jaringanmu.",
+        "istilah": [
+          {
+            "istilah": "NIC",
+            "arti": "Network Interface Card, kartu jaringan"
+          },
+          {
+            "istilah": "OUI",
+            "arti": "24 bit pertama MAC, kode pabrik dari IEEE"
+          },
+          {
+            "istilah": "Heksadesimal",
+            "arti": "bilangan basis 16, digit 0 sampai 9 dan A sampai F"
+          }
+        ]
+      },
+      "gambar": "macaddr"
+    },
+    {
+      "id": 3,
+      "judul": "Isi frame Ethernet",
+      "uraian": "Frame Ethernet terdiri dari MAC tujuan, MAC pengirim, tipe, data, dan FCS, dengan panjang total 64 sampai 1518 byte.",
+      "poin": [
+        "Tipe (EtherType) menandai isi data, misalnya 0x0800 untuk IPv4",
+        "Data kurang dari 46 byte ditambah isian (padding)",
+        "FCS memeriksa kerusakan; frame rusak atau salah ukuran dibuang"
+      ],
+      "cek": {
+        "pertanyaan": "Bagian frame Ethernet yang dipakai untuk memeriksa apakah frame rusak adalah…",
+        "opsi": [
+          "EtherType",
+          "MAC pengirim",
+          "FCS"
+        ],
+        "benar": 2,
+        "penjelasan": "FCS berisi nilai CRC. Penerima menghitung ulang nilai itu; kalau berbeda, frame dianggap rusak dan dibuang."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Sebelum frame dikirim, kartu jaringan menambahkan preamble dan SFD (8 byte) untuk menyelaraskan waktu penerima. Bagian ini milik lapisan fisik dan tidak dihitung sebagai panjang frame.",
+          "Frame dimulai dengan MAC tujuan, lalu MAC pengirim, masing-masing 6 byte. MAC tujuan diletakkan paling depan agar switch bisa segera tahu ke mana frame harus dikirim.",
+          "Berikutnya EtherType (2 byte), yang memberi tahu isi data: 0x0800 berarti IPv4, 0x86DD berarti IPv6, dan 0x0806 berarti ARP. Setelah itu data sepanjang 46 sampai 1500 byte. Kalau data kurang dari 46 byte, ditambah isian kosong (padding) supaya frame tidak terlalu pendek.",
+          "Frame ditutup dengan FCS (4 byte). Pengirim menghitung nilai CRC dari isi frame; penerima menghitung ulang. Kalau hasilnya berbeda, frame rusak dan dibuang. Total frame 64 sampai 1518 byte; frame di bawah 64 byte disebut runt, di atas 1518 byte disebut giant."
+        ],
+        "analogi": "Frame seperti paket kiriman: label penerima di paling atas, lalu label pengirim, keterangan isi paket, barangnya, dan segel di akhir. Kalau segelnya rusak, paket ditolak.",
+        "contoh": "Saat kamu membuka web lewat kabel LAN, frame yang keluar dari laptop berisi MAC router sebagai tujuan, MAC laptop sebagai pengirim, EtherType 0x0800 (IPv4), paket IP berisi permintaan web, lalu FCS.",
+        "istilah": [
+          {
+            "istilah": "EtherType",
+            "arti": "kode jenis data di dalam frame"
+          },
+          {
+            "istilah": "CRC",
+            "arti": "Cyclic Redundancy Check, cara menghitung FCS"
+          },
+          {
+            "istilah": "Runt dan giant",
+            "arti": "frame terlalu pendek (< 64 byte) dan terlalu panjang (> 1518 byte)"
+          }
+        ]
+      },
+      "gambar": "frameeth"
+    },
+    {
+      "id": 4,
+      "judul": "Cara switch belajar",
+      "uraian": "Switch belajar dengan mencatat MAC pengirim dan port asalnya di tabel MAC, lalu memakai tabel itu untuk meneruskan frame.",
+      "poin": [
+        "Forward: tujuan sudah tercatat, kirim ke satu port saja",
+        "Filter: tujuan ada di port asal, frame tidak diteruskan",
+        "Flood: tujuan belum tercatat atau broadcast, kirim ke semua port kecuali port asal"
+      ],
+      "cek": {
+        "pertanyaan": "Jika switch belum tahu di port mana MAC tujuan sebuah frame berada, switch akan…",
+        "opsi": [
+          "Membuang frame itu",
+          "Mengirimnya ke semua port kecuali port asal",
+          "Mengembalikannya ke pengirim"
+        ],
+        "benar": 1,
+        "penjelasan": "Ini disebut flooding. Saat perangkat tujuan membalas, switch mencatat MAC-nya dan berikutnya cukup mengirim ke satu port."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat dinyalakan, tabel MAC switch masih kosong. Setiap ada frame masuk, switch membaca MAC pengirim dan mencatatnya bersama nomor port asal. Inilah cara switch belajar, tanpa perlu diatur manual.",
+          "Lalu switch membaca MAC tujuan. Kalau MAC itu sudah ada di tabel, frame dikirim hanya ke port yang tercatat (forward). Kalau port tujuan sama dengan port asal, frame tidak perlu dikirim ke mana-mana (filter).",
+          "Kalau MAC tujuan belum ada di tabel, atau tujuannya broadcast FF:FF:FF:FF:FF:FF, switch mengirim frame ke semua port kecuali port asal (flood). Begitu tujuan membalas, MAC-nya ikut tercatat.",
+          "Catatan di tabel tidak abadi. Kalau sebuah MAC tidak terlihat lagi dalam waktu tertentu (di switch Cisco bawaannya 300 detik), catatannya dihapus. Karena itu laptop yang dipindah ke port lain tetap bisa ditemukan."
+        ],
+        "analogi": "Switch seperti satpam baru di kompleks perumahan. Awalnya ia tidak tahu siapa tinggal di mana, jadi paket diteriakkan ke semua rumah. Setiap ada warga yang mengirim paket, satpam mencatat nama dan nomor rumahnya, dan lama-lama paket bisa langsung diantar ke rumah yang tepat.",
+        "contoh": "Di switch Cisco, perintah show mac address-table menampilkan isi tabel MAC: VLAN, MAC address, jenis (dynamic), dan port, misalnya Fa0/1.",
+        "istilah": [
+          {
+            "istilah": "Tabel MAC",
+            "arti": "catatan MAC address dan port; disebut juga tabel CAM"
+          },
+          {
+            "istilah": "Flooding",
+            "arti": "mengirim frame ke semua port kecuali port asal"
+          },
+          {
+            "istilah": "Aging time",
+            "arti": "lama catatan bertahan di tabel MAC"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Switch dengan tabel MAC kosong punya PC A (MAC AA) di port 1, PC B (MAC BB) di port 2, dan PC C (MAC CC) di port 3. PC A mengirim frame ke PC B, lalu PC B membalas. Apa yang dilakukan switch?",
+        "langkah": [
+          "Frame A ke B masuk di port 1: switch mencatat AA ada di port 1.",
+          "MAC tujuan BB belum ada di tabel, jadi frame di-flood ke port 2 dan 3. PC C menerima tetapi membuangnya karena bukan untuknya.",
+          "Balasan B ke A masuk di port 2: switch mencatat BB ada di port 2.",
+          "MAC tujuan AA sudah tercatat di port 1, jadi balasan hanya dikirim ke port 1 (forward)."
+        ],
+        "jawaban": "Frame pertama di-flood, balasannya di-forward ke port 1. Tabel MAC kini berisi AA di port 1 dan BB di port 2."
+      },
+      "gambar": "tabelmac"
+    },
+    {
+      "id": 5,
+      "judul": "Metode penerusan frame",
+      "uraian": "Switch bisa menunggu sebagian atau seluruh frame sebelum meneruskannya; makin lama menunggu, makin banyak frame rusak yang tersaring.",
+      "poin": [
+        "Store-and-forward: terima utuh dan periksa FCS dulu (bawaan switch Cisco)",
+        "Cut-through: teruskan begitu MAC tujuan terbaca, paling cepat",
+        "Fragment-free: tunggu 64 byte pertama, jalan tengah keduanya"
+      ],
+      "cek": {
+        "pertanyaan": "Metode penerusan yang memeriksa FCS sebelum meneruskan frame adalah…",
+        "opsi": [
+          "Store-and-forward",
+          "Cut-through",
+          "Flooding"
+        ],
+        "benar": 0,
+        "penjelasan": "Store-and-forward menunggu frame lengkap dan memeriksa FCS, sehingga frame rusak tidak ikut diteruskan."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada store-and-forward, switch menyimpan seluruh frame di memorinya, menghitung ulang FCS, lalu meneruskannya hanya kalau frame utuh. Jedanya sedikit lebih lama, tetapi frame rusak tidak menyebar ke jaringan. Metode ini juga dibutuhkan kalau port masuk dan keluar berbeda kecepatan, misalnya 1 Gbps ke 100 Mbps, dan untuk mengatur prioritas lalu lintas (QoS).",
+          "Pada cut-through, switch mulai meneruskan frame begitu 6 byte MAC tujuan terbaca, tanpa menunggu sisanya. Jedanya sangat kecil, cocok untuk jaringan yang butuh respons cepat, tetapi frame rusak tetap terkirim dan baru dibuang oleh penerima.",
+          "Fragment-free adalah jalan tengah: switch menunggu 64 byte pertama. Kerusakan akibat tabrakan biasanya terjadi di 64 byte pertama, sehingga cara ini menyaring sebagian besar frame rusak dengan jeda yang tetap kecil."
+        ],
+        "analogi": "Store-and-forward seperti petugas yang membuka dan mengecek seluruh isi kardus sebelum dikirim. Cut-through seperti petugas yang hanya membaca alamat di label lalu langsung meneruskan kardusnya.",
+        "contoh": "Switch Cisco Catalyst di lab kampus memakai store-and-forward secara bawaan. Switch di pusat data yang butuh jeda sangat kecil sering memakai cut-through.",
+        "istilah": [
+          {
+            "istilah": "Latency",
+            "arti": "jeda waktu sampai data diteruskan"
+          },
+          {
+            "istilah": "Fragment-free",
+            "arti": "cut-through yang menunggu 64 byte pertama"
+          },
+          {
+            "istilah": "QoS",
+            "arti": "Quality of Service, pengaturan prioritas lalu lintas"
+          }
+        ]
+      },
+      "gambar": "metodefwd"
+    },
+    {
+      "id": 6,
+      "judul": "Unicast, broadcast, dan multicast",
+      "uraian": "Frame bisa dikirim ke satu perangkat (unicast), ke semua perangkat (broadcast), atau ke sekelompok perangkat (multicast).",
+      "poin": [
+        "Broadcast memakai MAC tujuan FF:FF:FF:FF:FF:FF",
+        "Multicast IPv4 memakai MAC berawalan 01:00:5E",
+        "Router tidak meneruskan broadcast, jadi router memisahkan broadcast domain"
+      ],
+      "cek": {
+        "pertanyaan": "Frame dengan MAC tujuan FF:FF:FF:FF:FF:FF adalah frame…",
+        "opsi": [
+          "Unicast",
+          "Multicast",
+          "Broadcast"
+        ],
+        "benar": 2,
+        "penjelasan": "FF:FF:FF:FF:FF:FF adalah alamat broadcast: frame itu diterima semua perangkat di jaringan lokal."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Unicast adalah komunikasi paling umum: satu frame untuk satu perangkat, misalnya laptop meminta halaman web lewat router. Hanya kartu jaringan dengan MAC tujuan yang sama yang memproses frame itu.",
+          "Broadcast dikirim ke semua perangkat dengan MAC tujuan FF:FF:FF:FF:FF:FF. Dipakai saat pengirim belum tahu siapa tujuannya, misalnya ARP yang bertanya siapa pemilik sebuah IP, atau perangkat yang mencari server DHCP. Switch meneruskan broadcast ke semua port, tetapi router menghentikannya, sehingga router memisahkan broadcast domain.",
+          "Multicast dikirim ke sekelompok perangkat yang mendaftar, misalnya siaran video ke beberapa komputer sekaligus. MAC multicast IPv4 selalu diawali 01:00:5E, dan untuk IPv6 diawali 33:33.",
+          "Terlalu banyak broadcast membuat semua perangkat sibuk memproses frame yang bukan untuknya. Karena itu jaringan besar dipecah menjadi beberapa broadcast domain lewat router atau VLAN."
+        ],
+        "analogi": "Unicast seperti pesan pribadi, broadcast seperti pengumuman lewat pengeras suara ke seluruh gedung, dan multicast seperti pesan di grup WhatsApp: hanya anggota grup yang menerima.",
+        "contoh": "Saat HP baru tersambung ke Wi-Fi kampus, ia mengirim broadcast DHCP Discover untuk mencari server DHCP. Setelah mendapat alamat, komunikasi berikutnya ke internet memakai unicast.",
+        "istilah": [
+          {
+            "istilah": "Broadcast domain",
+            "arti": "kumpulan perangkat yang menerima broadcast yang sama"
+          },
+          {
+            "istilah": "Multicast",
+            "arti": "satu pengirim ke sekelompok penerima"
+          },
+          {
+            "istilah": "VLAN",
+            "arti": "LAN virtual untuk memecah broadcast domain di satu switch"
+          }
+        ]
+      },
+      "gambar": "castmode"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Lapisan Data Link berada di lapisan ke berapa pada model OSI?",
+      "opsi": [
+        "Lapisan 1",
+        "Lapisan 2",
+        "Lapisan 3",
+        "Lapisan 4"
+      ],
+      "benar": 1,
+      "penjelasan": "Data Link adalah lapisan 2, di atas Physical (lapisan 1) dan di bawah Network (lapisan 3)."
+    },
+    {
+      "pertanyaan": "Sub-lapisan Data Link yang mengatur akses frame ke media adalah…",
+      "opsi": [
+        "LLC",
+        "TCP",
+        "IP",
+        "MAC"
+      ],
+      "benar": 3,
+      "penjelasan": "Sub-lapisan MAC (Media Access Control) mengatur cara frame masuk ke media. LLC menjadi penghubung ke lapisan Network."
+    },
+    {
+      "pertanyaan": "MAC address ditulis dengan 12 digit dalam sistem bilangan…",
+      "opsi": [
+        "Heksadesimal",
+        "Biner",
+        "Oktal",
+        "Desimal"
+      ],
+      "benar": 0,
+      "penjelasan": "48 bit dibagi per 4 bit menjadi 12 digit heksadesimal (0 sampai 9 dan A sampai F)."
+    },
+    {
+      "pertanyaan": "Pada MAC address 00:1A:2B:3C:4D:5E, bagian 00:1A:2B menunjukkan…",
+      "opsi": [
+        "Nomor port switch",
+        "Alamat jaringan",
+        "Kode pabrik (OUI)",
+        "Nomor VLAN"
+      ],
+      "benar": 2,
+      "penjelasan": "24 bit pertama adalah OUI, kode yang diberikan IEEE kepada pabrik kartu jaringan."
+    },
+    {
+      "pertanyaan": "Urutan bagian frame Ethernet yang benar adalah…",
+      "opsi": [
+        "MAC pengirim, MAC tujuan, data, tipe, FCS",
+        "MAC tujuan, MAC pengirim, tipe, data, FCS",
+        "FCS, tipe, MAC tujuan, MAC pengirim, data",
+        "Data, MAC tujuan, MAC pengirim, FCS, tipe"
+      ],
+      "benar": 1,
+      "penjelasan": "MAC tujuan diletakkan paling depan supaya switch bisa segera menentukan port tujuan; FCS selalu di akhir."
+    },
+    {
+      "pertanyaan": "Ukuran minimal sebuah frame Ethernet adalah…",
+      "opsi": [
+        "64 byte",
+        "46 byte",
+        "1500 byte",
+        "1518 byte"
+      ],
+      "benar": 0,
+      "penjelasan": "Frame Ethernet minimal 64 byte dan maksimal 1518 byte. Angka 46 dan 1500 adalah batas bagian data."
+    },
+    {
+      "pertanyaan": "Switch mengisi tabel MAC dengan membaca…",
+      "opsi": [
+        "MAC tujuan setiap frame",
+        "IP tujuan setiap paket",
+        "Nomor port TCP",
+        "MAC pengirim setiap frame"
+      ],
+      "benar": 3,
+      "penjelasan": "Switch mencatat MAC pengirim beserta port asalnya. MAC tujuan dipakai untuk memutuskan ke mana frame dikirim."
+    },
+    {
+      "pertanyaan": "Switch menerima frame di port 3 dengan MAC tujuan yang tercatat di port 3 juga. Switch akan…",
+      "opsi": [
+        "Mem-flood frame ke semua port",
+        "Mengirimnya ke router",
+        "Membuang frame itu (filter)",
+        "Mengirim balik ke pengirim"
+      ],
+      "benar": 2,
+      "penjelasan": "Tujuan berada di sisi yang sama dengan pengirim, jadi frame tidak perlu diteruskan ke port lain dan dibuang (filter)."
+    },
+    {
+      "pertanyaan": "Kelebihan metode cut-through dibanding store-and-forward adalah…",
+      "opsi": [
+        "Jeda penerusan lebih kecil",
+        "Frame rusak selalu dibuang",
+        "Bisa menghubungkan port beda kecepatan",
+        "Memeriksa FCS lebih teliti"
+      ],
+      "benar": 0,
+      "penjelasan": "Cut-through meneruskan frame begitu MAC tujuan terbaca, jadi lebih cepat. Kekurangannya, frame rusak ikut terkirim."
+    },
+    {
+      "pertanyaan": "Perangkat yang memisahkan broadcast domain adalah…",
+      "opsi": [
+        "Hub",
+        "Switch",
+        "Router",
+        "Kabel UTP"
+      ],
+      "benar": 2,
+      "penjelasan": "Switch meneruskan broadcast ke semua port, sedangkan router tidak meneruskan broadcast, sehingga setiap antarmuka router menjadi broadcast domain sendiri."
+    }
+  ]
 }

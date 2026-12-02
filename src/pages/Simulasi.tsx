@@ -17,11 +17,11 @@ const still = () => reduceOn() || !!window.matchMedia?.('(prefers-reduced-motion
 
 /** Daftar simulasi, urut sesuai level materi. */
 const SIMS: { slug: string; title: string; level: string; desc: string }[] = [
-  { slug: 'ip-biner', title: 'IP Address dan Bilangan Biner', level: 'Level 2', desc: 'Klik bit 0/1 dan lihat oktet, kelas IP, serta IP privat atau publik.' },
-  { slug: 'perangkat', title: 'Hub vs Switch vs Router', level: 'Level 3 dan 4', desc: 'Kirim paket dan bandingkan siapa yang menerima di tiap perangkat.' },
-  { slug: 'osi', title: 'OSI vs TCP/IP', level: 'Level 4', desc: 'Petakan 7 layer OSI ke 4 layer TCP/IP, lalu ikuti enkapsulasi data.' },
-  { slug: 'kabel', title: 'Kabel Straight vs Cross-Over', level: 'Level 5', desc: 'Lihat susunan warna T568A/T568B dan ke mana tiap pin tersambung.' },
-  { slug: 'subnet', title: 'Kalkulator Subnet', level: 'Level 6 dan 7', desc: 'Geser prefix /8 sampai /30 dan lihat network, broadcast, dan jumlah host.' }
+  { slug: 'ip-biner', title: 'IP Address dan Bilangan Biner', level: 'Level 5', desc: 'Klik bit 0/1 dan lihat oktet, kelas IP, serta IP privat atau publik.' },
+  { slug: 'perangkat', title: 'Hub vs Switch vs Router', level: 'Level 4 dan 8', desc: 'Kirim paket dan bandingkan siapa yang menerima di tiap perangkat.' },
+  { slug: 'osi', title: 'OSI vs TCP/IP', level: 'Level 3', desc: 'Petakan 7 layer OSI ke 4 layer TCP/IP, lalu ikuti enkapsulasi data.' },
+  { slug: 'kabel', title: 'Kabel Straight vs Cross-Over', level: 'Level 2', desc: 'Lihat susunan warna T568A/T568B dan ke mana tiap pin tersambung.' },
+  { slug: 'subnet', title: 'Kalkulator Subnet', level: 'Level 6', desc: 'Geser prefix /8 sampai /30 dan lihat network, broadcast, dan jumlah host.' }
 ]
 
 // Warna latar gambar sampul tiap simulasi.
@@ -45,7 +45,7 @@ export function SimList() {
       <LabTabs />
       <h1 className="sr-only">Simulasi: gambar interaktif untuk membandingkan konsep jaringan</h1>
       <div className="flex items-center gap-4 rounded-[20px] bg-pass-soft px-4 py-3 md:px-5">
-        <Netty pose="berpikir" size={84} say="Bingung bedanya straight dan cross? Coba simulasi kabel dulu." lines={['Semua simulasi bisa diutak-atik, tidak ada yang rusak.', 'Kalkulator Subnet cocok untuk Level 6 dan 7.', 'Klik bit-nya, angka desimalnya ikut berubah.']} />
+        <Netty pose="berpikir" size={84} say="Bingung bedanya straight dan cross? Coba simulasi kabel dulu." lines={['Semua simulasi bisa diutak-atik, tidak ada yang rusak.', 'Kalkulator Subnet cocok untuk Level 6.', 'Klik bit-nya, angka desimalnya ikut berubah.']} />
       </div>
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {SIMS.map((s) => (

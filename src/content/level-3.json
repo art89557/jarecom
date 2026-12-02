@@ -1,354 +1,327 @@
 {
- "level": 3,
- "judul": "Topologi Jaringan",
- "sumber": "P-03 TOPOLOGI JARINGAN.pptx (Drive). Isi slide berupa gambar dan sudah dibaca (pengertian jaringan, klasifikasi, topologi bus, star, ring, mesh, tree beserta kelebihan dan kekurangannya). Topologi nirkabel, hybrid, analogi, dan contoh dilengkapi tim, perlu diperiksa dosen.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Topologi bus dan ring",
-   "uraian": "Pada topologi bus, semua perangkat terhubung ke satu kabel utama (backbone). Pada topologi ring, setiap perangkat terhubung ke dua perangkat di sebelahnya sehingga membentuk lingkaran.",
-   "poin": [
-    "Bus: murah dan sederhana, tapi satu kabel utama menjadi titik lemah",
-    "Ring: data berputar satu arah, putusnya satu titik bisa mengganggu seluruh jaringan"
-   ],
-   "cek": {
-    "pertanyaan": "Pada topologi bus, perangkat terhubung ke…",
-    "opsi": [
-     "Satu kabel utama",
-     "Switch pusat",
-     "Semua perangkat lain"
-    ],
-    "benar": 0,
-    "penjelasan": "Semua perangkat berbagi satu kabel backbone."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Pada topologi bus, semua komputer menempel ke satu kabel panjang (backbone) yang kedua ujungnya ditutup terminator agar sinyal tidak memantul. Data dari satu komputer menyebar di sepanjang kabel dan sampai ke semua komputer, tetapi hanya komputer tujuan yang mengambilnya. Karena kabelnya dipakai bersama, dua komputer yang mengirim bersamaan bisa bertabrakan (collision); makin banyak komputer, makin lambat. Jika kabel utama putus, seluruh jaringan berhenti dan gangguannya sulit dilacak.",
-     "Pada topologi ring, setiap komputer tersambung ke dua tetangganya sehingga membentuk lingkaran. Data berjalan berurutan dari satu komputer ke komputer berikutnya, dan setiap komputer berfungsi sebagai repeater yang memperkuat sinyal sebelum meneruskannya. Hak mengirim diatur dengan token yang beredar bergiliran, sehingga tabrakan dapat dihindari. Kelemahannya, satu komputer yang gagal bisa memutus lingkaran, dan menambah atau mengurangi komputer mengganggu jaringan."
-    ],
-    "analogi": "Bus seperti satu lorong tempat semua orang berbicara: semua mendengar, dan kalau dua orang bicara bersamaan jadi kacau. Ring seperti lari estafet: hanya pemegang tongkat (token) yang boleh mengirim, lalu tongkat diteruskan ke sebelahnya.",
-    "contoh": "Topologi bus dipakai pada jaringan kabel koaksial lama dan kini sudah jarang. Bentuk ring masih dipakai pada jaringan serat optik antarkota karena mudah dibuatkan jalur cadangan.",
-    "istilah": [
-     {
-      "istilah": "Backbone",
-      "arti": "kabel utama yang dipakai bersama"
-     },
-     {
-      "istilah": "Terminator",
-      "arti": "penutup ujung kabel bus agar sinyal tidak memantul"
-     },
-     {
-      "istilah": "Collision",
-      "arti": "tabrakan data karena dua perangkat mengirim bersamaan"
-     },
-     {
-      "istilah": "Token",
-      "arti": "tanda giliran yang menentukan siapa boleh mengirim di ring"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "Topologi star dan tree",
-   "uraian": "Pada topologi star, setiap perangkat terhubung ke satu perangkat pusat seperti switch. Topologi tree menggabungkan beberapa star dalam bentuk bertingkat.",
-   "poin": [
-    "Star: mudah dipasang dan dicari gangguannya, tetapi perangkat pusat menjadi titik lemah",
-    "Tree: cocok untuk jaringan gedung bertingkat"
-   ],
-   "cek": {
-    "pertanyaan": "Apa kelemahan utama topologi star?",
-    "opsi": [
-     "Perangkat pusat rusak membuat semua terputus",
-     "Tidak bisa menambah perangkat",
-     "Butuh kabel utama panjang"
-    ],
-    "benar": 0,
-    "penjelasan": "Semua perangkat bergantung pada switch pusat."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Pada topologi star, setiap komputer punya kabel sendiri ke satu perangkat pusat (konsentrator), yaitu hub atau switch. Semua data lewat perangkat pusat ini. Jika satu kabel atau kartu jaringan rusak, hanya komputer itu yang terputus, yang lain tetap berjalan, sehingga gangguan mudah dicari. Menambah komputer cukup dengan mencolokkan kabel baru ke port kosong, tanpa mengganggu yang lain.",
-     "Kelemahannya: jika perangkat pusat mati, seluruh jaringan ikut mati; jumlah komputer dibatasi jumlah port; dan butuh lebih banyak kabel karena semua kabel ditarik ke satu titik. Hub meneruskan data ke semua port sehingga makin banyak komputer kinerjanya turun, sedangkan switch hanya meneruskan ke port tujuan sehingga lebih efisien.",
-     "Topologi tree menggabungkan beberapa star yang dihubungkan oleh jalur utama, membentuk tingkatan seperti pohon. Jaringan di tingkat lebih tinggi dapat mengontrol jaringan di bawahnya."
-    ],
-    "analogi": "Star seperti rumah dengan satu terminal listrik pusat: setiap alat punya kabel sendiri, satu kabel putus tidak masalah, tetapi kalau terminal pusat rusak semua padam. Tree seperti struktur organisasi kampus: rektorat, fakultas, lalu program studi.",
-    "contoh": "Lab komputer biasanya berbentuk star: semua PC tersambung ke satu switch. Gedung bertingkat memakai tree: switch utama di ruang server terhubung ke switch tiap lantai, dan switch lantai melayani komputer di lantainya.",
-    "istilah": [
-     {
-      "istilah": "Hub",
-      "arti": "perangkat pusat yang meneruskan data ke semua port"
-     },
-     {
-      "istilah": "Switch",
-      "arti": "perangkat pusat yang meneruskan data hanya ke port tujuan"
-     },
-     {
-      "istilah": "Port",
-      "arti": "lubang colokan kabel jaringan"
-     },
-     {
-      "istilah": "UTP",
-      "arti": "kabel jaringan berpasangan terpilin yang umum dipakai pada star"
-     }
-    ]
-   }
-  },
-  {
-   "id": 3,
-   "judul": "Topologi mesh dan hybrid",
-   "uraian": "Pada topologi mesh, perangkat saling terhubung langsung sehingga ada banyak jalur cadangan. Topologi hybrid menggabungkan lebih dari satu jenis topologi.",
-   "poin": [
-    "Mesh penuh dengan n perangkat butuh n(n-1)/2 kabel",
-    "Mesh: paling andal tetapi mahal"
-   ],
-   "cek": {
-    "pertanyaan": "Berapa kabel yang dibutuhkan mesh penuh untuk 5 perangkat?",
-    "opsi": [
-     "5",
-     "10",
-     "20"
-    ],
-    "benar": 1,
-    "penjelasan": "5 x 4 / 2 = 10 kabel."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Pada topologi mesh penuh, setiap perangkat tersambung langsung ke semua perangkat lain (dedicated link). Karena ada banyak jalur, jika satu kabel putus data tetap bisa lewat jalur lain (fault tolerance). Setiap pasangan punya jalur sendiri sehingga tidak ada tabrakan data, dan gangguan lebih mudah dilacak.",
-     "Harganya mahal: jumlah kabel naik cepat seiring jumlah perangkat, dengan rumus n(n-1)/2. Untuk 5 perangkat butuh 10 kabel, untuk 10 perangkat sudah 45 kabel, dan setiap perangkat butuh n-1 port. Pemasangan dan konfigurasi ulangnya juga rumit, sehingga mesh penuh biasanya hanya dipakai untuk menghubungkan perangkat penting seperti router inti.",
-     "Topologi hybrid menggabungkan dua atau lebih topologi, misalnya beberapa jaringan star yang router-router intinya dihubungkan secara mesh. Hampir semua jaringan besar di dunia nyata, termasuk internet, berbentuk hybrid."
-    ],
-    "analogi": "Mesh seperti grup teman yang semua saling menyimpan nomor telepon: kalau satu orang tidak bisa dihubungi, kabar tetap bisa disampaikan lewat yang lain.",
-    "istilah": [
-     {
-      "istilah": "Dedicated link",
-      "arti": "jalur khusus antara dua perangkat"
-     },
-     {
-      "istilah": "Fault tolerance",
-      "arti": "jaringan tetap berjalan walau ada bagian yang rusak"
-     },
-     {
-      "istilah": "Redundansi",
-      "arti": "adanya jalur cadangan"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Berapa kabel dan port per perangkat yang dibutuhkan topologi mesh penuh untuk 6 perangkat?",
-    "langkah": [
-     "Gunakan rumus jumlah kabel mesh penuh: n(n-1)/2, dengan n = jumlah perangkat.",
-     "Masukkan n = 6: 6 x (6 - 1) = 6 x 5 = 30.",
-     "Bagi 2, karena satu kabel menghubungkan dua perangkat sekaligus: 30 / 2 = 15.",
-     "Setiap perangkat terhubung ke semua perangkat lain, jadi butuh n - 1 = 5 port."
-    ],
-    "jawaban": "15 kabel, dan setiap perangkat butuh 5 port."
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Topologi nirkabel",
-   "uraian": "Jaringan nirkabel dapat memakai mode infrastruktur, yaitu perangkat terhubung lewat access point, atau mode ad hoc, yaitu perangkat terhubung langsung satu sama lain tanpa access point.",
-   "poin": [
-    "Infrastruktur: ada access point sebagai pusat",
-    "Ad hoc: tanpa access point"
-   ],
-   "cek": {
-    "pertanyaan": "Perangkat pusat pada mode infrastruktur nirkabel adalah…",
-    "opsi": [
-     "Access point",
-     "Repeater kabel",
-     "Modem serat optik"
-    ],
-    "benar": 0,
-    "penjelasan": "Perangkat nirkabel terhubung lewat access point."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Jaringan nirkabel memakai gelombang elektromagnetik (radio) sebagai media pengiriman, bukan kabel. Ada dua mode.",
-     "Mode infrastruktur: semua perangkat terhubung ke satu access point (AP), misalnya router Wi-Fi. AP berperan seperti perangkat pusat pada topologi star dan biasanya juga tersambung ke jaringan kabel atau internet. Mode ini paling umum di rumah, kampus, dan kafe.",
-     "Mode ad hoc: perangkat terhubung langsung satu sama lain tanpa AP, membentuk jaringan sementara. Cocok untuk berbagi file cepat antara dua perangkat, tetapi jangkauan dan jumlah perangkatnya terbatas.",
-     "Dibanding kabel, nirkabel lebih praktis dan mudah dipindah, tetapi kecepatannya bisa turun karena jarak, tembok, dan gangguan sinyal. Jaringan nirkabel juga perlu diamankan dengan kata sandi WPA2 atau WPA3 agar tidak dipakai orang lain."
-    ],
-    "analogi": "Mode infrastruktur seperti semua siswa bertanya lewat guru di depan kelas. Mode ad hoc seperti dua siswa yang langsung saling berbicara tanpa perantara.",
-    "contoh": "Wi-Fi kampus memakai mode infrastruktur dengan banyak AP di setiap lantai. Fitur kirim file langsung antar-HP, seperti Wi-Fi Direct, bekerja dengan prinsip yang mirip ad hoc.",
-    "istilah": [
-     {
-      "istilah": "Access point",
-      "arti": "perangkat pusat jaringan Wi-Fi"
-     },
-     {
-      "istilah": "SSID",
-      "arti": "nama jaringan Wi-Fi"
-     },
-     {
-      "istilah": "WPA2/WPA3",
-      "arti": "standar pengamanan jaringan Wi-Fi"
-     }
-    ]
-   }
-  },
-  {
-   "id": 5,
-   "judul": "Klasifikasi jaringan komputer",
-   "uraian": "Jaringan komputer dapat dikelompokkan dari beberapa sisi: luas jangkauannya (LAN, MAN, WAN), fungsinya (client-server atau peer-to-peer), cara data disebarkan (terpusat atau terdistribusi), dan media transmisinya (berkabel atau nirkabel).",
-   "poin": [
-    "LAN: satu gedung atau area beberapa kilometer; MAN: satu kota (sekitar 10 sampai 50 km); WAN: antarkota, antarnegara, hingga antarbenua",
-    "Client-server: komputer server melayani banyak klien; peer-to-peer: setiap komputer setara, cocok untuk jaringan kecil"
-   ],
-   "cek": {
-    "pertanyaan": "Jaringan yang menghubungkan kantor-kantor cabang sebuah bank di seluruh Indonesia termasuk jenis…",
-    "opsi": [
-     "LAN",
-     "MAN",
-     "WAN"
-    ],
-    "benar": 2,
-    "penjelasan": "Jangkauannya antarkota dan antarpulau, jadi termasuk WAN."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Berdasarkan luas jangkauannya: LAN (Local Area Network) adalah jaringan milik pribadi di satu gedung atau area hingga beberapa kilometer, misalnya lab komputer atau kantor, untuk berbagi printer dan data. MAN (Metropolitan Area Network) adalah perluasan LAN yang mencakup satu kota, sekitar 10 sampai 50 km, dan biasanya memakai serat optik. WAN (Wide Area Network) menjangkau antarkota, antarprovinsi, antarnegara, bahkan antarbenua, dengan media serat optik dan satelit.",
-     "Berdasarkan fungsinya: pada client-server, satu atau beberapa komputer menjadi server (peladen) yang khusus melayani permintaan komputer klien, misalnya file server, print server, atau database server. Server biasanya punya memori, penyimpanan, dan prosesor lebih besar daripada klien. Pada peer-to-peer, setiap komputer setara: bisa meminta sekaligus memberi layanan. Model ini praktis untuk jaringan kecil, umumnya sampai sekitar 25 komputer, karena di atas itu pengaturannya menjadi rumit.",
-     "Berdasarkan distribusi data: jaringan terpusat terdiri dari klien dan satu server, dan semua data berasal dari server itu; jaringan terdistribusi menggabungkan beberapa jaringan terpusat sehingga ada beberapa server yang saling terhubung. Berdasarkan media: jaringan berkabel mengirim data sebagai sinyal listrik atau cahaya lewat kabel, sedangkan jaringan nirkabel (Wi-Fi) memakai gelombang elektromagnetik."
-    ],
-    "analogi": "Luas jaringan seperti jaringan jalan: LAN seperti jalan di dalam kompleks, MAN seperti jalan-jalan di satu kota, WAN seperti jalan tol antarkota dan antarpulau. Client-server seperti restoran, pelayan melayani banyak tamu; peer-to-peer seperti arisan, semua anggota bergantian memberi dan menerima.",
-    "contoh": "Wi-Fi di rumah adalah LAN; jaringan yang menyatukan kantor-kantor pemerintah dalam satu kota adalah MAN; internet adalah WAN terbesar. Saat membuka Google Drive kamu memakai model client-server, sedangkan berbagi folder antara dua laptop di satu Wi-Fi memakai model peer-to-peer.",
-    "istilah": [
-     {
-      "istilah": "LAN",
-      "arti": "jaringan lokal di satu gedung atau area kecil"
-     },
-     {
-      "istilah": "MAN",
-      "arti": "jaringan selebar satu kota"
-     },
-     {
-      "istilah": "WAN",
-      "arti": "jaringan antarkota, antarnegara, hingga antarbenua"
-     },
-     {
-      "istilah": "Server (peladen)",
-      "arti": "komputer yang memberi layanan"
-     },
-     {
-      "istilah": "Klien",
-      "arti": "komputer yang meminta layanan"
-     }
-    ]
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "Topologi yang semua perangkatnya terhubung ke satu kabel utama adalah…",
-   "opsi": [
-    "Star",
-    "Bus",
-    "Ring",
-    "Mesh"
-   ],
-   "benar": 1,
-   "penjelasan": "Itu ciri topologi bus."
-  },
-  {
-   "pertanyaan": "Pada topologi ring, setiap perangkat terhubung ke…",
-   "opsi": [
-    "Satu kabel utama",
-    "Dua perangkat di sampingnya",
-    "Semua perangkat",
-    "Satu switch pusat"
-   ],
-   "benar": 1,
-   "penjelasan": "Perangkat membentuk lingkaran."
-  },
-  {
-   "pertanyaan": "Topologi yang memakai switch sebagai pusat adalah…",
-   "opsi": [
-    "Bus",
-    "Ring",
-    "Star",
-    "Mesh"
-   ],
-   "benar": 2,
-   "penjelasan": "Pada star semua perangkat terhubung ke perangkat pusat."
-  },
-  {
-   "pertanyaan": "Kelemahan topologi star adalah…",
-   "opsi": [
-    "Switch pusat rusak membuat jaringan terputus",
-    "Sulit menambah perangkat",
-    "Butuh banyak kabel antarperangkat",
-    "Tidak bisa memakai switch"
-   ],
-   "benar": 0,
-   "penjelasan": "Semua perangkat bergantung pada perangkat pusat."
-  },
-  {
-   "pertanyaan": "Topologi yang menggabungkan beberapa star secara bertingkat adalah…",
-   "opsi": [
-    "Tree",
-    "Bus",
-    "Ring",
-    "Ad hoc"
-   ],
-   "benar": 0,
-   "penjelasan": "Tree adalah gabungan star bertingkat."
-  },
-  {
-   "pertanyaan": "Topologi dengan banyak jalur cadangan dan paling andal adalah…",
-   "opsi": [
-    "Bus",
-    "Mesh",
-    "Ring",
-    "Star"
-   ],
-   "benar": 1,
-   "penjelasan": "Mesh punya banyak jalur alternatif."
-  },
-  {
-   "pertanyaan": "Berapa kabel untuk mesh penuh 4 perangkat?",
-   "opsi": [
-    "4",
-    "6",
-    "8",
-    "12"
-   ],
-   "benar": 1,
-   "penjelasan": "4 x 3 / 2 = 6."
-  },
-  {
-   "pertanyaan": "Topologi hybrid adalah…",
-   "opsi": [
-    "Gabungan dua atau lebih jenis topologi",
-    "Topologi tanpa kabel",
-    "Topologi satu perangkat",
-    "Nama lain bus"
-   ],
-   "benar": 0,
-   "penjelasan": "Hybrid menggabungkan beberapa topologi."
-  },
-  {
-   "pertanyaan": "Mode nirkabel dengan access point sebagai pusat disebut…",
-   "opsi": [
-    "Infrastruktur",
-    "Ad hoc",
-    "Ring",
-    "Bus"
-   ],
-   "benar": 0,
-   "penjelasan": "Mode infrastruktur memakai access point."
-  },
-  {
-   "pertanyaan": "Jaringan nirkabel tanpa access point, perangkat langsung berhubungan, disebut…",
-   "opsi": [
-    "Infrastruktur",
-    "Ad hoc",
-    "Tree",
-    "Star"
-   ],
-   "benar": 1,
-   "penjelasan": "Itu mode ad hoc."
-  }
- ]
+  "level": 3,
+  "judul": "Model OSI dan TCP/IP",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 3) dan RPS Jaringan Komputer UNESA 2026 (minggu 5). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Kenapa perlu model berlapis",
+      "uraian": "Model berlapis membagi komunikasi jaringan menjadi tugas-tugas kecil dengan standar bersama, sehingga perangkat beda merek bisa bekerja sama.",
+      "poin": [
+        "Setiap lapisan punya satu tugas dan hanya berurusan dengan lapisan di atas dan di bawahnya",
+        "Lapisan yang sama di dua perangkat memakai aturan yang sama (protokol)",
+        "Memudahkan belajar, merancang perangkat, dan mencari sumber masalah"
+      ],
+      "cek": {
+        "pertanyaan": "Manfaat utama model jaringan berlapis adalah…",
+        "opsi": [
+          "Membuat kabel lebih murah",
+          "Perangkat beda merek bisa bekerja sama lewat standar yang sama",
+          "Menghapus kebutuhan akan router"
+        ],
+        "benar": 1,
+        "penjelasan": "Dengan standar per lapisan, laptop merek apa pun bisa bicara dengan router merek lain selama keduanya mengikuti protokol yang sama."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Mengirim satu pesan lewat jaringan melibatkan banyak pekerjaan: memilih aplikasi, memecah data, memberi alamat, mencari jalur, sampai mengubahnya menjadi sinyal listrik atau cahaya. Jika semua itu dibuat sebagai satu kesatuan, satu perubahan kecil bisa merusak segalanya.",
+          "Model berlapis memecah pekerjaan itu menjadi lapisan. Setiap lapisan memberi layanan ke lapisan di atasnya dan memakai layanan lapisan di bawahnya. Lapisan yang sama di pengirim dan penerima saling memahami karena memakai protokol yang sama.",
+          "Hasilnya, pembuat kartu jaringan cukup mengikuti standar lapisan bawah, pembuat browser cukup mengikuti standar lapisan atas, dan keduanya tetap bisa bekerja sama. Saat jaringan bermasalah, teknisi juga bisa memeriksa lapis demi lapis, misalnya mulai dari kabel dulu."
+        ],
+        "analogi": "Mengirim paket lewat ekspedisi: kamu cukup membungkus dan menulis alamat, kurir mengurus jalur, dan sopir truk mengurus jalan. Tidak ada yang perlu tahu seluruh pekerjaan orang lain, asal aturan di tiap tahap sama.",
+        "contoh": "HP Android dan iPhone bisa membuka situs yang sama di server Linux, lewat router merek apa pun. Semua itu mungkin karena setiap lapisan mengikuti standar terbuka.",
+        "istilah": [
+          {
+            "istilah": "Protokol",
+            "arti": "aturan komunikasi untuk satu lapisan, misalnya HTTP atau TCP"
+          },
+          {
+            "istilah": "Standar terbuka",
+            "arti": "aturan yang dipublikasikan dan boleh diikuti pabrik mana pun"
+          }
+        ]
+      },
+      "gambar": "berlapis"
+    },
+    {
+      "id": 2,
+      "judul": "Tujuh lapisan OSI",
+      "uraian": "Model OSI membagi komunikasi menjadi 7 lapisan, dari Physical di bawah sampai Application di atas.",
+      "poin": [
+        "7 Application, 6 Presentation, 5 Session: layanan untuk pengguna, format data, dan sesi",
+        "4 Transport (TCP, UDP), 3 Network (IP, router), 2 Data Link (MAC, switch)",
+        "1 Physical: kabel, sinyal, dan bit, termasuk hub"
+      ],
+      "cek": {
+        "pertanyaan": "Router bekerja di lapisan OSI ke berapa?",
+        "opsi": [
+          "Lapisan 2 (Data Link)",
+          "Lapisan 3 (Network)",
+          "Lapisan 4 (Transport)"
+        ],
+        "benar": 1,
+        "penjelasan": "Router membaca IP address untuk memilih jalur antarjaringan, dan itu tugas lapisan 3 (Network). Switch bekerja di lapisan 2 memakai MAC address."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Tiga lapisan teratas melayani aplikasi. Application (7) adalah protokol yang dipakai aplikasi, seperti HTTP dan DNS. Presentation (6) mengatur format data, kompresi, dan enkripsi. Session (5) membuka, menjaga, dan menutup sesi komunikasi.",
+          "Transport (4) mengantar data dari aplikasi ke aplikasi, memakai nomor port, dan bisa memastikan data lengkap (TCP) atau mengutamakan kecepatan (UDP). Network (3) memberi IP address dan memilih jalur antarjaringan; perangkatnya router.",
+          "Data Link (2) mengantar frame di satu jaringan lokal memakai MAC address; perangkatnya switch. Physical (1) mengubah bit menjadi sinyal listrik, cahaya, atau radio; termasuk kabel, konektor, dan hub. Urutan dari bawah bisa dihafal dengan Please Do Not Throw Sausage Pizza Away."
+        ],
+        "analogi": "OSI seperti gedung 7 lantai: lantai paling atas tempat pengguna bekerja, lantai paling bawah tempat truk keluar-masuk. Surat turun dari lantai 7 ke lantai 1 saat dikirim, lalu naik lagi di gedung penerima.",
+        "contoh": "Saat membuka situs: browser memakai HTTP (lapisan 7), data dienkripsi TLS (6), sesi dijaga (5), dipecah TCP (4), diberi IP (3), dibungkus frame Ethernet atau Wi-Fi (2), lalu dikirim sebagai sinyal (1).",
+        "istilah": [
+          {
+            "istilah": "OSI",
+            "arti": "Open Systems Interconnection, model referensi 7 lapisan dari ISO"
+          },
+          {
+            "istilah": "Port",
+            "arti": "nomor yang menandai aplikasi tujuan di lapisan Transport, misalnya 443 untuk HTTPS"
+          }
+        ]
+      },
+      "gambar": "osi"
+    },
+    {
+      "id": 3,
+      "judul": "Empat lapisan TCP/IP",
+      "uraian": "Model TCP/IP yang dipakai internet hanya punya 4 lapisan: Application, Transport, Internet, dan Network Access.",
+      "poin": [
+        "Application TCP/IP = gabungan Application, Presentation, dan Session OSI",
+        "Transport dan Internet setara dengan Transport dan Network OSI",
+        "Network Access = gabungan Data Link dan Physical OSI"
+      ],
+      "cek": {
+        "pertanyaan": "Lapisan Network Access pada TCP/IP mencakup lapisan OSI…",
+        "opsi": [
+          "Application dan Presentation",
+          "Transport dan Network",
+          "Data Link dan Physical"
+        ],
+        "benar": 2,
+        "penjelasan": "Network Access menggabungkan Data Link dan Physical: urusan frame, MAC, dan sinyal di media."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "OSI adalah model referensi untuk belajar dan membandingkan. TCP/IP adalah model yang benar-benar dipakai internet, dinamai dari dua protokol utamanya: TCP dan IP.",
+          "TCP/IP lebih ringkas: tiga lapisan atas OSI digabung menjadi Application, karena dalam praktik format data dan sesi biasanya diurus aplikasinya sendiri. Dua lapisan bawah OSI digabung menjadi Network Access, karena kartu jaringan mengurus frame dan sinyal sekaligus.",
+          "Lapisan Internet (setara Network OSI) memakai IP untuk mengantar paket antarjaringan. Lapisan Transport tetap sama: TCP untuk data yang harus lengkap dan berurutan, UDP untuk data yang mengutamakan kecepatan."
+        ],
+        "analogi": "OSI dan TCP/IP seperti dua peta kota yang sama: satu menulis 7 kecamatan, satu lagi menggabungkannya menjadi 4 wilayah. Jalannya tetap sama, hanya pembagiannya yang berbeda.",
+        "contoh": "Buka Simulasi OSI vs TCP/IP di Jar'ecom: kamu memetakan 7 lapisan OSI ke 4 lapisan TCP/IP, lalu mengikuti enkapsulasi data.",
+        "istilah": [
+          {
+            "istilah": "TCP/IP",
+            "arti": "model 4 lapisan yang dipakai internet"
+          },
+          {
+            "istilah": "Model referensi",
+            "arti": "model untuk belajar dan membandingkan, tidak harus dipakai apa adanya"
+          }
+        ]
+      },
+      "gambar": "osivstcp"
+    },
+    {
+      "id": 4,
+      "judul": "Enkapsulasi dan PDU",
+      "uraian": "Saat turun dari lapisan atas ke bawah, data dibungkus header di setiap lapisan; bentuk data di tiap lapisan disebut PDU.",
+      "poin": [
+        "Urutan PDU: data, segment, packet, frame, bit",
+        "Enkapsulasi: pengirim menambah header saat data turun lapisan",
+        "Dekapsulasi: penerima membuka header saat data naik lapisan"
+      ],
+      "cek": {
+        "pertanyaan": "PDU di lapisan Data Link disebut…",
+        "opsi": [
+          "Segment",
+          "Packet",
+          "Frame"
+        ],
+        "benar": 2,
+        "penjelasan": "Di Data Link, packet dibungkus header MAC dan trailer FCS menjadi frame. Segment ada di Transport, packet di Network."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Di lapisan Application, isinya disebut data, misalnya isi halaman web. Di Transport, data dipotong dan diberi header berisi nomor port menjadi segment (atau datagram untuk UDP).",
+          "Di Network, segment diberi header berisi IP pengirim dan tujuan menjadi packet. Di Data Link, packet diberi header berisi MAC address dan trailer FCS menjadi frame. Di Physical, frame dikirim sebagai deretan bit dalam bentuk sinyal.",
+          "Di penerima, prosesnya terbalik: setiap lapisan membaca header miliknya, membuangnya, lalu menyerahkan sisanya ke lapisan di atas. Proses ini disebut dekapsulasi, sampai akhirnya aplikasi menerima data aslinya."
+        ],
+        "analogi": "Enkapsulasi seperti mengirim kado: kado dimasukkan kotak (segment), kotak diberi label alamat kota (packet), lalu dimasukkan karung kurir dengan label cabang tujuan (frame). Penerima membuka karung, kotak, lalu mendapatkan kadonya.",
+        "contoh": "Di mode Simulation Packet Tracer, mengetuk amplop PDU menampilkan header tiap lapisan: Layer 2 berisi MAC, Layer 3 berisi IP, dan Layer 4 berisi port.",
+        "istilah": [
+          {
+            "istilah": "PDU",
+            "arti": "Protocol Data Unit, nama bentuk data di setiap lapisan"
+          },
+          {
+            "istilah": "Header",
+            "arti": "informasi tambahan yang ditempel di depan data oleh sebuah lapisan"
+          },
+          {
+            "istilah": "Dekapsulasi",
+            "arti": "proses membuka header satu per satu di penerima"
+          }
+        ]
+      },
+      "gambar": "enkapsulasi"
+    },
+    {
+      "id": 5,
+      "judul": "Pemetaan protokol ke lapisan",
+      "uraian": "Setiap protokol punya tempat di salah satu lapisan TCP/IP, misalnya HTTP dan DNS di Application, TCP dan UDP di Transport, IP di Internet, dan Ethernet di Network Access.",
+      "poin": [
+        "Application: HTTP/HTTPS untuk web, DNS untuk nama domain, DHCP untuk IP otomatis",
+        "Transport: TCP (lengkap dan berurutan) dan UDP (cepat, tanpa jaminan)",
+        "Internet: IP dan ICMP (ping); Network Access: Ethernet dan Wi-Fi"
+      ],
+      "cek": {
+        "pertanyaan": "Protokol yang mengubah nama domain seperti iti.ac.id menjadi IP address adalah…",
+        "opsi": [
+          "DNS",
+          "TCP",
+          "Ethernet"
+        ],
+        "benar": 0,
+        "penjelasan": "DNS (Domain Name System) di lapisan Application menerjemahkan nama domain menjadi IP address. TCP mengantar data, dan Ethernet mengirim frame di LAN."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Mengenali lapisan sebuah protokol membantu memahami fungsinya. Protokol Application berbicara dengan aplikasi: HTTP dan HTTPS untuk halaman web, DNS untuk menerjemahkan nama domain, DHCP untuk memberi IP address otomatis.",
+          "Di Transport, TCP membuka sambungan, memberi nomor urut, dan meminta kirim ulang bila ada yang hilang; cocok untuk web, email, dan unduhan. UDP langsung mengirim tanpa sambungan dan tanpa kirim ulang; cocok untuk panggilan video, game daring, dan pertanyaan DNS yang singkat.",
+          "Di Internet, IP memberi alamat dan mengantar paket, sedangkan ICMP membawa pesan kendali, misalnya ping. Di Network Access, Ethernet dipakai untuk kabel dan Wi-Fi (IEEE 802.11) untuk nirkabel."
+        ],
+        "analogi": "TCP seperti paket ekspedisi dengan resi dan tanda terima: pasti sampai lengkap tetapi lebih lambat. UDP seperti brosur yang dibagikan di jalan: cepat, tetapi tidak dicek satu per satu.",
+        "contoh": "Saat mengetik alamat situs di browser: DNS mencari IP-nya lewat UDP, lalu browser membuka halaman lewat HTTPS di atas TCP. Paketnya diantar IP, dan sampai ke router rumah lewat Wi-Fi.",
+        "istilah": [
+          {
+            "istilah": "DNS",
+            "arti": "Domain Name System, penerjemah nama domain menjadi IP address"
+          },
+          {
+            "istilah": "DHCP",
+            "arti": "protokol pemberi IP address otomatis"
+          },
+          {
+            "istilah": "ICMP",
+            "arti": "protokol pesan kendali dan galat, dipakai oleh ping"
+          }
+        ]
+      },
+      "gambar": "protokol"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Alasan utama komunikasi jaringan dibagi menjadi lapisan adalah…",
+      "opsi": [
+        "Agar kabel bisa lebih panjang",
+        "Agar jaringan tidak memerlukan alamat",
+        "Agar setiap lapisan punya tugas jelas dan perangkat beda merek tetap bisa bekerja sama",
+        "Agar hanya satu merek perangkat yang bisa dipakai"
+      ],
+      "benar": 2,
+      "penjelasan": "Pembagian lapisan dengan standar bersama memisahkan tugas dan memungkinkan perangkat dari pabrik berbeda saling bekerja sama."
+    },
+    {
+      "pertanyaan": "Urutan lapisan OSI dari bawah ke atas yang benar adalah…",
+      "opsi": [
+        "Physical, Data Link, Network, Transport, Session, Presentation, Application",
+        "Physical, Network, Data Link, Transport, Session, Application, Presentation",
+        "Application, Presentation, Session, Transport, Network, Data Link, Physical",
+        "Data Link, Physical, Network, Transport, Session, Presentation, Application"
+      ],
+      "benar": 0,
+      "penjelasan": "Dari bawah: Physical, Data Link, Network, Transport, Session, Presentation, Application. Urutan sebaliknya adalah dari atas ke bawah."
+    },
+    {
+      "pertanyaan": "Switch bekerja di lapisan OSI…",
+      "opsi": [
+        "Lapisan 2 (Data Link)",
+        "Lapisan 1 (Physical)",
+        "Lapisan 3 (Network)",
+        "Lapisan 7 (Application)"
+      ],
+      "benar": 0,
+      "penjelasan": "Switch meneruskan frame berdasarkan MAC address, tugas lapisan 2 (Data Link). Hub di lapisan 1, router di lapisan 3."
+    },
+    {
+      "pertanyaan": "Lapisan OSI yang mengurus enkripsi dan format data adalah…",
+      "opsi": [
+        "Session",
+        "Transport",
+        "Presentation",
+        "Network"
+      ],
+      "benar": 2,
+      "penjelasan": "Presentation (lapisan 6) mengatur format, kompresi, dan enkripsi data agar dipahami aplikasi penerima."
+    },
+    {
+      "pertanyaan": "Lapisan Application pada model TCP/IP menggabungkan lapisan OSI…",
+      "opsi": [
+        "Data Link dan Physical",
+        "Transport dan Network",
+        "Application, Presentation, dan Session",
+        "Network dan Data Link"
+      ],
+      "benar": 2,
+      "penjelasan": "Tiga lapisan teratas OSI dilebur menjadi satu lapisan Application di TCP/IP."
+    },
+    {
+      "pertanyaan": "Lapisan Internet pada TCP/IP setara dengan lapisan OSI…",
+      "opsi": [
+        "Transport",
+        "Network",
+        "Data Link",
+        "Session"
+      ],
+      "benar": 1,
+      "penjelasan": "Lapisan Internet memakai IP untuk mengantar paket antarjaringan, sama dengan lapisan Network (3) pada OSI."
+    },
+    {
+      "pertanyaan": "Urutan PDU dari lapisan atas ke bawah adalah…",
+      "opsi": [
+        "Data, packet, segment, frame, bit",
+        "Data, segment, packet, frame, bit",
+        "Bit, frame, packet, segment, data",
+        "Data, frame, segment, packet, bit"
+      ],
+      "benar": 1,
+      "penjelasan": "Data (Application), segment (Transport), packet (Network), frame (Data Link), bit (Physical). Urutan sebaliknya adalah dari bawah ke atas."
+    },
+    {
+      "pertanyaan": "Proses penerima membuka header satu per satu saat data naik lapisan disebut…",
+      "opsi": [
+        "Dekapsulasi",
+        "Enkapsulasi",
+        "Routing",
+        "Subnetting"
+      ],
+      "benar": 0,
+      "penjelasan": "Enkapsulasi menambah header di pengirim; dekapsulasi membukanya di penerima."
+    },
+    {
+      "pertanyaan": "Protokol Transport yang cocok untuk panggilan video karena mengutamakan kecepatan adalah…",
+      "opsi": [
+        "TCP",
+        "UDP",
+        "HTTP",
+        "DNS"
+      ],
+      "benar": 1,
+      "penjelasan": "UDP mengirim tanpa sambungan dan tanpa kirim ulang, sehingga jedanya kecil. Data yang telat tidak berguna untuk panggilan video, jadi kirim ulang justru tidak perlu."
+    },
+    {
+      "pertanyaan": "Pasangan protokol dan lapisan TCP/IP yang benar adalah…",
+      "opsi": [
+        "HTTP di Transport",
+        "IP di Network Access",
+        "TCP di Application",
+        "Ethernet di Network Access"
+      ],
+      "benar": 3,
+      "penjelasan": "Ethernet bekerja di Network Access. HTTP ada di Application, TCP di Transport, dan IP di Internet."
+    }
+  ]
 }

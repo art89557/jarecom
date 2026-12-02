@@ -1,291 +1,419 @@
 {
- "level": 9,
- "judul": "VPN (Virtual Private Network)",
- "sumber": "P-09 VPN (Virtual Privat Network).ppt (Drive). Seluruh isi Level ini (ringkasan, penjelasan lengkap, cek pemahaman, dan kuis) kini mengikuti slide: pengertian, fungsi utama, jenis, tunneling dan enkripsi, PPTP, L2TP, IPSec, kelebihan dan kekurangan.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Konsep VPN",
-   "uraian": "VPN (Virtual Private Network) adalah jaringan privat yang dibangun di atas infrastruktur jaringan publik seperti internet. VPN memadukan teknologi tunneling dan enkripsi, sehingga pengguna mendapat hak dan pengaturan seperti berada di dalam LAN kantor.",
-   "poin": [
-    "Tunneling: sambungan point-to-point yang melewati jaringan publik",
-    "Enkripsi: data disandikan di pangkal tunnel dan dibuka di ujungnya",
-    "Fungsi utama: confidentiality, data integrity, dan origin authentication"
-   ],
-   "cek": {
-    "pertanyaan": "VPN merupakan perpaduan dua teknologi, yaitu…",
-    "opsi": [
-     "Hub dan repeater",
-     "Tunneling dan enkripsi",
-     "DHCP dan DNS"
-    ],
-    "benar": 1,
-    "penjelasan": "Tunneling membuat jalurnya, enkripsi menjaga isinya tetap rahasia."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Perusahaan sering perlu menghubungkan kantor cabang atau karyawan yang bekerja dari luar ke jaringan kantor. Solusi lama adalah menyewa jalur khusus (leased line) yang aman tetapi mahal, apalagi jika jaringan makin besar. VPN menawarkan jalan lain: membangun jaringan privat di atas jaringan publik seperti internet.",
-     "VPN memadukan dua teknologi. Tunneling membuat sambungan titik ke titik (point-to-point) melewati jaringan publik, tanpa terpengaruh paket lain yang berseliweran. Enkripsi menyandikan data di pangkal tunnel dan membukanya di ujung, dan hanya pihak yang punya kunci dekripsi yang bisa membacanya.",
-     "Tiga fungsi utama VPN: confidentiality (kerahasiaan, karena data dienkripsi), data integrity (keutuhan data dari pengirim sampai tujuan), dan origin authentication (memastikan sumber pengirim data benar). Pengguna yang tersambung mendapat hak dan pengaturan seperti berada di dalam LAN kantor."
-    ],
-    "analogi": "VPN seperti mobil lapis baja yang berjalan di jalan umum: jalannya dipakai bersama semua orang, tetapi isi mobil tertutup rapat dan hanya penerima yang punya kuncinya.",
-    "contoh": "Karyawan yang bekerja dari rumah tersambung ke VPN kantor untuk membuka aplikasi internal seolah sedang duduk di kantor.",
-    "istilah": [
-     {
-      "istilah": "Tunneling",
-      "arti": "sambungan titik ke titik yang melewati jaringan publik"
-     },
-     {
-      "istilah": "Leased line",
-      "arti": "jalur komunikasi sewaan khusus"
-     },
-     {
-      "istilah": "Enkripsi",
-      "arti": "penyandian data agar tidak bisa dibaca pihak lain"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "Jenis VPN",
-   "uraian": "VPN dibedakan menurut cara menghubungkan dan siapa penggunanya.",
-   "poin": [
-    "Remote access: satu pengguna ke jaringan kantor (client initiated atau lewat NAS milik ISP)",
-    "Site-to-site: dua jaringan kantor saling terhubung lewat router atau firewall",
-    "Intranet VPN untuk anggota organisasi; ekstranet VPN untuk pihak luar seperti mitra"
-   ],
-   "cek": {
-    "pertanyaan": "Menghubungkan kantor pusat dan kantor cabang termasuk VPN…",
-    "opsi": [
-     "Remote access",
-     "Site-to-site",
-     "Hotspot"
-    ],
-    "benar": 1,
-    "penjelasan": "Site-to-site menghubungkan dua jaringan."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Remote access VPN menghubungkan satu pengguna ke jaringan kantor dari mana saja. Menurut slide ada dua model: client initiated, yaitu klien sendiri yang membangun tunnel lewat aplikasi VPN; dan network access server initiated, yaitu pengguna cukup melakukan dial-in ke Network Access Server (NAS) milik ISP, lalu ISP yang membangun tunnel.",
-     "Site-to-site VPN menghubungkan dua jaringan, misalnya kantor pusat dan kantor cabang, lewat router atau firewall di kedua sisi. Pengguna di dalamnya tidak perlu menjalankan aplikasi apa pun karena tunnel dibuat oleh perangkat jaringan.",
-     "Dilihat dari siapa yang memakai, slide membedakan intranet VPN (jalur pribadi ke jaringan lokal organisasi untuk anggotanya) dan ekstranet VPN (fasilitas VPN untuk pihak luar, seperti mitra). Perangkat apa pun yang punya alamat IP dan aplikasi tunnel serta enkripsi bisa dipakai, dari router ke router sampai PC ke VPN concentrator."
-    ],
-    "analogi": "Remote access seperti kartu akses pribadi untuk masuk gedung kantor dari pintu mana saja. Site-to-site seperti jembatan tertutup permanen yang menyambungkan dua gedung kantor.",
-    "contoh": "Bank menghubungkan kantor cabang ke kantor pusat dengan site-to-site VPN; dosen membuka jurnal langganan kampus dari rumah dengan remote access VPN.",
-    "istilah": [
-     {
-      "istilah": "Remote access VPN",
-      "arti": "VPN dari satu pengguna ke jaringan kantor"
-     },
-     {
-      "istilah": "Site-to-site VPN",
-      "arti": "VPN antara dua jaringan"
-     },
-     {
-      "istilah": "VPN concentrator",
-      "arti": "perangkat yang melayani banyak sambungan VPN"
-     }
-    ]
-   }
-  },
-  {
-   "id": 3,
-   "judul": "Protokol tunneling VPN",
-   "uraian": "Protokol tunneling dibedakan menurut lapisan OSI tempatnya bekerja.",
-   "poin": [
-    "Lapisan 2 (Data Link): PPTP, L2TP, dan L2F",
-    "Lapisan 3 (Network): IPSec, VTP, dan ATMP",
-    "L2TP memadukan L2F milik Cisco dan PPTP milik Microsoft",
-    "IPSec memakai AH dan ESP; unggul karena confidentiality, integrity, authenticity, dan anti-replay"
-   ],
-   "cek": {
-    "pertanyaan": "IPSec termasuk protokol tunneling di lapisan…",
-    "opsi": [
-     "Data Link (lapisan 2)",
-     "Network (lapisan 3)",
-     "Application (lapisan 7)"
-    ],
-    "benar": 1,
-    "penjelasan": "IPSec bekerja di lapisan Network, mengamankan paket IP."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Protokol tunneling dibedakan menurut lapisannya. Di lapisan 2 (Data Link) ada PPTP, L2TP, dan L2F. Di lapisan 3 (Network) ada IPSec, VTP, dan ATMP.",
-     "PPTP (Point-to-Point Tunneling Protocol) mengamankan transfer data dari remote client ke server perusahaan lewat TCP/IP, dengan tiga komponen: klien PPTP, network access server, dan server PPTP. L2TP memadukan L2F milik Cisco dan PPTP milik Microsoft; komponennya remote client, LAC (di sisi ISP), dan LNS (di sisi jaringan perusahaan). Slide menyebut L2TP memakai UDP port 1702; standar yang umum dipakai adalah UDP port 1701.",
-     "IPSec bekerja dalam tiga cara: network-to-network, host-to-network, dan host-to-host, dengan protokol AH (Authentication Header) dan ESP (Encapsulated Security Payload). IPSec menjadi standar karena memberi confidentiality, integrity, authenticity, dan anti-replay. Dalam praktik modern, PPTP sudah dianggap tidak aman, dan L2TP biasanya dipasangkan dengan IPSec."
-    ],
-    "analogi": "Protokol VPN seperti jenis kendaraan pengangkut: semuanya mengantar barang lewat jalan umum, tetapi kekuatan kuncinya berbeda. PPTP ibarat gembok tua, IPSec ibarat brankas modern.",
-    "istilah": [
-     {
-      "istilah": "IPSec",
-      "arti": "protokol keamanan di lapisan Network"
-     },
-     {
-      "istilah": "L2TP",
-      "arti": "protokol tunneling lapisan 2, biasanya dipakai bersama IPSec"
-     },
-     {
-      "istilah": "Anti-replay",
-      "arti": "mencegah paket lama dikirim ulang oleh penyerang"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Kelebihan dan kekurangan VPN",
-   "uraian": "VPN menghemat biaya dan memberi akses jarak jauh yang aman, tetapi bergantung pada jaringan publik yang tidak kita kendalikan.",
-   "poin": [
-    "Kelebihan: akses jarak jauh, aman di hotspot publik, hemat biaya dibanding membangun jaringan pribadi",
-    "Kekurangan: koneksi internet publik tidak bisa diprediksi dan perlu perhatian lebih pada keamanan",
-    "Firewall membantu: IP hiding, privilege limitation, outside dan inside limitation"
-   ],
-   "cek": {
-    "pertanyaan": "Salah satu kekurangan VPN adalah…",
-    "opsi": [
-     "Koneksi internet publik yang dipakai tidak bisa diprediksi",
-     "Data tidak bisa dienkripsi",
-     "Hanya bisa dipakai di dalam satu ruangan"
-    ],
-    "benar": 0,
-    "penjelasan": "VPN \"menumpang\" di jaringan publik sehingga kualitasnya di luar kendali kita."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Manfaat VPN menurut slide: akses jarak jauh ke jaringan kantor selama ada internet; keamanan saat memakai internet publik seperti hotspot atau warnet; dan hemat biaya karena memakai jaringan publik yang sudah ada tanpa membangun jaringan pribadi. Faktor yang membuat perusahaan beralih ke VPN: ekonomi, keleluasaan komunikasi, kontrol akses, keamanan, dan pengalamatan virtual.",
-     "Kekurangannya: kualitas koneksi internet tidak bisa diprediksi karena kita \"menumpang\" di jaringan pihak lain, dan perlu perhatian lebih pada keamanan untuk mencegah penyadapan, peretasan, dan kejahatan siber. Enkripsi juga menambah sedikit beban sehingga koneksi bisa terasa lebih lambat.",
-     "Firewall membantu VPN dengan beberapa kemampuan: IP hiding (menyamarkan alamat internal), privilege limitation (membatasi hak tiap pengguna), outside dan inside limitation (membatasi alamat yang boleh diakses ke luar maupun dari luar), serta autentikasi dengan kata sandi terenkripsi."
-    ],
-    "analogi": "VPN seperti menumpang jalan tol milik orang lain: murah dan bisa ke mana saja, tetapi kalau tolnya macet kamu ikut terjebak, dan barangmu tetap harus dikunci rapat.",
-    "contoh": "Saat memakai Wi-Fi gratis di kafe, VPN mencegah orang lain di jaringan yang sama mengintip data yang kamu kirim.",
-    "istilah": [
-     {
-      "istilah": "Hotspot publik",
-      "arti": "Wi-Fi yang bisa dipakai siapa saja"
-     },
-     {
-      "istilah": "IP hiding",
-      "arti": "menyamarkan alamat IP internal"
-     },
-     {
-      "istilah": "Privilege limitation",
-      "arti": "pembatasan hak akses tiap pengguna"
-     }
-    ]
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "VPN singkatan dari…",
-   "opsi": [
-    "Very Public Network",
-    "Visual Packet Node",
-    "Virtual Private Network",
-    "Virtual Protocol Number"
-   ],
-   "benar": 2,
-   "penjelasan": "Virtual Private Network."
-  },
-  {
-   "pertanyaan": "Tujuan utama VPN adalah…",
-   "opsi": [
-    "Menambah RAM",
-    "Mengamankan komunikasi di jaringan publik",
-    "Mengganti IP printer",
-    "Mematikan firewall"
-   ],
-   "benar": 1,
-   "penjelasan": "VPN mengamankan jalur komunikasi."
-  },
-  {
-   "pertanyaan": "VPN memakai teknik…",
-   "opsi": [
-    "Hanya kompresi",
-    "Hanya caching",
-    "Hanya routing statis",
-    "Enkripsi dan tunneling"
-   ],
-   "benar": 3,
-   "penjelasan": "Terowongan terenkripsi."
-  },
-  {
-   "pertanyaan": "Pegawai bekerja dari rumah mengakses jaringan kantor memakai VPN…",
-   "opsi": [
-    "Remote access",
-    "Site-to-site",
-    "Broadcast",
-    "Ad hoc"
-   ],
-   "benar": 0,
-   "penjelasan": "Pengguna individu ke jaringan kantor."
-  },
-  {
-   "pertanyaan": "Menghubungkan dua kantor sekaligus memakai VPN…",
-   "opsi": [
-    "Remote access",
-    "Static route",
-    "Site-to-site",
-    "Hub"
-   ],
-   "benar": 2,
-   "penjelasan": "Dua jaringan saling terhubung."
-  },
-  {
-   "pertanyaan": "IPsec adalah…",
-   "opsi": [
-    "Jenis kabel",
-    "Alamat IP",
-    "Rangkaian protokol keamanan untuk paket IP",
-    "Browser"
-   ],
-   "benar": 2,
-   "penjelasan": "IPsec mengamankan komunikasi IP."
-  },
-  {
-   "pertanyaan": "Protokol tunneling yang memadukan L2F milik Cisco dan PPTP milik Microsoft adalah…",
-   "opsi": [
-    "IPSec",
-    "ATMP",
-    "L2TP",
-    "SOCKS"
-   ],
-   "benar": 2,
-   "penjelasan": "L2TP (Layer 2 Tunneling Protocol)."
-  },
-  {
-   "pertanyaan": "Tiga fungsi utama VPN adalah…",
-   "opsi": [
-    "Kecepatan, warna, dan suara",
-    "Routing, switching, dan bridging",
-    "Kompresi, caching, dan backup",
-    "Kerahasiaan, keutuhan data, dan autentikasi sumber"
-   ],
-   "benar": 3,
-   "penjelasan": "Confidentiality, data integrity, dan origin authentication."
-  },
-  {
-   "pertanyaan": "Keuntungan VPN dibanding jalur sewa adalah…",
-   "opsi": [
-    "Pasti lebih cepat",
-    "Biaya lebih hemat",
-    "Tidak butuh internet",
-    "Tanpa konfigurasi"
-   ],
-   "benar": 1,
-   "penjelasan": "Memakai internet publik lebih murah."
-  },
-  {
-   "pertanyaan": "Menurut materi, kekurangan VPN adalah…",
-   "opsi": [
-    "Koneksi jaringan publik tidak bisa diprediksi",
-    "Data selalu terbaca orang lain",
-    "Tidak bisa dipakai dari rumah",
-    "Harus memakai kabel khusus antarkota"
-   ],
-   "benar": 0,
-   "penjelasan": "VPN menumpang di jaringan publik yang tidak kita kendalikan."
-  }
- ]
+  "level": 9,
+  "judul": "Transport dan Layanan: TCP, UDP, DNS, DHCP, HTTP",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 11–12: Transport dan Application Layer) dan RPS Jaringan Komputer UNESA 2026 (minggu 7). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Fungsi lapisan Transport",
+      "uraian": "Lapisan Transport mengantar data ke aplikasi yang tepat memakai nomor port; pasangan IP dan port disebut socket.",
+      "poin": [
+        "IP mengantar ke perangkat, port mengantar ke aplikasi di perangkat itu",
+        "Port 0–65535; port terkenal 0–1023 dipakai layanan standar",
+        "Socket = IP + port, misalnya 203.0.113.5:443"
+      ],
+      "cek": {
+        "pertanyaan": "Yang membuat data sampai ke aplikasi yang tepat di sebuah perangkat adalah…",
+        "opsi": [
+          "MAC address",
+          "Subnet mask",
+          "Nomor port"
+        ],
+        "benar": 2,
+        "penjelasan": "IP address mengantar data ke perangkat, lalu nomor port menentukan aplikasi mana yang menerimanya, misalnya browser atau aplikasi chat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Satu laptop bisa menjalankan browser, aplikasi chat, dan musik streaming sekaligus. Semua data masuk lewat IP yang sama, jadi perlu penanda tambahan agar tiap data sampai ke aplikasi yang benar. Penanda itu adalah nomor port di header lapisan Transport.",
+          "Server memakai port tetap yang sudah dikenal, misalnya 443 untuk HTTPS. Klien memakai port sementara acak bernomor besar. Kombinasi IP dan port disebut socket, dan satu koneksi ditandai pasangan socket klien dan socket server.",
+          "Selain memilih aplikasi, lapisan Transport bisa memecah data menjadi segment, memberi nomor urut, mengatur kecepatan kirim, dan meminta kirim ulang. Seberapa banyak fitur itu dipakai bergantung pada protokolnya: TCP atau UDP."
+        ],
+        "analogi": "IP address seperti alamat gedung apartemen, nomor port seperti nomor unitnya. Kurir butuh keduanya agar paket sampai ke orang yang tepat.",
+        "contoh": "Saat membuka https://iti.ac.id, laptopmu membuka koneksi dari socket 192.168.1.10:51234 (port acak) ke socket server iti.ac.id:443.",
+        "istilah": [
+          {
+            "istilah": "Port",
+            "arti": "nomor 0–65535 penanda aplikasi di lapisan Transport"
+          },
+          {
+            "istilah": "Socket",
+            "arti": "pasangan IP address dan nomor port"
+          },
+          {
+            "istilah": "Well-known port",
+            "arti": "port 0–1023 untuk layanan standar"
+          }
+        ]
+      },
+      "gambar": "port"
+    },
+    {
+      "id": 2,
+      "judul": "TCP",
+      "uraian": "TCP adalah protokol yang andal dan berorientasi koneksi: membuka koneksi dengan three-way handshake, menjaga urutan data, dan mengirim ulang yang hilang.",
+      "poin": [
+        "Three-way handshake: SYN, SYN-ACK, ACK",
+        "Nomor urut (sequence) menjaga data tersusun sesuai urutan",
+        "ACK memastikan data diterima; yang hilang dikirim ulang"
+      ],
+      "cek": {
+        "pertanyaan": "Urutan three-way handshake TCP adalah…",
+        "opsi": [
+          "SYN, SYN-ACK, ACK",
+          "ACK, SYN, SYN-ACK",
+          "SYN, ACK, FIN"
+        ],
+        "benar": 0,
+        "penjelasan": "Klien mengirim SYN, server membalas SYN-ACK, lalu klien mengirim ACK. Setelah itu koneksi terbuka dan data bisa dikirim."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Sebelum mengirim data, TCP membuka koneksi. Klien mengirim SYN (ingin tersambung, nomor awal saya sekian), server menjawab SYN-ACK (setuju, nomor awal saya sekian), lalu klien mengirim ACK (oke). Proses tiga langkah ini disebut three-way handshake.",
+          "Setiap segment diberi nomor urut. Penerima mengirim ACK untuk data yang sudah diterima. Jika ACK tidak datang dalam waktu tertentu, pengirim menganggap data hilang dan mengirimnya ulang. Penerima juga menyusun ulang segment yang datang tidak berurutan.",
+          "TCP juga mengatur kecepatan kirim agar tidak membanjiri penerima atau jaringan. Semua jaminan ini membuat TCP cocok untuk data yang harus utuh: halaman web, email, unduhan file, dan login."
+        ],
+        "analogi": "TCP seperti mengirim barang lewat ekspedisi dengan resi dan tanda terima: ada konfirmasi di awal, setiap paket dicatat, dan paket yang hilang dikirim ulang.",
+        "contoh": "Saat mengunduh file PDF, satu bagian yang hilang akan merusak file. TCP memastikan semua bagian sampai lengkap dan berurutan sebelum file dibuka.",
+        "istilah": [
+          {
+            "istilah": "Three-way handshake",
+            "arti": "pembukaan koneksi TCP: SYN, SYN-ACK, ACK"
+          },
+          {
+            "istilah": "ACK",
+            "arti": "acknowledgment, tanda bahwa data sudah diterima"
+          },
+          {
+            "istilah": "Sequence number",
+            "arti": "nomor urut data pada TCP"
+          }
+        ]
+      },
+      "gambar": "handshake"
+    },
+    {
+      "id": 3,
+      "judul": "UDP",
+      "uraian": "UDP mengirim data tanpa membuka koneksi dan tanpa jaminan sampai, sehingga cepat dan ringan; dipakai video call, game daring, dan DNS.",
+      "poin": [
+        "Tanpa handshake, tanpa ACK, tanpa kirim ulang",
+        "Header kecil (8 byte), jeda paling rendah",
+        "Cocok untuk data yang lebih baik telat dibuang daripada ditunggu"
+      ],
+      "cek": {
+        "pertanyaan": "Layanan yang paling cocok memakai UDP adalah…",
+        "opsi": [
+          "Unduh file PDF",
+          "Kirim email",
+          "Panggilan video"
+        ],
+        "benar": 2,
+        "penjelasan": "Pada panggilan video, potongan suara yang telat tidak berguna lagi, jadi lebih baik dilewati daripada dikirim ulang. Unduhan dan email harus utuh, jadi memakai TCP."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "UDP (User Datagram Protocol) langsung mengirim datagram tanpa memeriksa apakah penerima siap. Tidak ada handshake, tidak ada nomor urut untuk menyusun ulang, dan tidak ada kirim ulang.",
+          "Karena tidak menunggu konfirmasi, jedanya sangat kecil. Itu penting untuk aplikasi waktu nyata: dalam panggilan video atau game daring, data yang terlambat setengah detik sudah tidak berguna, jadi lebih baik dilewati.",
+          "UDP juga cocok untuk pertukaran singkat satu tanya satu jawab, seperti DNS. Jika jawaban tidak datang, aplikasi cukup bertanya lagi. Jika aplikasi butuh keandalan di atas UDP, aplikasi itu sendiri yang mengaturnya."
+        ],
+        "analogi": "UDP seperti siaran radio: penyiar terus berbicara tanpa menunggu pendengar membalas. Jika satu kata terlewat, siaran tetap jalan.",
+        "contoh": "Saat sinyal buruk di panggilan video WhatsApp, gambar sempat patah-patah lalu lanjut lagi, bukan berhenti menunggu. Itu ciri pengiriman ala UDP.",
+        "istilah": [
+          {
+            "istilah": "Datagram",
+            "arti": "satuan data pada UDP"
+          },
+          {
+            "istilah": "Connectionless",
+            "arti": "mengirim tanpa membuka koneksi lebih dulu"
+          }
+        ]
+      },
+      "gambar": "tcpudp"
+    },
+    {
+      "id": 4,
+      "judul": "Port umum",
+      "uraian": "Beberapa layanan memakai nomor port standar yang perlu dihafal, misalnya 22 SSH, 53 DNS, 67/68 DHCP, 80 HTTP, dan 443 HTTPS.",
+      "poin": [
+        "22 SSH (akses jarak jauh aman), 53 DNS",
+        "67 dan 68 DHCP (server dan klien)",
+        "80 HTTP dan 443 HTTPS"
+      ],
+      "cek": {
+        "pertanyaan": "HTTPS memakai port berapa secara bawaan?",
+        "opsi": [
+          "80",
+          "443",
+          "53"
+        ],
+        "benar": 1,
+        "penjelasan": "HTTPS memakai port 443. Port 80 untuk HTTP tanpa enkripsi, dan 53 untuk DNS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Nomor port standar ditetapkan agar klien tahu ke mana harus menyambung tanpa bertanya dulu. Browser yang membuka https:// otomatis menuju port 443, dan yang membuka http:// menuju port 80.",
+          "Port juga dipakai untuk mengatur keamanan. Firewall bisa mengizinkan port 443 untuk web tetapi menutup port 23 (Telnet) yang tidak aman. Mengenali nomor port membantu membaca aturan firewall dan log jaringan.",
+          "Port bawaan bisa diubah, misalnya server web uji coba di port 8080. Dalam alamat, port ditulis setelah titik dua: http://localhost:8080."
+        ],
+        "analogi": "Port standar seperti nomor loket yang sudah dikenal di kantor pelayanan: loket 1 untuk pendaftaran, loket 2 untuk pembayaran. Semua orang tahu harus ke loket mana.",
+        "contoh": "Perintah netstat -an di Command Prompt menampilkan koneksi laptopmu. Alamat yang berakhiran :443 adalah koneksi HTTPS ke situs yang sedang dibuka.",
+        "istilah": [
+          {
+            "istilah": "SSH",
+            "arti": "Secure Shell, akses jarak jauh terenkripsi, port 22"
+          },
+          {
+            "istilah": "Telnet",
+            "arti": "akses jarak jauh tanpa enkripsi, port 23, sebaiknya tidak dipakai"
+          }
+        ]
+      },
+      "gambar": "portumum"
+    },
+    {
+      "id": 5,
+      "judul": "DNS",
+      "uraian": "DNS menerjemahkan nama domain seperti iti.ac.id menjadi alamat IP, dan menyimpan hasilnya di cache agar pencarian berikutnya lebih cepat.",
+      "poin": [
+        "Pengguna mengingat nama, komputer butuh IP",
+        "Resolver bertanya ke root, TLD (.id), lalu server otoritatif domain",
+        "Jawaban disimpan sementara di cache (TTL)"
+      ],
+      "cek": {
+        "pertanyaan": "Fungsi utama DNS adalah…",
+        "opsi": [
+          "Memberi IP otomatis ke perangkat",
+          "Menerjemahkan nama domain menjadi IP address",
+          "Mengenkripsi halaman web"
+        ],
+        "benar": 1,
+        "penjelasan": "DNS mengubah nama domain menjadi IP. Memberi IP otomatis adalah tugas DHCP, dan enkripsi halaman web dilakukan HTTPS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat kamu mengetik iti.ac.id, laptop bertanya ke DNS resolver (biasanya milik penyedia internet atau server publik). Jika resolver belum tahu jawabannya, ia bertanya berjenjang: ke root server, lalu ke server TLD .id, lalu ke server otoritatif yang memegang data domain iti.ac.id.",
+          "Jawaban berupa record, misalnya record A berisi IPv4 dan record AAAA berisi IPv6. Resolver dan laptop menyimpan jawaban di cache selama waktu yang ditentukan (TTL), sehingga kunjungan berikutnya tidak perlu bertanya dari awal.",
+          "DNS biasanya memakai UDP port 53 karena pertanyaannya singkat. Jika DNS bermasalah, internet terasa mati walaupun koneksinya hidup, karena nama situs tidak bisa diterjemahkan."
+        ],
+        "analogi": "DNS seperti kontak di HP: kamu cukup menekan nama \"Ibu\", HP yang mencari nomornya. Tanpa kontak, kamu harus menghafal nomor setiap orang.",
+        "contoh": "Ketik nslookup iti.ac.id di Command Prompt. Hasilnya menampilkan server DNS yang menjawab dan alamat IP domain itu.",
+        "istilah": [
+          {
+            "istilah": "Resolver",
+            "arti": "server DNS yang mencarikan jawaban untuk klien"
+          },
+          {
+            "istilah": "Record A dan AAAA",
+            "arti": "data DNS berisi IPv4 dan IPv6 sebuah nama"
+          },
+          {
+            "istilah": "TTL",
+            "arti": "Time To Live, lama jawaban boleh disimpan di cache"
+          }
+        ]
+      },
+      "gambar": "dns"
+    },
+    {
+      "id": 6,
+      "judul": "DHCP",
+      "uraian": "DHCP membagikan IP address, subnet mask, gateway, dan DNS secara otomatis lewat empat langkah: Discover, Offer, Request, Acknowledge.",
+      "poin": [
+        "Discover dikirim broadcast karena klien belum punya IP",
+        "Offer dan Acknowledge berisi IP, mask, gateway, DNS, dan masa pinjam",
+        "Memakai UDP: port 67 di server, port 68 di klien"
+      ],
+      "cek": {
+        "pertanyaan": "Urutan proses DHCP adalah…",
+        "opsi": [
+          "Request, Discover, Offer, Acknowledge",
+          "Offer, Discover, Acknowledge, Request",
+          "Discover, Offer, Request, Acknowledge"
+        ],
+        "benar": 2,
+        "penjelasan": "DORA: klien mencari server (Discover), server menawarkan (Offer), klien meminta tawaran itu (Request), server mengonfirmasi (Acknowledge)."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Perangkat yang baru tersambung belum punya IP, jadi ia mengirim DHCP Discover secara broadcast ke seluruh jaringan lokal. Server DHCP menjawab dengan Offer berisi IP yang ditawarkan beserta mask, gateway, dan DNS.",
+          "Klien mengirim Request untuk menerima tawaran itu (juga broadcast, agar server lain yang ikut menawar tahu tawarannya tidak diambil). Server mengirim Acknowledge, dan sejak itu klien memakai alamat tersebut selama masa pinjam (lease).",
+          "Sebelum lease habis, klien meminta perpanjangan. Karena Discover memakai broadcast dan broadcast berhenti di router, jaringan dengan server DHCP di subnet lain memerlukan fitur DHCP relay di router."
+        ],
+        "analogi": "DHCP seperti meja tamu acara: tamu datang dan bertanya \"saya duduk di mana?\", panitia menawarkan kursi, tamu menyetujui, panitia mencatat. Setelah acara selesai, kursi bisa dipakai tamu lain.",
+        "contoh": "Perintah ipconfig /release lalu ipconfig /renew di Windows membuat laptop melepas IP lamanya dan menjalankan DORA lagi untuk meminta IP baru.",
+        "istilah": [
+          {
+            "istilah": "DORA",
+            "arti": "Discover, Offer, Request, Acknowledge"
+          },
+          {
+            "istilah": "Lease",
+            "arti": "masa pinjam IP dari server DHCP"
+          },
+          {
+            "istilah": "DHCP relay",
+            "arti": "fitur router yang meneruskan permintaan DHCP ke server di subnet lain"
+          }
+        ]
+      },
+      "gambar": "dhcp"
+    },
+    {
+      "id": 7,
+      "judul": "HTTP dan HTTPS",
+      "uraian": "HTTP adalah protokol permintaan dan respons untuk web; HTTPS adalah HTTP yang dienkripsi dengan TLS sehingga isinya tidak bisa dibaca penyadap.",
+      "poin": [
+        "Browser mengirim request (misalnya GET), server membalas response dengan kode status",
+        "Kode status: 200 berhasil, 404 tidak ditemukan, 500 galat server",
+        "HTTPS (port 443) mengenkripsi isi dan memastikan server asli lewat sertifikat"
+      ],
+      "cek": {
+        "pertanyaan": "Kode status HTTP yang berarti halaman tidak ditemukan adalah…",
+        "opsi": [
+          "404",
+          "200",
+          "500"
+        ],
+        "benar": 0,
+        "penjelasan": "404 berarti halaman tidak ditemukan. 200 berarti berhasil, dan 500 berarti terjadi galat di server."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat membuka sebuah halaman, browser mengirim HTTP request berisi metode (GET untuk mengambil, POST untuk mengirim data formulir), alamat halaman, dan header. Server membalas HTTP response berisi kode status dan isi halaman.",
+          "HTTP biasa dikirim sebagai teks polos. Siapa pun yang bisa menyadap jaringan, misalnya di Wi-Fi publik, bisa membaca kata sandi yang dikirim. HTTPS membungkus HTTP dengan enkripsi TLS sehingga isinya hanya bisa dibaca browser dan server.",
+          "Sertifikat digital pada HTTPS juga membuktikan bahwa server benar-benar milik domain itu. Browser menampilkan peringatan jika sertifikatnya tidak sah, tanda bahwa koneksi mungkin sedang disadap atau dipalsukan."
+        ],
+        "analogi": "HTTP seperti mengirim kartu pos: semua kurir yang memegangnya bisa membaca isinya. HTTPS seperti surat dalam amplop bersegel yang hanya bisa dibuka penerima.",
+        "contoh": "Tekan F12 di browser, buka tab Network, lalu muat ulang halaman. Kamu bisa melihat setiap request, metodenya, dan kode statusnya.",
+        "istilah": [
+          {
+            "istilah": "Request dan response",
+            "arti": "permintaan dari browser dan jawaban dari server"
+          },
+          {
+            "istilah": "TLS",
+            "arti": "protokol enkripsi yang dipakai HTTPS"
+          },
+          {
+            "istilah": "Kode status",
+            "arti": "angka tiga digit hasil request, misalnya 200 atau 404"
+          }
+        ]
+      },
+      "gambar": "http"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Pasangan IP address dan nomor port disebut…",
+      "opsi": [
+        "Subnet",
+        "Frame",
+        "Socket",
+        "Gateway"
+      ],
+      "benar": 2,
+      "penjelasan": "Socket adalah gabungan IP dan port, misalnya 203.0.113.5:443. Satu koneksi ditandai pasangan socket klien dan server."
+    },
+    {
+      "pertanyaan": "Pada TCP, pengiriman ulang data terjadi jika…",
+      "opsi": [
+        "ACK dari penerima tidak datang dalam waktu tertentu",
+        "Penerima mengirim SYN",
+        "Data terlalu kecil",
+        "Port tujuan 80"
+      ],
+      "benar": 0,
+      "penjelasan": "Pengirim menunggu ACK. Jika tidak datang tepat waktu, data dianggap hilang dan dikirim ulang."
+    },
+    {
+      "pertanyaan": "Langkah kedua three-way handshake TCP dikirim oleh server berupa…",
+      "opsi": [
+        "SYN",
+        "SYN-ACK",
+        "ACK",
+        "FIN"
+      ],
+      "benar": 1,
+      "penjelasan": "Klien mengirim SYN, server membalas SYN-ACK, lalu klien mengirim ACK."
+    },
+    {
+      "pertanyaan": "Perbedaan utama UDP dibanding TCP adalah…",
+      "opsi": [
+        "UDP memakai handshake tiga langkah",
+        "UDP hanya untuk IPv6",
+        "UDP selalu lebih aman",
+        "UDP mengirim tanpa koneksi dan tanpa jaminan sampai"
+      ],
+      "benar": 3,
+      "penjelasan": "UDP tidak membuka koneksi, tidak memakai ACK, dan tidak mengirim ulang. Karena itu jedanya kecil."
+    },
+    {
+      "pertanyaan": "DNS umumnya memakai port…",
+      "opsi": [
+        "22",
+        "53",
+        "80",
+        "443"
+      ],
+      "benar": 1,
+      "penjelasan": "DNS memakai port 53, biasanya lewat UDP. Port 22 SSH, 80 HTTP, 443 HTTPS."
+    },
+    {
+      "pertanyaan": "Admin ingin mengakses router dari jauh dengan aman. Protokol dan port yang tepat adalah…",
+      "opsi": [
+        "Telnet, port 23",
+        "HTTP, port 80",
+        "SSH, port 22",
+        "DHCP, port 67"
+      ],
+      "benar": 2,
+      "penjelasan": "SSH mengenkripsi seluruh sesi, termasuk kata sandi. Telnet mengirim teks polos sehingga mudah disadap."
+    },
+    {
+      "pertanyaan": "Saat laptop pertama kali membuka situs, DNS resolver yang belum tahu jawabannya akan bertanya berurutan ke…",
+      "opsi": [
+        "Server otoritatif, root, TLD",
+        "TLD, root, server otoritatif",
+        "Router, switch, server",
+        "Root, TLD, server otoritatif"
+      ],
+      "benar": 3,
+      "penjelasan": "Pencarian dimulai dari root server, lalu server TLD (misalnya .id), lalu server otoritatif domain itu."
+    },
+    {
+      "pertanyaan": "Mengapa DHCP Discover dikirim secara broadcast?",
+      "opsi": [
+        "Agar lebih cepat",
+        "Agar dienkripsi",
+        "Karena memakai TCP",
+        "Karena klien belum punya IP dan belum tahu alamat server DHCP"
+      ],
+      "benar": 3,
+      "penjelasan": "Klien baru belum punya alamat dan belum tahu di mana server DHCP, jadi satu-satunya cara adalah bertanya ke semua perangkat."
+    },
+    {
+      "pertanyaan": "Kode status HTTP 200 berarti…",
+      "opsi": [
+        "Halaman tidak ditemukan",
+        "Galat di server",
+        "Permintaan berhasil",
+        "Harus login dulu"
+      ],
+      "benar": 2,
+      "penjelasan": "200 OK berarti permintaan berhasil dan isi halaman dikirim. 404 tidak ditemukan, 500 galat server."
+    },
+    {
+      "pertanyaan": "Keunggulan HTTPS dibanding HTTP adalah…",
+      "opsi": [
+        "Isi komunikasi dienkripsi dan identitas server diverifikasi sertifikat",
+        "Halaman pasti lebih cepat",
+        "Tidak membutuhkan DNS",
+        "Tidak memakai TCP"
+      ],
+      "benar": 0,
+      "penjelasan": "HTTPS memakai TLS untuk mengenkripsi isi dan sertifikat untuk membuktikan server asli, sehingga aman dari penyadapan."
+    }
+  ]
 }

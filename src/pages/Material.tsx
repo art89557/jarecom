@@ -13,7 +13,7 @@ import { useApp } from '../state'
 import { useFromHere } from '../lib/backlink'
 import { Icon, type IconName } from '../components/icons'
 import { Back, ErrorMsg, Netty, XpBadge } from '../components/ui'
-import { Diagram, MATERI_DIAGRAM } from '../components/Art'
+import { Diagram } from '../components/Art'
 import { ContohSoalBertahap, PenjelasanLengkap } from '../components/Penjelasan'
 import { VideoMateri } from '../components/VideoMateri'
 import { getVideo } from '../content/video'
@@ -132,8 +132,8 @@ export default function Material() {
         </>
       ) : (<>
       {/* Gambar dulu, lalu satu kalimat inti dan poin singkat. Detailnya ada di Penjelasan lengkap. */}
-      {(s.gambar ?? MATERI_DIAGRAM[`${n}-${s.id}`]) && (
-        <Diagram k={s.gambar ?? MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
+      {s.gambar && (
+        <Diagram k={s.gambar} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
       )}
       <p className="text-base font-medium leading-[1.7] md:text-[17px]">{s.uraian}</p>
       <ul className="card flex flex-col gap-2.5">

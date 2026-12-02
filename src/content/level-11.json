@@ -1,384 +1,392 @@
 {
- "level": 11,
- "judul": "Desain Keamanan Jaringan Komputer",
- "sumber": "P-11 Desain Keamanan Jaringan Komputer.pptx (Drive). Isi diambil dari teks slide; contoh angka RSA disederhanakan. Contoh soal RSA kecil dan analogi ditambahkan tim, perlu diperiksa dosen.",
- "subtopik": [
-  {
-   "id": 1,
-   "judul": "Strategi dasar merancang keamanan",
-   "uraian": "Tujuan keamanan jaringan adalah memaksimalkan sumber daya untuk mengamankan sistem pada titik yang tepat agar lebih efisien, karena ancaman semakin beragam (hacker, virus, malware).",
-   "poin": [
-    "Hak akses: hanya user yang berhak",
-    "Lapisan sekuriti: network, host/server, dan manusia",
-    "Satu jalur masuk dengan pengawasan terpusat"
-   ],
-   "cek": {
-    "pertanyaan": "Tiga lapisan sekuriti pada slide adalah network, host/server, dan…",
-    "opsi": [
-     "Kabel",
-     "Warna",
-     "Manusia"
-    ],
-    "benar": 2,
-    "penjelasan": "Human security."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Ancaman jaringan makin beragam: hacker dan cracker, virus dan malware, serta serangan dari internet. Tujuan keamanan jaringan adalah memakai sumber daya yang ada untuk mengamankan sistem pada titik-titik yang tepat, sehingga lebih efisien.",
-     "Strategi dasarnya: atur hak akses agar hanya pengguna berwenang yang bisa masuk; pasang lapisan keamanan di tiga tingkat, yaitu network security, host/server security, dan human security (kesadaran pengguna); dan buat satu jalur masuk agar pengawasan terpusat. Kelemahan satu jalur masuk: jika jalur itu berhasil ditembus, penyerang langsung masuk ke sistem, sehingga jalur ini harus dijaga paling ketat.",
-     "Strategi lain di slide adalah keanekaragaman: memakai kombinasi perangkat keras, perangkat lunak, dan strategi keamanan yang berbeda, agar satu celah tidak langsung membuka semuanya."
-    ],
-    "analogi": "Seperti keamanan rumah berlapis: pagar (network), kunci pintu kamar (host), dan penghuni yang tidak sembarangan membukakan pintu untuk orang asing (manusia).",
-    "contoh": "Banyak serangan berhasil bukan karena teknologinya lemah, tetapi karena pengguna tertipu email phishing. Itulah alasan human security menjadi satu lapisan tersendiri.",
-    "istilah": [
-     {
-      "istilah": "Hacker/cracker",
-      "arti": "orang yang membobol sistem; cracker untuk tujuan merusak"
-     },
-     {
-      "istilah": "Malware",
-      "arti": "perangkat lunak jahat seperti virus dan ransomware"
-     },
-     {
-      "istilah": "Phishing",
-      "arti": "penipuan untuk mencuri data lewat pesan palsu"
-     }
-    ]
-   }
-  },
-  {
-   "id": 2,
-   "judul": "Enkripsi dan digital signature",
-   "uraian": "Enkripsi dan tanda tangan digital mengamankan data. Slide menyebut RSA, MD5, IDEA, SAFER, Skipjack, dan Blowfish. RSA dibuat dari dua bilangan prima yang sangat besar.",
-   "poin": [
-    "Contoh ilustrasi: p = 673 dan q = 24971",
-    "Implementasi nyata memakai bilangan ratusan digit, mis. kunci 2.048-bit"
-   ],
-   "cek": {
-    "pertanyaan": "RSA dibentuk dari…",
-    "opsi": [
-     "Dua bilangan prima besar",
-     "Dua kabel",
-     "Dua router"
-    ],
-    "benar": 0,
-    "penjelasan": "RSA memakai pasangan bilangan prima besar."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Enkripsi mengubah data asli (plaintext) menjadi sandi (ciphertext) memakai kunci, sehingga hanya pemegang kunci yang bisa membukanya. Digital signature (tanda tangan digital) membuktikan siapa pengirim data dan bahwa isinya tidak diubah di tengah jalan. Slide menyebut beberapa algoritma: RSA, MD5, IDEA, SAFER, Skipjack, dan Blowfish.",
-     "RSA memakai sepasang kunci: kunci publik untuk mengenkripsi dan kunci privat untuk mendekripsi. Kunci dibuat dari dua bilangan prima p dan q. Mengalikan p dan q itu mudah, tetapi menebak p dan q dari hasil kalinya sangat sulit jika bilangannya ratusan digit, dan di situlah letak keamanannya. Slide memberi ilustrasi p = 673 dan q = 24971, sedangkan implementasi nyata memakai bilangan yang jauh lebih besar, misalnya untuk kunci 2.048-bit.",
-     "Perlu dicatat, MD5 sebenarnya fungsi hash (sidik jari data), bukan enkripsi, dan kini dianggap tidak aman untuk keamanan; penggantinya antara lain SHA-256."
-    ],
-    "analogi": "Kunci publik RSA seperti gembok terbuka yang boleh dibagikan ke siapa saja: siapa pun bisa mengunci kotak, tetapi hanya pemilik kunci (kunci privat) yang bisa membukanya.",
-    "istilah": [
-     {
-      "istilah": "Plaintext/ciphertext",
-      "arti": "data asli dan data tersandi"
-     },
-     {
-      "istilah": "Kunci publik/privat",
-      "arti": "pasangan kunci untuk mengunci dan membuka"
-     },
-     {
-      "istilah": "Hash",
-      "arti": "sidik jari data untuk memeriksa keutuhan"
-     }
-    ]
-   },
-   "contohSoal": {
-    "soal": "Dengan RSA mini p = 5 dan q = 11, kunci publik e = 3, enkripsi pesan m = 2 lalu buktikan bisa dibuka kembali.",
-    "langkah": [
-     "Hitung n = p x q = 5 x 11 = 55.",
-     "Hitung phi = (p - 1) x (q - 1) = 4 x 10 = 40.",
-     "Cari kunci privat d sehingga e x d dibagi 40 bersisa 1: 3 x 27 = 81 = 2 x 40 + 1, jadi d = 27.",
-     "Enkripsi: c = m pangkat e mod n = 2 pangkat 3 mod 55 = 8 mod 55 = 8.",
-     "Dekripsi: m = c pangkat d mod n = 8 pangkat 27 mod 55 = 2, sama dengan pesan asli."
-    ],
-    "jawaban": "Ciphertext c = 8, dan dengan kunci privat d = 27 pesan kembali menjadi 2. Angka sekecil ini hanya untuk latihan; RSA sungguhan memakai bilangan ratusan digit."
-   }
-  },
-  {
-   "id": 3,
-   "judul": "Stub sub-network dan cari titik lemah",
-   "uraian": "Stub sub-network hanya punya satu jalur keluar-masuk untuk melindungi bagian jaringan yang paling perlu. Administrator mencari titik lemah dengan penetration testing dan vulnerability assessment.",
-   "poin": [
-    "Penetration testing: simulasi serangan untuk menemukan dan mengeksploitasi celah",
-    "Vulnerability assessment: mengidentifikasi, mengevaluasi, dan mengklasifikasikan kerentanan"
-   ],
-   "cek": {
-    "pertanyaan": "Simulasi serangan untuk menemukan celah disebut…",
-    "opsi": [
-     "Vulnerability scoring",
-     "Penetration testing",
-     "Subnetting"
-    ],
-    "benar": 1,
-    "penjelasan": "Penetration testing."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Stub sub-network adalah sub-jaringan yang hanya punya satu jalur keluar-masuk. Strategi ini dipakai untuk mengisolasi bagian jaringan yang paling perlu dilindungi, misalnya server data keuangan, karena semua lalu lintas ke sana harus lewat satu titik yang bisa dijaga ketat.",
-     "Administrator juga harus aktif mencari titik lemah sebelum ditemukan penyerang. Vulnerability assessment adalah proses sistematis untuk mengidentifikasi, mengevaluasi, dan mengklasifikasikan kerentanan, misalnya perangkat lunak yang belum diperbarui atau port yang terbuka tanpa perlu.",
-     "Penetration testing melangkah lebih jauh: tim melakukan simulasi serangan sungguhan (dengan izin) untuk menemukan dan mencoba mengeksploitasi celah. Hasil keduanya dipakai untuk menentukan perbaikan mana yang paling mendesak."
-    ],
-    "analogi": "Vulnerability assessment seperti memeriksa semua jendela dan pintu rumah yang tidak terkunci. Penetration testing seperti menyewa orang tepercaya untuk mencoba benar-benar masuk, agar ketahuan celah mana yang bisa dipakai pencuri.",
-    "istilah": [
-     {
-      "istilah": "Stub sub-network",
-      "arti": "sub-jaringan dengan satu jalur keluar-masuk"
-     },
-     {
-      "istilah": "Vulnerability",
-      "arti": "kerentanan atau celah keamanan"
-     },
-     {
-      "istilah": "Penetration testing",
-      "arti": "simulasi serangan resmi untuk menguji keamanan"
-     }
-    ]
-   }
-  },
-  {
-   "id": 4,
-   "judul": "Sikap prohibitive dan permissive",
-   "uraian": "Ada dua sikap umum. Prohibitive menolak secara umum dan hanya mengizinkan layanan tertentu. Permissive menerima secara umum dan menolak yang tertentu.",
-   "poin": [
-    "Prohibitive: keamanan lebih tinggi, kontrol lebih rinci",
-    "Kekurangan prohibitive: pengguna bisa terhambat, konfigurasi rinci",
-    "Permissive: dianggap kurang aman dan lebih berisiko"
-   ],
-   "cek": {
-    "pertanyaan": "Sikap yang hanya mengizinkan layanan tertentu adalah…",
-    "opsi": [
-     "Permissive",
-     "Dynamic",
-     "Prohibitive"
-    ],
-    "benar": 2,
-    "penjelasan": "Prohibitive menolak secara umum."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Sikap prohibitive berarti \"semua ditolak, kecuali yang diizinkan\". Administrator merinci layanan atau paket yang boleh lewat, dan sisanya otomatis diblok. Keuntungannya keamanan lebih tinggi dan kontrol lebih rinci, karena hanya ada jalan yang memang diizinkan. Kekurangannya pengguna bisa terhambat jika layanan yang mereka butuhkan belum dibuka, dan administrator harus memahami kebutuhan pengguna serta mengonfigurasi aturan dengan teliti.",
-     "Sikap permissive kebalikannya: \"semua diizinkan, kecuali yang dilarang\". Administrator hanya merinci layanan yang ditolak. Cara ini lebih longgar dan nyaman, tetapi dianggap kurang aman karena ancaman baru yang belum ada di daftar larangan bisa lolos.",
-     "Dalam praktik keamanan modern, firewall umumnya memakai sikap prohibitive (default deny): aturan terakhir di daftar adalah \"tolak semua\"."
-    ],
-    "analogi": "Prohibitive seperti acara dengan daftar tamu undangan: yang namanya tidak tercantum tidak boleh masuk. Permissive seperti acara terbuka yang hanya mengusir orang yang ada di daftar hitam.",
-    "istilah": [
-     {
-      "istilah": "Prohibitive",
-      "arti": "menolak secara umum, mengizinkan yang tertentu"
-     },
-     {
-      "istilah": "Permissive",
-      "arti": "menerima secara umum, menolak yang tertentu"
-     },
-     {
-      "istilah": "Default deny",
-      "arti": "aturan bawaan: tolak semua yang tidak diizinkan"
-     }
-    ]
-   }
-  },
-  {
-   "id": 5,
-   "judul": "Firewall dan istilahnya",
-   "uraian": "Firewall mengatur akses antara jaringan internal dan eksternal atau antarbagian jaringan lokal, bisa berupa hardware atau software.",
-   "poin": [
-    "Bastion host: sistem dengan sekuritas tinggi yang terekspos ke internet",
-    "Packet filtering: meloloskan atau memblok paket (IP asal/tujuan, protokol, port)",
-    "Perimeter network (DMZ): jaringan tambahan antara jaringan terlindungi dan eksternal",
-    "Proxy services: perantara internal dan eksternal, lebih aman dari screening router"
-   ],
-   "cek": {
-    "pertanyaan": "Jaringan perantara antara jaringan internal dan eksternal sering disebut…",
-    "opsi": [
-     "DMZ",
-     "VLAN",
-     "WAN"
-    ],
-    "benar": 0,
-    "penjelasan": "Perimeter network atau DMZ."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Firewall adalah komponen atau sekelompok komponen yang mengatur akses antara jaringan internal yang dilindungi dan jaringan eksternal seperti internet, atau antara beberapa bagian jaringan.",
-     "Packet filtering (screening router) meloloskan atau memblok paket berdasarkan IP asal, IP tujuan, protokol (TCP, UDP, ICMP), serta port asal dan tujuan, sesuai kebijakan keamanan. Proxy services adalah program di mesin firewall yang menerima permintaan layanan internet (FTP, Telnet, HTTP), lalu meneruskannya ke tujuan jika diizinkan; karena menjadi perantara penuh, tingkat keamanannya lebih tinggi daripada screening router.",
-     "Bastion host adalah komputer yang sengaja diekspos ke internet sehingga harus dijaga paling ketat: hanya menjalankan layanan penting (misalnya SSH atau RDP untuk akses jarak jauh yang aman), aksesnya memakai autentikasi multi-faktor, dan semua aktivitasnya dicatat. Perimeter network atau DMZ adalah subjaringan terpisah di antara jaringan internal dan eksternal, tempat layanan publik seperti web server diletakkan agar sistem internal tetap terlindungi."
-    ],
-    "analogi": "DMZ seperti ruang tamu kantor: tamu boleh masuk ke ruang tamu (web server), tetapi tidak bisa langsung masuk ke ruang arsip (jaringan internal). Bastion host seperti satpam di pintu depan yang paling terlatih.",
-    "istilah": [
-     {
-      "istilah": "Packet filtering",
-      "arti": "penyaringan paket berdasarkan IP, protokol, dan port"
-     },
-     {
-      "istilah": "Proxy",
-      "arti": "perantara permintaan antara jaringan internal dan internet"
-     },
-     {
-      "istilah": "DMZ",
-      "arti": "zona perantara untuk layanan publik"
-     }
-    ]
-   }
-  },
-  {
-   "id": 6,
-   "judul": "Variasi arsitektur dan software firewall",
-   "uraian": "Berbagai firewall dapat dikombinasikan sesuai kebijakan sekuriti.",
-   "poin": [
-    "Dua atau lebih bastion host",
-    "Menggabungkan exterior dan interior router",
-    "Menggabungkan bastion host dengan exterior atau interior router",
-    "Software firewall bekerja berdasarkan rule-list dan umumnya punya GUI sederhana"
-   ],
-   "cek": {
-    "pertanyaan": "Software firewall bekerja berdasarkan…",
-    "opsi": [
-     "Warna",
-     "Rule-list",
-     "Panjang kabel"
-    ],
-    "benar": 1,
-    "penjelasan": "Aturan (rule-list) menentukan paket diizinkan atau diblok."
-   },
-   "lengkap": {
-    "caraKerja": [
-     "Tidak ada satu susunan firewall yang cocok untuk semua organisasi. Komponen-komponennya dikombinasikan sesuai kebijakan keamanan, misalnya memakai dua atau lebih bastion host, menggabungkan exterior router (menghadap internet) dengan interior router (menghadap jaringan dalam), atau menggabungkan bastion host dengan salah satu router tersebut.",
-     "Susunan yang umum adalah screened subnet: exterior router menyaring lalu lintas dari internet ke DMZ, bastion host berada di DMZ, lalu interior router menyaring lalu lintas dari DMZ ke jaringan internal. Penyerang harus melewati beberapa lapis untuk mencapai data penting.",
-     "Software firewall berjalan sebagai program di komputer atau server dan bekerja berdasarkan rule-list, yaitu daftar aturan yang dibaca dari atas ke bawah. Umumnya disertai tampilan (GUI) sederhana untuk menambah, mengubah, dan mengurutkan aturan."
-    ],
-    "analogi": "Seperti keamanan bandara: pemeriksaan tiket di pintu masuk (exterior router), area keberangkatan (DMZ), lalu pemeriksaan boarding sebelum naik pesawat (interior router).",
-    "contoh": "Windows Defender Firewall adalah software firewall: kita bisa membuat aturan untuk mengizinkan atau memblokir aplikasi dan port tertentu.",
-    "istilah": [
-     {
-      "istilah": "Exterior router",
-      "arti": "router yang menghadap internet"
-     },
-     {
-      "istilah": "Interior router",
-      "arti": "router yang menghadap jaringan internal"
-     },
-     {
-      "istilah": "Rule-list",
-      "arti": "daftar aturan firewall yang dibaca berurutan"
-     }
-    ]
-   }
-  }
- ],
- "kuis": [
-  {
-   "pertanyaan": "Tujuan sekuriti jaringan menurut slide adalah…",
-   "opsi": [
-    "Menghapus semua akses",
-    "Mempercepat kabel",
-    "Menambah user",
-    "Memaksimalkan sumber daya untuk mengamankan titik yang tepat"
-   ],
-   "benar": 3,
-   "penjelasan": "Efisien dan tepat sasaran."
-  },
-  {
-   "pertanyaan": "Contoh ancaman pada jaringan adalah…",
-   "opsi": [
-    "Hacker, virus, malware",
-    "Kabel UTP",
-    "Switch",
-    "Konektor RJ45"
-   ],
-   "benar": 0,
-   "penjelasan": "Itu ancaman yang disebut."
-  },
-  {
-   "pertanyaan": "Stub sub-network memiliki…",
-   "opsi": [
-    "Banyak jalur",
-    "Tanpa jalur",
-    "Satu jalur keluar-masuk",
-    "Hanya nirkabel"
-   ],
-   "benar": 2,
-   "penjelasan": "Dipakai untuk perlindungan maksimal."
-  },
-  {
-   "pertanyaan": "Vulnerability assessment adalah…",
-   "opsi": [
-    "Simulasi serangan",
-    "Mengganti kabel",
-    "Proses mengidentifikasi dan mengevaluasi kerentanan",
-    "Membuat IP"
-   ],
-   "benar": 2,
-   "penjelasan": "Pemeriksaan kerentanan secara sistematis."
-  },
-  {
-   "pertanyaan": "Sikap prohibitive berarti…",
-   "opsi": [
-    "Menolak secara umum, mengizinkan tertentu",
-    "Menerima secara umum",
-    "Tanpa aturan",
-    "Hanya enkripsi"
-   ],
-   "benar": 0,
-   "penjelasan": "Menolak secara umum."
-  },
-  {
-   "pertanyaan": "Kekurangan prohibitive adalah…",
-   "opsi": [
-    "Kurang aman",
-    "Terlalu murah",
-    "Tanpa log",
-    "Pengguna bisa mengalami hambatan dan konfigurasi rinci"
-   ],
-   "benar": 3,
-   "penjelasan": "Akses dibatasi dan konfigurasi teliti."
-  },
-  {
-   "pertanyaan": "Firewall adalah komponen yang…",
-   "opsi": [
-    "Menyimpan film",
-    "Mengatur akses antara jaringan internal dan eksternal",
-    "Menambah baterai",
-    "Mencetak"
-   ],
-   "benar": 1,
-   "penjelasan": "Definisi dasar firewall."
-  },
-  {
-   "pertanyaan": "Bastion host adalah…",
-   "opsi": [
-    "Sistem dengan sekuritas tinggi yang terekspos ke internet",
-    "Printer",
-    "Kabel",
-    "Monitor"
-   ],
-   "benar": 0,
-   "penjelasan": "Rawan serangan sehingga diperkuat."
-  },
-  {
-   "pertanyaan": "Packet filtering menimbang informasi seperti…",
-   "opsi": [
-    "Warna kabel",
-    "Nama komputer",
-    "IP asal, IP tujuan, protokol, dan port",
-    "Ukuran layar"
-   ],
-   "benar": 2,
-   "penjelasan": "Itu atribut yang diperiksa."
-  },
-  {
-   "pertanyaan": "Proxy services dibanding screening router…",
-   "opsi": [
-    "Lebih rendah",
-    "Tingkat sekuritasnya lebih tinggi",
-    "Sama persis",
-    "Tanpa perantara"
-   ],
-   "benar": 1,
-   "penjelasan": "Sesuai slide."
-  }
- ]
+  "level": 11,
+  "judul": "Desain, Manajemen, dan Troubleshooting Jaringan",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 14–15) dan RPS Jaringan Komputer UNESA 2026 (minggu 13–15); bagian manajemen dari materi Level 10 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Tahap desain jaringan",
+      "uraian": "Merancang jaringan dimulai dari analisis kebutuhan, lalu menyusun topologi, tabel pengalamatan, dan pemilihan perangkat.",
+      "poin": [
+        "Analisis kebutuhan: jumlah pengguna, layanan, lokasi, anggaran, rencana tumbuh",
+        "Topologi dan tabel pengalamatan: perangkat, subnet, IP tiap port",
+        "Pemilihan perangkat: switch, router, access point, dan kabel sesuai kebutuhan"
+      ],
+      "cek": {
+        "pertanyaan": "Langkah pertama dalam merancang jaringan adalah…",
+        "opsi": [
+          "Membeli switch dan router",
+          "Menganalisis kebutuhan pengguna dan layanan",
+          "Memasang kabel di semua ruangan"
+        ],
+        "benar": 1,
+        "penjelasan": "Tanpa tahu kebutuhan (berapa pengguna, layanan apa, berapa anggaran), perangkat yang dibeli bisa kurang atau berlebihan."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Analisis kebutuhan menjawab pertanyaan: siapa penggunanya dan berapa banyak, layanan apa yang dipakai (web, video, server internal), di gedung atau lantai mana, berapa anggaran, dan berapa pertumbuhan dalam beberapa tahun ke depan.",
+          "Dari kebutuhan itu disusun topologi (perangkat apa ditaruh di mana dan saling tersambung bagaimana) serta tabel pengalamatan yang mencatat subnet setiap bagian dan IP setiap port router, server, dan perangkat penting.",
+          "Terakhir dipilih perangkatnya: jumlah port switch, kemampuan router, jumlah access point, serta jenis kabel. Desain yang baik menyisakan ruang tumbuh, misalnya port cadangan dan subnet yang belum dipakai."
+        ],
+        "analogi": "Merancang jaringan seperti merancang rumah: tanya dulu penghuninya berapa dan kebutuhannya apa, baru gambar denah, lalu pilih bahan bangunan.",
+        "contoh": "Lab berisi 30 PC dan 1 printer membutuhkan minimal 32 alamat host, satu switch 48 port (ada sisa untuk tambahan), dan satu port router sebagai gateway.",
+        "istilah": [
+          {
+            "istilah": "Analisis kebutuhan",
+            "arti": "mengumpulkan kebutuhan pengguna sebelum merancang"
+          },
+          {
+            "istilah": "Tabel pengalamatan",
+            "arti": "daftar perangkat, port, IP, mask, dan gateway"
+          }
+        ]
+      },
+      "gambar": "tahapdesain"
+    },
+    {
+      "id": 2,
+      "judul": "Desain tingkat tinggi dan rinci (HLD dan LLD)",
+      "uraian": "HLD (High-Level Design) menggambarkan gambaran besar jaringan, sedangkan LLD (Low-Level Design) berisi rincian teknis yang siap dipasang.",
+      "poin": [
+        "HLD: lokasi, blok utama, hubungan antargedung, teknologi yang dipakai",
+        "LLD: nomor port, VLAN, IP setiap port, konfigurasi perangkat",
+        "HLD untuk menyepakati arah, LLD untuk teknisi yang memasang"
+      ],
+      "cek": {
+        "pertanyaan": "Dokumen yang memuat nomor port switch dan IP setiap port router adalah…",
+        "opsi": [
+          "HLD",
+          "LLD",
+          "Analisis kebutuhan"
+        ],
+        "benar": 1,
+        "penjelasan": "LLD (Low-Level Design) berisi rincian teknis seperti port, VLAN, dan IP. HLD hanya gambaran besar."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "HLD dibuat lebih dulu dan dibaca oleh pengambil keputusan. Isinya gambaran umum: gedung mana tersambung ke mana, di mana ruang server, apakah memakai serat optik antargedung, dan layanan apa yang disediakan.",
+          "LLD menerjemahkan HLD menjadi rincian yang bisa langsung dikerjakan teknisi: nama dan model perangkat, port mana tersambung ke perangkat mana, VLAN dan subnet tiap port, IP setiap antarmuka, serta potongan konfigurasi.",
+          "Memisahkan keduanya membuat diskusi lebih mudah: perubahan arah dibahas di HLD tanpa terganggu detail, dan pemasangan berpedoman pada LLD agar tidak ada yang dikira-kira."
+        ],
+        "analogi": "HLD seperti sketsa denah rumah untuk pemilik: kamar di mana, dapur di mana. LLD seperti gambar kerja untuk tukang: ukuran tiap dinding dan letak setiap stopkontak.",
+        "contoh": "HLD kampus: \"Gedung A dan B tersambung serat optik ke ruang server\". LLD-nya: \"Switch-A1 port Gi0/1 ke Core port Gi1/0/3, VLAN 10, IP 10.10.10.2/30\".",
+        "istilah": [
+          {
+            "istilah": "HLD",
+            "arti": "High-Level Design, rancangan gambaran besar"
+          },
+          {
+            "istilah": "LLD",
+            "arti": "Low-Level Design, rancangan rinci siap pasang"
+          }
+        ]
+      },
+      "gambar": "hldlld"
+    },
+    {
+      "id": 3,
+      "judul": "Desain hierarkis",
+      "uraian": "Jaringan besar dirancang bertingkat dalam tiga lapisan: akses (access), distribusi (distribution), dan inti (core), dengan jalur cadangan di lapisan atas.",
+      "poin": [
+        "Access: switch tempat PC, printer, dan access point tersambung",
+        "Distribution: mengumpulkan switch akses dan menerapkan aturan antar-VLAN",
+        "Core: tulang punggung cepat antargedung; diberi jalur dan perangkat cadangan"
+      ],
+      "cek": {
+        "pertanyaan": "Switch tempat PC dan printer tersambung langsung berada di lapisan…",
+        "opsi": [
+          "Core",
+          "Distribution",
+          "Access"
+        ],
+        "benar": 2,
+        "penjelasan": "Lapisan access adalah pintu masuk pengguna ke jaringan. Distribution mengumpulkan switch access, dan core menjadi tulang punggung."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Lapisan access berisi switch di setiap ruang atau lantai, tempat perangkat pengguna tersambung. Di sini biasanya diterapkan pembagian VLAN dan pengamanan port.",
+          "Lapisan distribution mengumpulkan beberapa switch access, misalnya satu per gedung, dan menjadi batas tempat routing antar-VLAN serta aturan keamanan dijalankan.",
+          "Lapisan core menghubungkan semua distribution dan ruang server dengan kecepatan tinggi. Karena gangguan di core mematikan seluruh jaringan, lapisan ini diberi perangkat dan jalur ganda. Jaringan kecil sering menggabungkan core dan distribution menjadi satu (collapsed core)."
+        ],
+        "analogi": "Desain hierarkis seperti jaringan jalan: gang di depan rumah (access), jalan kecamatan (distribution), dan jalan tol (core). Jalan tol dibuat dua jalur supaya satu kecelakaan tidak menutup seluruh kota.",
+        "contoh": "Di kampus, switch tiap ruang kelas adalah access, switch di ruang panel tiap gedung adalah distribution, dan dua switch besar di ruang server adalah core yang saling menjadi cadangan.",
+        "istilah": [
+          {
+            "istilah": "Access, distribution, core",
+            "arti": "tiga lapisan desain jaringan hierarkis"
+          },
+          {
+            "istilah": "Redundansi",
+            "arti": "perangkat atau jalur cadangan agar jaringan tetap jalan saat ada yang rusak"
+          },
+          {
+            "istilah": "Collapsed core",
+            "arti": "core dan distribution digabung untuk jaringan kecil"
+          }
+        ]
+      },
+      "gambar": "hierarkis"
+    },
+    {
+      "id": 4,
+      "judul": "Manajemen jaringan",
+      "uraian": "Jaringan dikelola dengan pemantauan (SNMP, Syslog, NTP), dokumentasi yang selalu diperbarui, dan pemeliharaan rutin.",
+      "poin": [
+        "SNMP: memantau status dan kinerja perangkat dari satu server manager",
+        "Syslog: mengumpulkan catatan kejadian; NTP: menyamakan jam semua perangkat",
+        "Dokumentasi dan pemeliharaan: topologi, tabel IP, cadangan konfigurasi, pembaruan"
+      ],
+      "cek": {
+        "pertanyaan": "Protokol yang dipakai untuk memantau perangkat jaringan dari satu server adalah…",
+        "opsi": [
+          "SNMP",
+          "DHCP",
+          "ARP"
+        ],
+        "benar": 0,
+        "penjelasan": "SNMP (Simple Network Management Protocol) dipakai server manager untuk menanyakan status dan angka kinerja ke agent di setiap perangkat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "SNMP bekerja dengan pola manager dan agent. Server manager menanyakan data ke agent di router, switch, dan server, misalnya beban CPU, lalu lintas per port, dan status port. Agent juga bisa mengirim pesan peringatan (trap) saat terjadi masalah, misalnya port mati.",
+          "Syslog mengumpulkan catatan kejadian dari semua perangkat ke satu server log, dengan tingkat keparahan 0 (darurat) sampai 7 (debug). Agar urutan kejadian di log bisa dibandingkan, jam semua perangkat disamakan dengan NTP.",
+          "Manajemen juga mencakup dokumentasi (topologi, tabel pengalamatan, daftar aset) yang selalu diperbarui, pencadangan konfigurasi, serta pemeliharaan terjadwal seperti pembaruan firmware dan penggantian perangkat tua. Pembagian tugas ini sering dirangkum dengan FCAPS: Fault, Configuration, Accounting, Performance, Security."
+        ],
+        "analogi": "Manajemen jaringan seperti merawat kendaraan: ada indikator di dasbor (SNMP), buku catatan servis (Syslog dan dokumentasi), jam yang tepat untuk mencatat kapan kejadian (NTP), dan servis berkala (pemeliharaan).",
+        "contoh": "Saat Wi-Fi gedung B mati pukul 10.15, admin membuka server log dan menemukan pesan port switch distribusi gedung B down pada pukul 10.14. Jam yang sama berkat NTP membuat penyebabnya cepat ditemukan.",
+        "istilah": [
+          {
+            "istilah": "SNMP",
+            "arti": "protokol pemantauan perangkat jaringan dengan pola manager dan agent"
+          },
+          {
+            "istilah": "Syslog",
+            "arti": "protokol pengiriman catatan kejadian ke server log"
+          },
+          {
+            "istilah": "NTP",
+            "arti": "Network Time Protocol, penyelaras jam perangkat"
+          }
+        ]
+      },
+      "gambar": "snmp"
+    },
+    {
+      "id": 5,
+      "judul": "Troubleshooting berlapis",
+      "uraian": "Masalah jaringan dicari lapis demi lapis, biasanya dari lapisan fisik ke atas, memakai perintah ipconfig, ping, tracert, dan nslookup.",
+      "poin": [
+        "Fisik dulu: kabel, lampu port, Wi-Fi tersambung atau tidak",
+        "ipconfig untuk cek IP dan gateway; ping untuk cek jangkauan",
+        "tracert untuk melihat jalur paket; nslookup untuk cek DNS"
+      ],
+      "cek": {
+        "pertanyaan": "Perintah untuk melihat jalur router yang dilewati paket menuju tujuan adalah…",
+        "opsi": [
+          "ipconfig",
+          "tracert (traceroute)",
+          "nslookup"
+        ],
+        "benar": 1,
+        "penjelasan": "tracert di Windows (traceroute di Linux) menampilkan setiap router yang dilewati. ipconfig menampilkan pengaturan IP, dan nslookup menguji DNS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pendekatan bottom-up memeriksa dari lapisan bawah: apakah kabel tersambung dan lampu port menyala, atau apakah Wi-Fi benar-benar terhubung. Banyak masalah ternyata selesai di lapisan fisik. Pendekatan lain adalah top-down (mulai dari aplikasi) dan divide-and-conquer (mulai dari tengah, misalnya langsung ping).",
+          "Setelah fisik beres, ipconfig memastikan perangkat punya IP yang benar. IP berawalan 169.254 berarti perangkat gagal mendapat IP dari DHCP. Lalu ping berurutan: ke gateway, ke IP di internet (misalnya 8.8.8.8), lalu ke nama domain.",
+          "Jika ping ke IP internet berhasil tetapi ke nama domain gagal, masalahnya di DNS; nslookup membantu memastikannya. Jika ping ke internet gagal, tracert menunjukkan di router mana paket berhenti."
+        ],
+        "analogi": "Troubleshooting berlapis seperti mencari kenapa lampu mati: cek dulu stekernya, lalu sakelar, lalu bohlam, baru meteran listrik. Tidak langsung membongkar panel.",
+        "contoh": "Laptop tidak bisa membuka situs. ipconfig menampilkan IP 169.254.10.5, tanda DHCP gagal. Setelah kabel dicolok ulang dan ipconfig /renew dijalankan, laptop mendapat IP 192.168.1.23 dan situs terbuka.",
+        "istilah": [
+          {
+            "istilah": "Bottom-up",
+            "arti": "mencari masalah dari lapisan fisik ke atas"
+          },
+          {
+            "istilah": "169.254.x.x",
+            "arti": "alamat otomatis (APIPA) saat perangkat gagal mendapat IP dari DHCP"
+          },
+          {
+            "istilah": "tracert",
+            "arti": "perintah untuk melihat jalur paket per router"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Ping 8.8.8.8 berhasil, tetapi browser gagal membuka iti.ac.id dan ping iti.ac.id menjawab \"could not find host\". Di mana kemungkinan masalahnya?",
+        "langkah": [
+          "Ping ke 8.8.8.8 berhasil berarti kabel, IP, gateway, dan routing ke internet sudah bekerja (lapisan 1 sampai 3 aman).",
+          "Ping ke nama domain gagal dengan pesan tidak menemukan host, artinya nama itu tidak bisa diterjemahkan menjadi IP.",
+          "Penerjemahan nama adalah tugas DNS, jadi jalankan nslookup iti.ac.id untuk memastikan.",
+          "Periksa alamat DNS di ipconfig /all; jika salah atau servernya tidak menjawab, ganti ke DNS yang benar."
+        ],
+        "jawaban": "Masalahnya di DNS, bukan koneksi. Koneksi ke internet sudah jalan; yang gagal adalah menerjemahkan nama domain."
+      },
+      "gambar": "troubleshoot"
+    },
+    {
+      "id": 6,
+      "judul": "Studi kasus: merancang jaringan lab",
+      "uraian": "Studi kasus menyatukan semua level: merancang jaringan lab kecil dari kebutuhan, topologi, pengalamatan, sampai pengujian.",
+      "poin": [
+        "Kebutuhan: 30 PC mahasiswa, 1 PC dosen, 1 printer, akses internet",
+        "Desain: topologi star ke switch, satu router ke internet, subnet /26",
+        "Uji: ping ke gateway dan internet, cek DNS, catat di dokumentasi"
+      ],
+      "cek": {
+        "pertanyaan": "Lab dengan 32 perangkat membutuhkan subnet terkecil…",
+        "opsi": [
+          "/26 (62 host)",
+          "/27 (30 host)",
+          "/24 (254 host)"
+        ],
+        "benar": 0,
+        "penjelasan": "32 perangkat ditambah gateway butuh minimal 33 alamat host. /27 hanya 30 host, jadi tidak cukup; /26 (62 host) cukup dan masih menyisakan ruang tumbuh."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Kebutuhan: 30 PC mahasiswa, 1 PC dosen, dan 1 printer bersama, semuanya perlu internet. Totalnya 32 perangkat ditambah 1 port router sebagai gateway, jadi butuh 33 alamat host.",
+          "Desain: topologi star dengan satu switch 48 port (sisa port untuk tambahan), dan satu router yang menghubungkan lab ke jaringan kampus. Subnet /26 (62 host) cukup. Gateway diberi host pertama, printer dan PC dosen diberi IP statis, PC mahasiswa memakai DHCP dari router.",
+          "Pengujian: dari PC mahasiswa, ping ke gateway, ping ke 8.8.8.8, lalu buka situs untuk menguji DNS, dan cetak ke printer. Hasilnya dicatat di dokumentasi bersama topologi dan tabel pengalamatan, lalu konfigurasi router dan switch dicadangkan."
+        ],
+        "analogi": "Studi kasus ini seperti ujian praktik memasak: semua teknik yang sudah dipelajari dipakai sekaligus untuk menyajikan satu hidangan lengkap.",
+        "contoh": "Kamu bisa merakit versi kecil desain ini di Lab Jar'ecom: switch, beberapa PC, router, IP satu subnet, lalu uji dengan Simple PDU dan ping.",
+        "istilah": [
+          {
+            "istilah": "Gateway",
+            "arti": "port router yang menjadi jalan keluar subnet"
+          },
+          {
+            "istilah": "Ruang tumbuh",
+            "arti": "kapasitas cadangan untuk perangkat tambahan di masa depan"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Susun tabel pengalamatan lab memakai 192.168.50.0/26: gateway, printer, PC dosen, dan rentang DHCP untuk PC mahasiswa.",
+        "langkah": [
+          "Hitung rentang /26 dari 192.168.50.0: network .0, host .1 sampai .62, broadcast .63, mask 255.255.255.192.",
+          "Gateway (port router) memakai host pertama: 192.168.50.1.",
+          "Perangkat statis diberi alamat awal berikutnya: printer 192.168.50.2, PC dosen 192.168.50.3.",
+          "Rentang DHCP untuk PC mahasiswa dimulai setelahnya, misalnya 192.168.50.10 sampai 192.168.50.60, menyisakan .4–.9 untuk perangkat statis tambahan.",
+          "Semua perangkat memakai mask 255.255.255.192, gateway 192.168.50.1, dan DNS dari kampus."
+        ],
+        "jawaban": "Gateway .1, printer .2, PC dosen .3, DHCP .10–.60, mask 255.255.255.192, broadcast .63. Sisa alamat menjadi ruang tumbuh."
+      },
+      "gambar": "studikasus"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Isi analisis kebutuhan dalam desain jaringan adalah…",
+      "opsi": [
+        "Konfigurasi setiap port switch",
+        "Daftar kode status HTTP",
+        "Hasil ping ke internet",
+        "Jumlah pengguna, layanan, lokasi, anggaran, dan rencana tumbuh"
+      ],
+      "benar": 3,
+      "penjelasan": "Analisis kebutuhan mengumpulkan siapa pengguna, layanan apa, di mana, berapa anggaran, dan pertumbuhannya, sebelum merancang apa pun."
+    },
+    {
+      "pertanyaan": "Perbedaan HLD dan LLD yang benar adalah…",
+      "opsi": [
+        "HLD gambaran besar, LLD rincian teknis siap pasang",
+        "HLD berisi IP setiap port, LLD berisi gambaran besar",
+        "Keduanya sama saja",
+        "LLD hanya dibuat untuk jaringan nirkabel"
+      ],
+      "benar": 0,
+      "penjelasan": "HLD menggambarkan arah dan blok utama; LLD merinci port, VLAN, IP, dan konfigurasi."
+    },
+    {
+      "pertanyaan": "Lapisan desain hierarkis yang menjadi tulang punggung cepat antargedung dan diberi perangkat cadangan adalah…",
+      "opsi": [
+        "Access",
+        "Core",
+        "Distribution",
+        "Physical"
+      ],
+      "benar": 1,
+      "penjelasan": "Core menghubungkan semua bagian jaringan. Karena gangguannya berdampak ke semua, core diberi redundansi."
+    },
+    {
+      "pertanyaan": "Pada jaringan kecil, lapisan core dan distribution sering digabung. Desain ini disebut…",
+      "opsi": [
+        "Collapsed core",
+        "Full mesh",
+        "Bus",
+        "Point-to-point"
+      ],
+      "benar": 0,
+      "penjelasan": "Collapsed core menggabungkan core dan distribution menjadi satu lapisan agar lebih hemat untuk jaringan kecil."
+    },
+    {
+      "pertanyaan": "Pesan peringatan yang dikirim agent SNMP ke manager saat terjadi masalah disebut…",
+      "opsi": [
+        "Lease",
+        "Ping",
+        "Trap",
+        "Frame"
+      ],
+      "benar": 2,
+      "penjelasan": "Trap dikirim agent secara otomatis, misalnya saat port mati, tanpa menunggu ditanya manager."
+    },
+    {
+      "pertanyaan": "Mengapa jam semua perangkat jaringan perlu disamakan dengan NTP?",
+      "opsi": [
+        "Agar internet lebih cepat",
+        "Agar IP tidak bentrok",
+        "Agar urutan kejadian di log bisa dibandingkan dengan tepat",
+        "Agar Wi-Fi lebih kuat"
+      ],
+      "benar": 2,
+      "penjelasan": "Saat mencari penyebab masalah, catatan dari banyak perangkat dibandingkan berdasarkan waktu. Jam yang berbeda membuat urutannya membingungkan."
+    },
+    {
+      "pertanyaan": "Laptop mendapat IP 169.254.20.7. Kemungkinan penyebabnya adalah…",
+      "opsi": [
+        "DNS salah",
+        "Laptop gagal mendapat IP dari server DHCP",
+        "Router memakai OSPF",
+        "Port 443 tertutup"
+      ],
+      "benar": 1,
+      "penjelasan": "Alamat 169.254.x.x dibuat otomatis oleh sistem operasi saat tidak ada jawaban dari DHCP."
+    },
+    {
+      "pertanyaan": "Ping ke gateway berhasil tetapi ping ke 8.8.8.8 gagal. Perintah yang paling membantu langkah berikutnya adalah…",
+      "opsi": [
+        "nslookup",
+        "arp -a",
+        "ipconfig /release",
+        "tracert 8.8.8.8"
+      ],
+      "benar": 3,
+      "penjelasan": "tracert menunjukkan di router mana paket berhenti dalam perjalanan ke 8.8.8.8, sehingga lokasi masalah bisa dipersempit."
+    },
+    {
+      "pertanyaan": "Pendekatan troubleshooting yang dimulai dari kabel dan lampu port disebut…",
+      "opsi": [
+        "Top-down",
+        "Divide-and-conquer",
+        "Bottom-up",
+        "Load balancing"
+      ],
+      "benar": 2,
+      "penjelasan": "Bottom-up memeriksa dari lapisan fisik ke atas. Top-down dimulai dari aplikasi."
+    },
+    {
+      "pertanyaan": "Pada tabel pengalamatan lab 192.168.50.0/26, alamat yang TIDAK boleh dipakai perangkat adalah…",
+      "opsi": [
+        "192.168.50.1",
+        "192.168.50.63",
+        "192.168.50.62",
+        "192.168.50.30"
+      ],
+      "benar": 1,
+      "penjelasan": "192.168.50.63 adalah alamat broadcast subnet /26 tersebut. Host yang sah adalah .1 sampai .62."
+    }
+  ]
 }

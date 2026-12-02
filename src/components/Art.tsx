@@ -431,25 +431,21 @@ export const DIAGRAMS: Record<string, Dg> = {
   firewall: { alt: 'Firewall berdiri di antara internet dan jaringan lokal, menyaring lalu lintas yang masuk', cap: 'Firewall menyaring lalu lintas antara internet dan jaringan lokal sesuai aturan.', art: box('firewall') }
 }
 
-// Diagram untuk tiap sub-topik Materi, kunci "level-subtopik". Sub-topik yang bukan konsep visual sengaja tanpa diagram.
-export const MATERI_DIAGRAM: Record<string, string> = {
-  '2-1': 'ip', '2-2': 'ipv6', '2-3': 'nat', '2-5': 'mask',
-  '3-1': 'busring', '3-2': 'startree', '3-3': 'meshhybrid', '3-4': 'nirkabel',
-  '4-1': 'osi', '4-2': 'osivstcp', '4-3': 'osivstcp', '4-5': 'firewall',
-  '5-2': 'kabelmedia', '5-3': 'rj45', '5-6': 'sinyal',
-  '6-1': 'ip', '6-3': 'nat', '6-4': 'mask', '6-5': 'cidr',
-  '7-1': 'cidr', '7-3': 'kelasc',
-  '8-1': 'routing', '8-3': 'swvsr',
-  '9-1': 'vpn', '10-2': 'fcaps', '10-3': 'snmp', '11-2': 'enkripsi', '11-5': 'firewall'
-}
-
 // Kata kunci di soal kuis yang memunculkan diagram di penjelasan (dicek berurutan).
 const QUIZ_RULES: [RegExp, string][] = [
-  [/\/2[5-9]|\/3[0-2]|jumlah host/i, 'kelasc'], [/subnetting|meminjam bit|subjaringan/i, 'cidr'], [/cidr|prefix|subnet mask|netmask|\/24|\/16|\/8/i, 'mask'],
-  [/\bbus\b|\bring\b/i, 'busring'], [/\bstar\b|\btree\b/i, 'startree'], [/\bmesh\b|hybrid/i, 'meshhybrid'],
-  [/osi|lapisan|layer/i, 'osi'], [/t568|straight|cross|rj-?45/i, 'rj45'], [/fiber|coaxial|twisted/i, 'kabelmedia'], [/analog|digital/i, 'sinyal'],
-  [/ipv6/i, 'ipv6'], [/privat|publik|nat\b/i, 'nat'], [/vpn|tunnel|terowongan/i, 'vpn'], [/fcaps/i, 'fcaps'], [/snmp/i, 'snmp'],
-  [/enkripsi|cipher|kunci publik/i, 'enkripsi'], [/firewall/i, 'firewall'], [/router|routing/i, 'routing'], [/switch/i, 'swvsr']
+  [/three-way|\bsyn\b/i, 'handshake'], [/hardening|kata sandi bawaan|telnet/i, 'hardening'], [/privat|publik|\bnat\b/i, 'nat'], [/dhcp|dora/i, 'dhcp'], [/\bdns\b|nama domain|resolver/i, 'dns'],
+  [/neighbor|solicitation|slaac/i, 'slaac'], [/link-local|fe80|::1|multicast/i, 'ipv6jenis'], [/::|singkat/i, 'ipv6singkat'], [/ipv6/i, 'ipv6'], [/\barp\b/i, 'arp'],
+  [/switch dan router|router dan switch|memisahkan broadcast domain/i, 'swvsr'], [/tabel routing|berawalan|default route|0\.0\.0\.0|ip route/i, 'tabelrouting'], [/longest|lebih spesifik|administrative distance/i, 'pilihrute'], [/\bospf\b|\brip\b|\bhop\b/i, 'ripospf'],
+  [/vlsm/i, 'vlsm'], [/network id|boleh dipasang|broadcast-nya|broadcast subnet/i, 'rentang'], [/\/2[5-9]|\/3[0-2]|jumlah host|host yang bisa/i, 'kelasc'], [/subnetting|meminjam bit|blok subnet/i, 'cidr'],
+  [/loopback|alamat yang bisa dipasang/i, 'alamatkhusus'], [/cidr|prefiks|prefix|subnet mask|netmask|\/24|\/16|\/8/i, 'mask'], [/oktet|biner/i, 'oktet'],
+  [/urutan pdu|enkapsulasi|dekapsulasi|\bpdu\b/i, 'enkapsulasi'], [/lapisan osi dari|tujuh lapisan/i, 'osi'], [/data link|sub-lapisan|\bllc\b/i, 'datalink'], [/mac address|\boui\b|heksadesimal/i, 'macaddr'], [/\bfcs\b|frame ethernet|ethertype/i, 'frameeth'], [/store-and-forward|cut-through|fragment-free/i, 'metodefwd'], [/tabel mac|tercatat|flood/i, 'tabelmac'], [/unicast|broadcast/i, 'castmode'],
+  [/\bacl\b|permit|deny/i, 'acl'], [/wpa|ssid|wi-fi tamu|802\.11/i, 'wlan'], [/kerahasiaan|keutuhan|ketersediaan|\bcia\b/i, 'cia'], [/phishing|ddos|malware|man-in-the-middle/i, 'ancaman'],
+  [/vpn|terowongan/i, 'vpn'], [/snmp|syslog|\bntp\b|trap/i, 'snmp'], [/tracert|traceroute|169\.254|bottom-up|top-down/i, 'troubleshoot'], [/\bcore\b|distribution|collapsed/i, 'hierarkis'], [/\bhld\b|\blld\b/i, 'hldlld'], [/analisis kebutuhan/i, 'tahapdesain'],
+  [/segment/i, 'enkapsulasi'], [/osi|lapisan|layer|tcp\/ip/i, 'osi'],
+  [/https?\b|kode status/i, 'http'], [/\budp\b/i, 'tcpudp'], [/nomor port|socket|port berapa|memakai port/i, 'portumum'],
+  [/intranet|ekstranet/i, 'intranet'], [/\bpan\b|\blan\b|\bman\b|\bwan\b/i, 'cakupan'],
+  [/single-mode|multimode|serat optik/i, 'fiber'], [/t568|straight|cross|rj-?45|utp/i, 'rj45'], [/fisik|logis/i, 'fisiklogis'], [/\bbus\b|\bring\b|\bstar\b|\bmesh\b|\btree\b/i, 'topologi5'],
+  [/perangkat akhir|perangkat perantara/i, 'komponen'], [/edge computing|\bsdn\b|cloud/i, 'terkini'], [/router|routing/i, 'routing'], [/switch/i, 'swvsr']
 ]
 /** Diagram yang cocok untuk satu soal kuis, atau null bila soal itu bukan konsep visual. */
 export const quizDiagram = (text: string): string | null => QUIZ_RULES.find(([re]) => re.test(text))?.[1] ?? null

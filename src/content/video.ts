@@ -371,23 +371,8 @@ export const V11: VideoMateri = {
   }
 }
 
-/**
- * Video per nomor level. Video dibuat untuk susunan 11 level yang baru (nama file level-N),
- * tetapi selama konten lama masih dipakai, tiap video dipasang di level lama yang topiknya sama.
- * Saat konten pindah ke susunan baru, kunci diganti mengikuti nomor file (level-N).
- */
-export const VIDEO: Partial<Record<number, VideoMateri>> = {
-  1: V1, // Jaringan Komputer Terkini
-  2: V5, // IP Address
-  3: V2, // Topologi Jaringan
-  4: V3, // OSI Layer vs TCP/IP
-  7: V6, // Subnetting
-  8: V8, // Protokol Routing
-  9: V10, // VPN (bagian dari Keamanan Jaringan dan WLAN)
-  10: V11, // Manajemen Jaringan
-  11: V10 // Desain Keamanan
-  // V4 (Ethernet, MAC, Switch), V7 (IPv6, ARP), dan V9 (TCP, UDP, DNS, DHCP, HTTP) belum punya level di konten lama; dipasang saat pindah ke susunan baru.
-}
+/** Video per nomor level: satu video ringkasan untuk setiap level (file level-N). */
+export const VIDEO: Partial<Record<number, VideoMateri>> = { 1: V1, 2: V2, 3: V3, 4: V4, 5: V5, 6: V6, 7: V7, 8: V8, 9: V9, 10: V10, 11: V11 }
 
 /** Video level ini, atau undefined. Di mode lokal (tanpa Supabase) video tidak ditampilkan karena filenya ada di Storage. */
 export const getVideo = (level: number): VideoMateri | undefined => (URL_SB ? VIDEO[level] : undefined)

@@ -35,8 +35,9 @@ export const SUMBER: Sumber[] = [
   {
     judul: 'Kurikulum dan materi',
     butir: [
-      'RPS Jaringan Komputer (IF432103), Program Studi Teknik Informatika, 3 SKS, semester 4: acuan urutan topik dan capaian belajar.',
-      'Materi kuliah Jaringan Komputer (P-01 sampai P-11, slide dan PDF) yang dirangkum menjadi 11 level.'
+      'RPS Jaringan Komputer (IF432103), Program Studi Teknik Informatika, 3 SKS, semester 4: acuan capaian belajar.',
+      'RPS Computer Networks Universitas Pembangunan Jaya 2025 (acuan Cisco CCNAv7 Introduction to Networks) dan RPS Jaringan Komputer Universitas Negeri Surabaya 2026: acuan susunan 11 level versi 2.',
+      'Materi kuliah Jaringan Komputer (P-01 sampai P-11, slide dan PDF): sumber contoh soal dan sebagian penjelasan.'
     ]
   },
   {
@@ -64,10 +65,11 @@ export const SUMBER: Sumber[] = [
 ]
 
 /** Versi aplikasi. Samakan dengan "version" di package.json bila diubah. */
-export const VERSI = '1.0.0'
+export const VERSI = '2.0.0'
 
 /** Riwayat perubahan, terbaru di atas. */
 export const CHANGELOG: { tanggal: string; isi: string }[] = [
+  { tanggal: '2 Des 2026', isi: 'Versi 2.0.0. Materi disusun ulang menjadi 11 level baru mengikuti RPS terbaru: Ethernet dan switch, IPv6 dan ARP, serta TCP, UDP, DNS, DHCP, dan HTTP kini punya level sendiri. Setiap level dibuka dengan video ringkasan (bab, subtitle, transkrip, dan pertanyaan Coba pikir), setiap sub-topik punya gambar penjelas dengan teks yang lebih ringkas, dan semua kuis diganti. Karena susunan level berubah, progres belajar dimulai ulang dari Level 1.' },
   { tanggal: '28 Nov 2026', isi: 'Materi Level 9 (VPN) dan Level 10 (Manajemen Jaringan) disesuaikan dengan slide kuliah, termasuk soal kuisnya. Misi Lab yang selesai kini tersimpan di akun sehingga ikut pindah perangkat. Di ponsel, misi Lab memberi ruang lebih luas untuk area kerja. Aplikasi kini memberi tahu saat versi baru tersedia.' },
   { tanggal: '28 Nov 2026', isi: 'Semua 11 level kini punya Penjelasan lengkap; Level 8 sampai 11 (Routing, VPN, Manajemen Jaringan, Keamanan) ditambah contoh soal RIP dan RSA. Bar atas kini selalu menampilkan judul bagian (misalnya Lab: Rakit, Lab: Simulasi, Progres: Ringkasan).' },
   { tanggal: '28 Nov 2026', isi: 'Penjelasan lengkap dan contoh soal bertahap kini juga ada di Level 4 sampai 7 (OSI dan TCP/IP, Physical Layer, Netmask, Subnetting).' },
