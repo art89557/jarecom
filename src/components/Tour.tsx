@@ -39,10 +39,22 @@ export default function Tour({ steps: custom, onClose }: { steps?: TourStep[]; o
   useDialog(card, close, false)
 
   // Langkah yang sasarannya tidak ada di layar dilewati tanpa galat.
+  // Halaman tujuan bisa belum selesai tampil saat tur dibuka (mis. "Ulangi tur" dari Bantuan pindah ke Beranda),
+  // jadi sasaran diperiksa ulang beberapa kali sampai semuanya ada atau waktunya habis (sekitar 1 detik).
   useEffect(() => {
-    const ok = all.filter((s) => findTarget(s.target))
-    if (ok.length === 0) close()
-    else setSteps(ok)
+    let n = 0, t = 0
+    const check = () => {
+      const ok = all.filter((s) => findTarget(s.target))
+      if (ok.length === all.length || n >= 8) {
+        if (ok.length === 0) close()
+        else setSteps((prev) => (prev.length === ok.length ? prev : ok))
+        return
+      }
+      if (ok.length > 0) setSteps((prev) => (prev.length === 0 ? ok : prev))
+      n++; t = window.setTimeout(check, 120)
+    }
+    check()
+    return () => window.clearTimeout(t)
   }, [close, all])
 
   // Cek sekali file rekaman suara; saat tur ditutup suara dihentikan.
