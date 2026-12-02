@@ -30,7 +30,9 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 - Tur: `TOUR_STEPS` (tur aplikasi versi 2, 4 langkah, rekaman public/voice/tur-1.mp3 sampai tur-4.mp3; tanpa file memakai suara perangkat) dan `LAB_TOUR_STEPS` (tur Lab, 5 langkah, suara perangkat). Komponen src/components/Tour.tsx; sasaran ditandai atribut `data-tour`.
 
 ## Onboarding v2 (Des 2026)
-- Alur: Splash (1 layar + soal contoh = cek sub-topik 1 Level 1, diambil dari level-1.json) > Daftar > /cek-email > tautan email ke /materi/1 > sambutan + perayaan cek pertama > tur 4 langkah di Beranda > ajakan pasang di halaman Materi selesai Level 1.
+- Splash pembuka: src/components/LaunchSplash.tsx (logo beranimasi sekitar 1 detik, hanya saat dibuka dari / atau /beranda, ketuk untuk melewati, diam saat animasi dikurangi), didahului splash statis di index.html (kelas pre-splash). Latar #2457F5 = background_color manifest. Gambar pembuka iOS di public/splash (tidak di-precache).
+- Halaman / (Splash di Auth.tsx): 2 slide manfaat + slide 3 soal contoh; Lewati ke slide 3; perangkat yang pernah melihat atau pernah masuk langsung ke slide 3 (jarecom:intro2).
+- Alur: Splash (slide + soal contoh = cek sub-topik 1 Level 1, diambil dari level-1.json) > Daftar > /cek-email > tautan email ke /materi/1 > sambutan + perayaan cek pertama > tur 4 langkah di Beranda > ajakan pasang di halaman Materi selesai Level 1.
 - Akun baru ditandai `onb: 2` di metadata akun (User.baru). Hanya akun ini yang mendapat sambutan, perayaan, tur otomatis, dan ajakan pasang. Tur dilihat: `tour2_done` di metadata akun dan jarecom:tur2:... di perangkat.
 - Penanda sekali tampil dan penahan peristiwa pasang aplikasi ada di src/lib/onboarding.ts (diuji di onboarding.test.ts). Tidak ada perubahan skema atau XP.
 - signUp mengirim `emailRedirectTo` = origin + /materi/1; URL ini wajib ada di Redirect URLs pengaturan Auth Supabase. Kirim ulang memakai auth.resend (jeda 60 detik di aplikasi). Email konfirmasi tetap wajib.

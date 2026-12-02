@@ -12,6 +12,12 @@ export const seen = (f: Flag, uid: string): boolean => get(fk(f, uid)) === '1'
 /** Catat penanda sekali tampil. */
 export const markSeen = (f: Flag, uid: string) => put(fk(f, uid), '1')
 
+// ===== Slide perkenalan di Splash (per perangkat, bukan per akun) =====
+const IK = 'jarecom:intro2'
+/** Perangkat ini sudah melihat slide perkenalan atau pernah masuk? Jika ya, Splash langsung ke soal contoh. */
+export const introSeen = (): boolean => get(IK) === '1'
+export const markIntroSeen = () => put(IK, '1')
+
 // ===== Tur Beranda versi 2 =====
 const tk = (uid: string) => `jarecom:tur2:${uid}`
 const tn = (uid: string) => `jarecom:tur2-n:${uid}`

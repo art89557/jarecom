@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => ({
         description: 'Belajar Jaringan Komputer level demi level',
         lang: 'id',
         theme_color: '#2457F5',
-        background_color: '#F4F6FA',
+        background_color: '#2457F5',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => ({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
-      workbox: { navigateFallback: '/index.html', globPatterns: ['**/*.{js,css,html,svg,png,wav,mp3,woff2}'] }
+      workbox: { navigateFallback: '/index.html', globPatterns: ['**/*.{js,css,html,svg,png,wav,mp3,woff2}'], globIgnores: ['splash/**'] /* gambar pembuka iOS dimuat iOS sendiri, tidak perlu disimpan semua */ }
     })
   ],
   test: { environment: 'node', include: ['src/**/*.test.ts'] }

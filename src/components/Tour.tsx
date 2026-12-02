@@ -35,6 +35,13 @@ export default function Tour({ steps: custom, onClose }: { steps?: TourStep[]; o
     if (user && !user.tourSeen) void repo.markTourSeen().then(refresh).catch(() => { /* abaikan */ })
   }, [user, setTour, refresh, onClose])
 
+  // Elemen yang fokus sebelum tur dibuka; fokus dikembalikan ke sana saat tur ditutup (pengguna keyboard tidak tersesat).
+  const asal = useRef<HTMLElement | null>(document.activeElement instanceof HTMLElement ? document.activeElement : null)
+  useEffect(() => () => {
+    const el = asal.current
+    if (el && el.isConnected && el !== document.body) window.setTimeout(() => el.focus({ preventScroll: true }), 0)
+  }, [])
+
   // Kartu tur berperilaku sebagai dialog: Esc menutup dan Tab berputar di dalamnya.
   useDialog(card, close, false)
 

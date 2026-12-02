@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { getLevel } from '../content'
-import { Icon } from '../components/icons'
-import { getPending, setPending, linkWasExpired, clearLinkExpired } from '../lib/onboarding'
+import { Icon, LevelBadge } from '../components/icons'
+import { LabThumb } from '../components/Art'
+import { getPending, setPending, linkWasExpired, clearLinkExpired, introSeen, markIntroSeen } from '../lib/onboarding'
 import { AppError } from '../lib/repo'
 import { textSize } from '../lib/prefs'
 import { repo } from '../lib'
@@ -14,22 +15,97 @@ import { Back, ErrorMsg, Logo, Netty, type Pose } from '../components/ui'
 /** Soal contoh di Splash: sama dengan cek pemahaman sub-topik 1 Level 1 (diambil langsung dari isi level). */
 const CONTOH = getLevel(1)!.subtopik[0].cek
 
-/** Layar pembuka (/): satu kalimat nilai dan satu soal contoh sebelum diminta mendaftar. Jika sudah masuk, langsung ke Beranda.
+/** Dua slide perkenalan sebelum soal contoh (slide ketiga). Isinya manfaat, bukan cara memakai tombol. */
+const INTRO: { pose: Pose; judul: string; teks: string; art: 'level' | 'lab' }[] = [
+  { pose: 'halo', art: 'level', judul: '11 level, dari dasar sampai desain jaringan', teks: 'Tiap level dibuka video ringkasan 2 menit, lalu sub-topik singkat bergambar dan kuis 10 soal.' },
+  { pose: 'menunjuk', art: 'lab', judul: 'Praktik di Lab seperti Packet Tracer', teks: '12 misi merakit jaringan: pasang perangkat, sambungkan kabel, lalu uji dengan ping.' }
+]
+const TOTAL = INTRO.length + 1
+
+/** Gambar slide perkenalan: jalur level dengan lencana, atau topologi Lab. */
+function IntroArt({ art }: { art: 'level' | 'lab' }) {
+  if (art === 'lab') return <div className="paper w-full max-w-[300px] rounded-[22px] border-[1.5px] border-line bg-white p-4"><div className="aspect-[4/3]"><LabThumb n={3} t="open" /></div></div>
+  return (
+    <div className="flex items-end justify-center gap-3" aria-hidden="true">
+      <div className="flex flex-col items-center gap-1"><LevelBadge level={1} state="gold" size={76} /><span className="text-sm font-semibold text-ink-soft">Level 1</span></div>
+      <div className="mb-8 flex flex-col items-center gap-1"><LevelBadge level={2} state="got" size={76} /><span className="text-sm font-semibold text-ink-soft">Level 2</span></div>
+      <div className="flex flex-col items-center gap-1"><LevelBadge level={3} state="off" size={76} /><span className="text-sm font-semibold text-ink-soft">Level 3</span></div>
+    </div>
+  )
+}
+
+/** Layar pembuka (/): dua slide manfaat, lalu satu soal contoh sebelum diminta mendaftar. Jika sudah masuk, langsung ke Beranda.
+ *  Perangkat yang pernah melihat perkenalan (atau pernah masuk) langsung ke slide soal contoh.
  *  Jawaban soal contoh tidak disimpan dan tidak memberi XP. */
 export function Splash() {
   const { user, ready } = useApp()
+  const [slide, setSlide] = useState(() => (introSeen() ? INTRO.length : 0))
   const [pick, setPick] = useState<number | null>(null) // opsi soal contoh yang dipilih
   const wide = useWide()
-  if (ready && user) return <Navigate to="/beranda" replace />
+  const h1 = useRef<HTMLHeadingElement>(null)
+  const geser = useRef<number | null>(null) // posisi awal sentuhan untuk geser kiri/kanan
+  const pertama = useRef(true)
+  // Pindah slide: fokus ke judul slide baru (tidak saat halaman pertama dibuka). Slide soal = perkenalan dianggap sudah dilihat.
+  useEffect(() => {
+    if (slide === INTRO.length) markIntroSeen()
+    if (pertama.current) { pertama.current = false; return }
+    h1.current?.focus()
+  }, [slide])
+  if (ready && user) { markIntroSeen(); return <Navigate to="/beranda" replace /> }
   const ok = pick !== null && pick === CONTOH.benar
+  const besar = textSize() === 'sangat-besar'
+  const ke = (k: number) => setSlide(Math.max(0, Math.min(TOTAL - 1, k)))
+  const touch = {
+    onTouchStart: (e: React.TouchEvent) => { geser.current = e.touches[0].clientX },
+    onTouchEnd: (e: React.TouchEvent) => {
+      if (geser.current === null) return
+      const dx = e.changedTouches[0].clientX - geser.current; geser.current = null
+      if (Math.abs(dx) > 60) ke(slide + (dx < 0 ? 1 : -1))
+    }
+  }
+  // Titik penanda slide, bisa diketuk untuk kembali ke slide sebelumnya.
+  const dots = (
+    <div className="flex items-center gap-1" aria-label="Pilih slide">
+      {Array.from({ length: TOTAL }, (_, k) => (
+        <button key={k} type="button" onClick={() => ke(k)} aria-label={`Slide ${k + 1} dari ${TOTAL}`} aria-current={k === slide ? 'step' : undefined}
+          className="flex h-11 min-w-[28px] items-center justify-center"><span className={`h-2.5 rounded-full transition-all ${k === slide ? 'w-7 bg-primary' : 'w-2.5 bg-line'}`} /></button>
+      ))}
+    </div>
+  )
+
+  if (slide < INTRO.length) {
+    const s = INTRO[slide]
+    return (
+      <main {...touch} className="mx-auto flex min-h-screen w-full max-w-[440px] flex-col gap-5 px-6 pb-8 pt-6 md:max-w-[1040px] md:justify-center">
+        <div className="flex items-center justify-between">
+          <Logo size={36} />
+          <button type="button" onClick={() => ke(INTRO.length)} className="inline-flex min-h-[44px] items-center rounded-xl px-2 font-semibold text-ink-soft hover:text-ink hover:underline">Lewati</button>
+        </div>
+        <div key={slide} className="rise flex flex-1 flex-col items-center justify-center gap-6 text-center md:flex-row-reverse md:gap-14 md:text-left">
+          <div className="flex flex-col items-center gap-4 md:flex-1">
+            <Netty pose={s.pose} size={besar ? 88 : wide ? 150 : 118} label="Netty, maskot Jar’ecom" />
+            <IntroArt art={s.art} />
+          </div>
+          <div className="flex flex-col items-center gap-3 md:flex-1 md:items-start">
+            <p className="text-sm font-semibold text-primary">{slide + 1} dari {TOTAL}</p>
+            <h1 ref={h1} tabIndex={-1} className="text-[28px] font-bold leading-tight tracking-tight outline-none md:text-[36px]">{s.judul}</h1>
+            <p className="max-w-[380px] text-base leading-relaxed text-ink-soft">{s.teks}</p>
+            {wide && <div className="mt-3 flex w-full max-w-[400px] items-center justify-between gap-3">{dots}<button type="button" className="btn !w-auto px-8" onClick={() => ke(slide + 1)}>Lanjut</button></div>}
+          </div>
+        </div>
+        {!wide && <div className="flex flex-col items-center gap-3">{dots}<button type="button" className="btn" onClick={() => ke(slide + 1)}>Lanjut</button></div>}
+      </main>
+    )
+  }
+
   const pose: Pose = pick === null ? 'halo' : ok ? 'rayakan' : 'berpikir'
   return (
-    <main className="mx-auto grid min-h-screen w-full max-w-[440px] content-center gap-6 px-6 pb-8 pt-10 md:max-w-[1040px] md:grid-cols-2 md:items-center md:gap-12">
+    <main {...touch} className="mx-auto grid min-h-screen w-full max-w-[440px] content-center gap-6 px-6 pb-8 pt-10 md:max-w-[1040px] md:grid-cols-2 md:items-center md:gap-12">
       <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
         <Logo />
         {/* Teks sangat besar: Netty mengecil supaya tombol tetap terlihat di layar 360 x 640. */}
-        <Netty pose={pose} size={textSize() === 'sangat-besar' ? 96 : wide ? 160 : 120} label="Netty, maskot Jar’ecom" />
-        <h1 className="text-[28px] font-bold leading-tight tracking-tight md:text-[36px]">Paham jaringan komputer, satu level demi satu level</h1>
+        <Netty pose={pose} size={besar ? 96 : wide ? 160 : 120} label="Netty, maskot Jar’ecom" />
+        <h1 ref={h1} tabIndex={-1} className="text-[28px] font-bold leading-tight tracking-tight outline-none md:text-[36px]">Paham jaringan komputer, satu level demi satu level</h1>
         <p className="max-w-[360px] text-base leading-relaxed text-ink-soft">11 level singkat, lengkap dengan gambar, video, dan Lab.</p>
         {wide && <div className="flex w-full max-w-[400px] flex-col gap-3"><SplashCta /></div>}
       </div>
@@ -56,6 +132,7 @@ export function Splash() {
         </div>
       </section>
       {!wide && <div className="flex flex-col gap-3"><SplashCta /></div>}
+      <div className="flex justify-center md:col-span-2">{dots}</div>
     </main>
   )
 }
@@ -161,7 +238,7 @@ export function Login() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setBusy(true); setErr(''); setCode(undefined)
-    try { setUser(await repo.signIn(email, pw)); clearLinkExpired(); nav('/beranda') } catch (x) { setErr((x as Error).message); setCode((x as AppError).code) } finally { setBusy(false) }
+    try { setUser(await repo.signIn(email, pw)); clearLinkExpired(); markIntroSeen(); nav('/beranda') } catch (x) { setErr((x as Error).message); setCode((x as AppError).code) } finally { setBusy(false) }
   }
   const belum = code === 'belum-konfirmasi'
   return (
@@ -219,6 +296,7 @@ export function Register() {
     setBusy(true)
     try {
       const u = await repo.signUp(f.name, f.email, f.pw)
+      markIntroSeen()
       if (u) { setPending(null); setUser(u); nav('/materi/1'); return }
       const p = { name: f.name.trim(), email: f.email.trim() }
       setPending(p)
