@@ -4,7 +4,8 @@ import type { Pose } from '../components/ui'
 import { Link } from 'react-router-dom'
 import { LEVELS, type LevelContent } from '../content'
 import { badgeState, isUnlocked, latestBadge, levelPctLive, nextLevel, nodeState, quizAvailable, type Progress } from '../lib/engine'
-import { getDoneSubtopics } from '../lib/position'
+import { getDoneSubtopics, videoLocks } from '../lib/position'
+import { getVideo } from '../content/video'
 import { useApp } from '../state'
 import { Icon, LevelBadge, type IconName } from '../components/icons'
 import { Netty, Ring } from '../components/ui'
@@ -92,7 +93,10 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
   const [chest, setChest] = useState(false)
   const fakta = lv.subtopik[(chestAt - 1) % lv.subtopik.length]
   const lockMsg = () => { onLock(`Kuis Level ${n} terbuka setelah semua sub-topik selesai.`); setMood(['khawatir', 'Kuisnya masih terkunci. Selesaikan materinya dulu ya.']) }
-  const nettyAt = activeIdx >= 0 ? activeIdx : -1
+  // Node video ringkasan di awal jalur (hanya jika level punya video). Selama belum dituntaskan, sub-topik 1 terkunci.
+  const video = getVideo(n)
+  const vLock = videoLocks(uid, n, !!video, levelDone)
+  const nettyAt = vLock ? -2 : activeIdx >= 0 ? activeIdx : -1
   const netty = (dx: number) => (
     <span className={`absolute top-0 hidden min-[380px]:block ${dx > 20 ? 'right-full mr-3' : 'left-full ml-3'}`}>
       {/* Gelembung hanya di layar lebar; di HP cukup Netty supaya jalur tidak melebar ke samping. */}
@@ -101,8 +105,23 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
     </span>
   )
   const items: ReactNode[] = []
+  if (video) {
+    const vdx = dxOf(items.length)
+    items.push(
+      <Node key="video" kind={vLock ? 'act' : 'done'} icon={vLock ? 'play' : 'check'} to={`/materi/${n}?sub=0`} dx={vdx} label="Video ringkasan"
+        aria={`Video ringkasan Level ${n}, ${vLock ? 'tonton dulu untuk membuka sub-topik 1' : 'sudah ditonton'}`}
+        extra={nettyAt === -2 ? netty(vdx) : null} />
+    )
+  }
   lv.subtopik.forEach((s, i) => {
     const st = nodeState(i, doneCount, levelDone)
+    if (i === 0 && vLock) {
+      items.push(
+        <Node key={s.id} kind="lock" icon="lock" dx={dxOf(items.length)} label={s.judul} aria={`${s.judul}, terkunci sampai video ringkasan ditonton`}
+          onLock={() => { onLock('Tonton video ringkasan dulu untuk membuka sub-topik 1.'); setMood(['menunjuk', 'Tonton videonya dulu, ya. Cuma sekitar 2 menit.']) }} />
+      )
+      return
+    }
     const kind: Kind = st === 'done' ? 'done' : st === 'active' ? 'act' : 'next'
     const icon: IconName = st === 'done' ? 'check' : st === 'active' ? 'play' : 'book'
     const dx = dxOf(items.length)

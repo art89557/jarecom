@@ -7,7 +7,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { getLevel } from '../content'
 import { repo } from '../lib'
 import { isUnlocked, levelPct, PASS_SCORE } from '../lib/engine'
-import { getAnsweredCheck, getDoneSubtopics, setAnsweredCheck, setDoneSubtopics } from '../lib/position'
+import { getAnsweredCheck, getVideoDone, setVideoDone, videoLocks, getDoneSubtopics, setAnsweredCheck, setDoneSubtopics } from '../lib/position'
 import { play } from '../lib/sound'
 import { useApp } from '../state'
 import { useFromHere } from '../lib/backlink'
@@ -39,6 +39,9 @@ export default function Material() {
   const tAwal = params.has('t') ? Math.max(0, Number(params.get('t')) || 0) : undefined
   const wantVideo = params.get('sub') === '0' || tAwal !== undefined
   const video = getVideo(n) // video ringkasan level, ditampilkan sebagai langkah pembuka
+  // Video wajib dituntaskan (ditonton sampai akhir atau transkrip dibaca) sebelum sub-topik 1, hanya untuk level yang belum dimulai.
+  const [kunci, setKunci] = useState(false)
+  const [baruBuka, setBaruBuka] = useState(false) // video baru saja dituntaskan, untuk pengumuman
 
   // Saat halaman dibuka:
   // - Ada ?sub=k dan sub-topik itu sudah pernah dicapai: buka sub-topik k.
@@ -50,10 +53,12 @@ export default function Material() {
     const reach = alreadyDone ? total - 1 : Math.min(getDoneSubtopics(user.id, n), total - 1)
     const k = want >= 1 && want <= total ? want - 1 : -1
     const at = k < 0 ? last : k <= reach ? k : reach
-    setFarNote(k > reach)
+    const terkunci = videoLocks(user.id, n, !!video, alreadyDone)
+    setKunci(terkunci)
+    setFarNote(k > reach && !terkunci)
     setIdx(at)
     // Langkah video: diminta lewat ?sub=0 / ?t, atau saat baru mulai membaca level ini (belum ada sub-topik yang dilewati).
-    setVid(!!video && (wantVideo || (k < 0 && !alreadyDone && getDoneSubtopics(user.id, n) === 0)))
+    setVid(!!video && (terkunci || wantVideo || (k < 0 && !alreadyDone && getDoneSubtopics(user.id, n) === 0)))
     // Cek di sub-topik ini sudah dijawab benar sebelum pindah menu: tampilkan lagi jawabannya, tidak perlu menjawab ulang.
     setPicked(!alreadyDone && getAnsweredCheck(user.id, n) === at ? lv.subtopik[at].cek.benar : null)
   }, [user, n, lv, total, alreadyDone, want, wantVideo, video])
@@ -69,7 +74,7 @@ export default function Material() {
   // Sub-topik yang sudah pernah dilewati boleh dibuka lagi dan dilewati tanpa menjawab ulang cek pemahaman.
   const reached = alreadyDone ? total : Math.min(getDoneSubtopics(user?.id ?? '', n), total)
   const passedHere = idx < reached
-  const go = (k: number) => { setVid(false); setIdx(k); setPicked(null); setFarNote(false); window.scrollTo(0, 0) }
+  const go = (k: number) => { if (kunci) return; setVid(false); setIdx(k); setPicked(null); setFarNote(false); window.scrollTo(0, 0) }
   const keVideo = () => { setVid(true); setFarNote(false); window.scrollTo(0, 0) }
 
   // Pilih jawaban cek pemahaman; setelah benar, pilihan dikunci.
@@ -112,7 +117,7 @@ export default function Material() {
             ? <span aria-current="step" className="flex min-h-[24px] w-8 shrink-0 items-center"><span className="h-2.5 w-full rounded-full bg-primary" /></span>
             : <button type="button" onClick={keVideo} aria-label="Buka video ringkasan" className="flex min-h-[24px] w-8 shrink-0 items-center"><span className="h-2.5 w-full rounded-full bg-primary hover:opacity-80" /></button>)}
           {lv.subtopik.map((x, k) => {
-            const open = k <= reached && (vid || k !== idx)
+            const open = !kunci && k <= reached && (vid || k !== idx)
             const cls = `h-2.5 flex-1 rounded-full ${!vid && k <= idx ? 'bg-primary' : k < reached ? 'bg-[#93A9F5]' : 'bg-line'}`
             return open
               ? <button key={x.id} type="button" onClick={() => go(k)} aria-label={`Buka sub-topik ${k + 1}: ${x.judul}`} className="flex min-h-[24px] flex-1 items-center"><span className={`${cls} w-full hover:opacity-80`} /></button>
@@ -122,11 +127,13 @@ export default function Material() {
       </div>
       {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
       {vid && video ? (
-        // Langkah pembuka: video ringkasan. Tidak wajib ditonton; tombol lanjut langsung aktif.
+        // Langkah pembuka: video ringkasan. Di level yang belum dimulai, sub-topik 1 terbuka setelah video ditonton sampai akhir atau transkripnya dibaca.
         <>
-          <p className="text-base leading-[1.7] md:text-[17px]">Tonton dulu ringkasannya sekitar 2 menit, lalu pelajari detailnya di {total} sub-topik berikutnya. Tidak bisa memutar video? Baca transkripnya, atau langsung lanjut.</p>
-          <VideoMateri data={video} mulai={tAwal} />
-          <button type="button" className="btn gap-2" onClick={() => go(idx)}>
+          <p className="text-base leading-[1.7] md:text-[17px]">Tonton dulu ringkasannya sekitar 2 menit, lalu pelajari detailnya di {total} sub-topik berikutnya.{kunci ? ' Sub-topik 1 terbuka setelah videonya selesai ditonton. Tidak bisa memutar video? Buka Transkrip video, baca, lalu tekan Saya sudah membaca transkrip.' : ''}</p>
+          <VideoMateri data={video} mulai={tAwal} selesai={!kunci && !!user && getVideoDone(user.id, n)} onSelesai={user ? () => { setVideoDone(user.id, n); if (kunci) setBaruBuka(true); setKunci(false) } : undefined} />
+          {baruBuka && <p role="status" className="help flex items-center gap-2 rounded-xl bg-pass-soft px-3 py-2 text-pass-ink"><Icon name="check" size={18} sw={2.6} />Mantap, sub-topik 1 sudah terbuka.</p>}
+          {kunci && <p role="status" className="help flex items-center gap-2 rounded-xl bg-primary-soft px-3 py-2"><Icon name="lock" size={18} sw={2.4} />Selesaikan videonya dulu untuk membuka sub-topik 1.</p>}
+          <button type="button" className="btn gap-2" disabled={kunci} onClick={() => go(idx)}>
             {idx === 0 && !alreadyDone ? 'Mulai sub-topik 1' : `Lanjut ke sub-topik ${idx + 1}`}<Icon name="arrow" size={20} sw={2.4} />
           </button>
         </>

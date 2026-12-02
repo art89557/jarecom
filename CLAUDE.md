@@ -18,6 +18,7 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 
 ## Lab dan alur belajar
 - Konten versi 2 (Des 2026): 11 level baru di src/content/level-N.json; gambar tiap sub-topik lewat kolom `gambar` (kunci DIAGRAMS di src/components/Art.tsx); video 1:1 per level (src/content/video.ts). konten-baru/ adalah salinan kerja; src/content yang dipakai aplikasi.
+- Video ringkasan wajib dituntaskan (ditonton sampai akhir atau transkrip ditandai sudah dibaca) sebelum sub-topik 1, hanya di level yang belum dimulai: `videoLocks` di src/lib/position.ts, penanda di perangkat (jarecom:vid2:...), tanpa XP dan tanpa skema. Peta Materi menampilkan node Video ringkasan di awal jalur.
 - Mengganti susunan level butuh reset progres server: supabase/migrasi-v2.sql (jalankan sekali saat merge, bersama seed baru). Posisi baca di perangkat memakai kunci pos2/cek2 dan mode lokal memakai `konten` di jarecom:db, supaya progres lama tidak terbawa.
 - Kode Lab ada di src/pages/lab/ (LabList, LabPlay, DeviceDialog, parts); logika murni di src/lib/lab.ts (diuji di lab.test.ts).
 - `missionTools(n)` menentukan alat yang tampil per misi: kabel manual dari misi 7, Hub dan Simulation dari misi 8, Router dari misi 10. Tombol "Semua alat" menampilkan semuanya. Pesan Netty untuk alat baru ada di `NEW_TOOL_TIPS` (src/lib/tour.ts).

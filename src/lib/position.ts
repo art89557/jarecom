@@ -29,3 +29,18 @@ export const getAnsweredCheck = (uid: string, n: number): number => {
 export const setAnsweredCheck = (uid: string, n: number, idx: number) => {
   try { if (idx < 0) localStorage.removeItem(ck(uid, n)); else localStorage.setItem(ck(uid, n), String(idx)) } catch { /* abaikan */ }
 }
+
+// Video ringkasan level sudah ditonton sampai akhir atau transkripnya sudah dibaca. Syarat membuka sub-topik 1
+// di level yang belum dimulai. Disimpan di perangkat saja (tidak memberi XP, tidak mengubah skema).
+const vk = (uid: string, n: number) => `jarecom:vid2:${uid}:${n}`
+/** Apakah video level n sudah dituntaskan di perangkat ini. */
+export const getVideoDone = (uid: string, n: number): boolean => {
+  try { return localStorage.getItem(vk(uid, n)) === '1' } catch { return true }
+}
+/** Tandai video level n sudah dituntaskan. */
+export const setVideoDone = (uid: string, n: number) => {
+  try { localStorage.setItem(vk(uid, n), '1') } catch { /* abaikan */ }
+}
+/** Sub-topik 1 masih terkunci menunggu video: level punya video, belum ada sub-topik yang dilewati, materi belum selesai, dan video belum dituntaskan. */
+export const videoLocks = (uid: string, n: number, hasVideo: boolean, levelDone: boolean): boolean =>
+  hasVideo && !levelDone && getDoneSubtopics(uid, n) === 0 && !getVideoDone(uid, n)

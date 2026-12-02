@@ -8,11 +8,13 @@ import { type VideoMateri as V, fmtDetik, videoPoster, videoSrc, videoVtt } from
 import { Icon } from './icons'
 import { Netty } from './Netty'
 
-export function VideoMateri({ data, mulai }: { data: V; mulai?: number }) {
+/** `onSelesai` (opsional): dipanggil sekali saat video diputar sampai akhir atau transkrip ditandai sudah dibaca. `selesai`: syarat itu sudah terpenuhi. */
+export function VideoMateri({ data, mulai, onSelesai, selesai }: { data: V; mulai?: number; onSelesai?: () => void; selesai?: boolean }) {
   const [gagal, setGagal] = useState(false) // video tidak bisa dimuat (biasanya karena offline)
   const [now, setNow] = useState(0) // posisi putar sekarang, untuk menandai bab aktif
   const ref = useRef<HTMLVideoElement>(null)
   const box = useRef<HTMLElement>(null)
+  const tuntas = () => { if (onSelesai && !selesai) onSelesai() }
 
   // Datang dari "Tonton lagi": muat metadata saja, pindah ke detik yang diminta, lalu gulir ke video.
   useEffect(() => {
@@ -60,7 +62,8 @@ export function VideoMateri({ data, mulai }: { data: V; mulai?: number }) {
             crossOrigin="anonymous"
             poster={videoPoster(data)}
             onError={() => setGagal(true)}
-            onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
+            onTimeUpdate={(e) => { const v = e.currentTarget; setNow(v.currentTime); if (v.duration && v.currentTime >= v.duration - 3) tuntas() }}
+            onEnded={tuntas}
           >
             <source src={videoSrc(data)} type="video/mp4" onError={() => setGagal(true)} />
             <track kind="captions" src={videoVtt(data)} srcLang="id" label="Indonesia" default />
@@ -104,6 +107,9 @@ export function VideoMateri({ data, mulai }: { data: V; mulai?: number }) {
         </summary>
         <div className="flex flex-col gap-2 border-t border-line px-3 pb-3 pt-2 text-[15px] leading-[1.7]">
           {data.transkrip.map((p) => <p key={p}>{p}</p>)}
+          {onSelesai && (selesai
+            ? <p className="flex items-center gap-1.5 text-sm font-semibold text-pass-ink"><Icon name="check" size={18} sw={2.6} />Video atau transkrip sudah dituntaskan</p>
+            : <button type="button" className="btn2 mt-1" onClick={tuntas}>Saya sudah membaca transkrip</button>)}
         </div>
       </details>
     </section>
