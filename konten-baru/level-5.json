@@ -1,0 +1,357 @@
+{
+  "level": 5,
+  "judul": "Pengalamatan IPv4",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 6) dan RPS Jaringan Komputer UNESA 2026 (minggu 6); contoh soal biner dan netmask dari materi Level 2 dan 6 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Struktur IPv4",
+      "uraian": "Alamat IPv4 panjangnya 32 bit, dibagi menjadi empat oktet 8 bit, dan ditulis sebagai empat angka desimal 0 sampai 255 yang dipisah titik.",
+      "poin": [
+        "Contoh: 192.168.1.10 terdiri dari oktet 192, 168, 1, dan 10",
+        "Setiap oktet 8 bit, jadi nilainya 0 sampai 255",
+        "Total sekitar 4,3 miliar alamat (2 pangkat 32)"
+      ],
+      "cek": {
+        "pertanyaan": "Berapa panjang alamat IPv4?",
+        "opsi": [
+          "48 bit",
+          "32 bit",
+          "128 bit"
+        ],
+        "benar": 1,
+        "penjelasan": "IPv4 panjangnya 32 bit (4 oktet × 8 bit). Yang 48 bit adalah MAC address, dan yang 128 bit adalah IPv6."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Komputer menyimpan IP address sebagai 32 angka biner (0 dan 1). Karena 32 digit biner sulit dibaca manusia, alamat itu dipotong menjadi 4 bagian 8 bit yang disebut oktet, lalu setiap oktet ditulis dalam desimal.",
+          "Satu oktet berisi 8 bit dengan nilai posisi 128, 64, 32, 16, 8, 4, 2, 1. Jika semua bit bernilai 1, hasilnya 255; jika semua 0, hasilnya 0. Itu sebabnya angka seperti 256 atau 300 tidak pernah muncul di IPv4.",
+          "IP address bekerja di lapisan Network dan dipakai router untuk mengantar paket antarjaringan, berbeda dengan MAC address yang hanya berlaku di satu jaringan lokal."
+        ],
+        "analogi": "IP address seperti alamat rumah lengkap: nama jalan menunjukkan wilayahnya, nomor rumah menunjukkan rumah yang mana. Kurir antarkota membaca alamat ini untuk menentukan arah.",
+        "contoh": "Ketik ipconfig di Command Prompt Windows. Baris IPv4 Address, misalnya 192.168.1.10, adalah alamat laptopmu di jaringan rumah atau kampus.",
+        "istilah": [
+          {
+            "istilah": "Oktet",
+            "arti": "kelompok 8 bit, satu dari empat bagian IPv4"
+          },
+          {
+            "istilah": "Biner",
+            "arti": "bilangan basis 2, hanya memakai 0 dan 1"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Ubah IP 192.168.10.5 ke bentuk biner.",
+        "langkah": [
+          "Pisahkan per oktet: 192, 168, 10, dan 5. Setiap oktet diubah menjadi 8 bit.",
+          "Siapkan nilai posisi 8 bit dari kiri: 128, 64, 32, 16, 8, 4, 2, 1. Beri angka 1 pada posisi yang dipakai, 0 pada yang tidak.",
+          "192 = 128 + 64, jadi 11000000.",
+          "168 = 128 + 32 + 8, jadi 10101000.",
+          "10 = 8 + 2, jadi 00001010.",
+          "5 = 4 + 1, jadi 00000101."
+        ],
+        "jawaban": "192.168.10.5 = 11000000.10101000.00001010.00000101"
+      },
+      "gambar": "oktet"
+    },
+    {
+      "id": 2,
+      "judul": "Bagian jaringan dan host",
+      "uraian": "Setiap IPv4 terbagi menjadi bagian jaringan (network) dan bagian host; batasnya ditentukan subnet mask atau notasi prefiks seperti /24.",
+      "poin": [
+        "/24 berarti 24 bit pertama untuk jaringan, sama dengan mask 255.255.255.0",
+        "Perangkat satu jaringan punya bagian network yang sama",
+        "Bagian host membedakan perangkat di dalam jaringan itu"
+      ],
+      "cek": {
+        "pertanyaan": "Notasi prefiks /24 sama dengan subnet mask…",
+        "opsi": [
+          "255.255.255.0",
+          "255.255.0.0",
+          "255.0.0.0"
+        ],
+        "benar": 0,
+        "penjelasan": "/24 berarti 24 bit bernilai 1: tiga oktet 255, lalu oktet terakhir 0, sehingga 255.255.255.0."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Subnet mask juga 32 bit. Bit bernilai 1 menandai bagian network, bit bernilai 0 menandai bagian host. Bit 1 selalu berderet dari kiri, sehingga cukup ditulis jumlahnya, misalnya /24, yang disebut notasi prefiks atau CIDR.",
+          "Untuk mencari alamat jaringan sebuah IP, komputer melakukan operasi AND antara IP dan mask. Hasilnya disebut network ID. Dua perangkat dengan network ID sama berada di jaringan yang sama dan bisa langsung berkomunikasi; jika berbeda, paket harus lewat router.",
+          "Bagian host menentukan berapa perangkat yang bisa dipasang. Pada /24 ada 8 bit host, jadi 256 alamat, dan 254 bisa dipakai perangkat karena alamat pertama dan terakhir dipakai sebagai network dan broadcast."
+        ],
+        "analogi": "IP address seperti nomor telepon kantor: kode area menunjukkan kotanya (network), sisanya menunjukkan pesawat telepon yang mana (host). Subnet mask memberi tahu berapa digit yang termasuk kode area.",
+        "contoh": "Laptop 192.168.1.10/24 dan printer 192.168.1.50/24 sama-sama di jaringan 192.168.1.0, jadi bisa langsung saling kirim. Server 192.168.2.5/24 ada di jaringan lain, jadi harus lewat router.",
+        "istilah": [
+          {
+            "istilah": "Subnet mask",
+            "arti": "32 bit penanda bagian network (1) dan host (0)"
+          },
+          {
+            "istilah": "Prefiks",
+            "arti": "jumlah bit network, ditulis seperti /24"
+          },
+          {
+            "istilah": "Network ID",
+            "arti": "alamat jaringan, hasil AND antara IP dan mask"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Ubah prefiks /19 menjadi subnet mask.",
+        "langkah": [
+          "/19 berarti ada 19 bit bernilai 1 dari kiri; sisanya 32 - 19 = 13 bit bernilai 0.",
+          "Isi per oktet (8 bit): oktet 1 berisi 8 bit 1, oktet 2 berisi 8 bit 1, sisa 19 - 16 = 3 bit 1 masuk ke oktet 3.",
+          "Tulis dalam biner: 11111111.11111111.11100000.00000000.",
+          "Ubah tiap oktet ke desimal: 11111111 = 255, 11100000 = 128 + 64 + 32 = 224, 00000000 = 0."
+        ],
+        "jawaban": "/19 = 255.255.224.0. Coba sendiri dengan cara yang sama: /29 = 255.255.255.248."
+      },
+      "gambar": "mask"
+    },
+    {
+      "id": 3,
+      "judul": "Kelas alamat dan alamat khusus",
+      "uraian": "Kelas A, B, dan C adalah cara lama membagi IPv4; yang masih penting dipahami adalah alamat khusus: network, broadcast, dan loopback 127.0.0.1.",
+      "poin": [
+        "Kelas A /8 (1–126), B /16 (128–191), C /24 (192–223), kini diganti CIDR",
+        "Alamat network: semua bit host 0; broadcast: semua bit host 1",
+        "127.0.0.1 (loopback) menunjuk ke perangkat itu sendiri"
+      ],
+      "cek": {
+        "pertanyaan": "Alamat loopback IPv4 yang menunjuk ke perangkat itu sendiri adalah…",
+        "opsi": [
+          "192.168.1.1",
+          "255.255.255.255",
+          "127.0.0.1"
+        ],
+        "benar": 2,
+        "penjelasan": "127.0.0.1 adalah loopback, dipakai menguji jaringan di perangkat sendiri. 255.255.255.255 adalah broadcast ke seluruh jaringan lokal."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Dulu IPv4 dibagi menjadi kelas berdasarkan oktet pertama: kelas A (1–126) memakai /8 untuk jaringan sangat besar, kelas B (128–191) memakai /16, dan kelas C (192–223) memakai /24. Kelas D (224–239) untuk multicast, dan kelas E untuk eksperimen.",
+          "Pembagian kelas boros alamat, sehingga sejak 1990-an diganti CIDR yang boleh memakai prefiks berapa saja. Istilah kelas masih sering muncul di soal dan dokumentasi, jadi tetap perlu dikenali.",
+          "Di setiap jaringan ada dua alamat yang tidak boleh dipasang ke perangkat. Alamat network (semua bit host 0) adalah nama jaringan itu, dan alamat broadcast (semua bit host 1) dipakai untuk mengirim ke semua perangkat di jaringan. Selain itu ada 127.0.0.1, loopback, yang selalu berarti perangkat ini sendiri."
+        ],
+        "analogi": "Di sebuah kompleks, nama kompleksnya (alamat network) dan pengeras suara untuk semua rumah (broadcast) bukan alamat rumah, jadi tidak bisa ditempati. Loopback seperti menulis surat untuk diri sendiri.",
+        "contoh": "Pada jaringan 192.168.1.0/24, alamat 192.168.1.0 adalah network dan 192.168.1.255 adalah broadcast. Perangkat bisa memakai 192.168.1.1 sampai 192.168.1.254. Perintah ping 127.0.0.1 menguji kartu jaringan laptopmu sendiri.",
+        "istilah": [
+          {
+            "istilah": "Broadcast",
+            "arti": "alamat untuk mengirim ke semua perangkat di satu jaringan"
+          },
+          {
+            "istilah": "Loopback",
+            "arti": "alamat 127.0.0.1 yang menunjuk ke perangkat sendiri"
+          },
+          {
+            "istilah": "CIDR",
+            "arti": "pengalamatan tanpa kelas yang memakai prefiks bebas"
+          }
+        ]
+      },
+      "gambar": "alamatkhusus"
+    },
+    {
+      "id": 4,
+      "judul": "IP publik dan privat",
+      "uraian": "IP privat dipakai di dalam jaringan lokal dan tidak bisa diakses langsung dari internet; router menukarnya dengan IP publik lewat NAT.",
+      "poin": [
+        "Rentang privat: 10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16",
+        "IP publik unik di seluruh internet dan dibagikan oleh penyedia layanan",
+        "NAT: banyak perangkat privat keluar ke internet memakai satu IP publik"
+      ],
+      "cek": {
+        "pertanyaan": "Mana yang termasuk IP privat?",
+        "opsi": [
+          "8.8.8.8",
+          "192.168.1.10",
+          "36.80.1.1"
+        ],
+        "benar": 1,
+        "penjelasan": "192.168.1.10 berada di rentang privat 192.168.0.0/16. 8.8.8.8 dan 36.80.1.1 adalah IP publik."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Jumlah IPv4 terbatas, sehingga tidak setiap perangkat bisa diberi IP publik. Solusinya, tiga rentang alamat disisihkan sebagai IP privat: 10.0.0.0/8, 172.16.0.0/12 (172.16 sampai 172.31), dan 192.168.0.0/16. Rentang ini boleh dipakai ulang di jaringan lokal mana pun.",
+          "Router di internet tidak meneruskan paket ke IP privat. Agar perangkat ber-IP privat bisa ke internet, router di batas jaringan melakukan NAT (Network Address Translation): IP pengirim diganti IP publik router, lalu jawaban dari internet dikembalikan ke perangkat yang tepat.",
+          "IP publik dibagikan oleh penyedia layanan internet dan harus unik di seluruh dunia. Server yang perlu diakses dari internet, seperti server web kampus, memakai IP publik atau dipetakan lewat NAT."
+        ],
+        "analogi": "IP privat seperti nomor kamar hotel: kamar 205 ada di banyak hotel. IP publik seperti alamat hotelnya. Resepsionis (NAT) menerima surat dari luar dan meneruskannya ke kamar yang benar.",
+        "contoh": "HP di rumah biasanya mendapat IP privat seperti 192.168.1.5. Jika kamu mencari \"what is my IP\" di browser, yang muncul adalah IP publik router rumahmu, bukan 192.168.1.5.",
+        "istilah": [
+          {
+            "istilah": "IP privat",
+            "arti": "alamat untuk jaringan lokal, tidak diteruskan di internet"
+          },
+          {
+            "istilah": "IP publik",
+            "arti": "alamat unik yang bisa dijangkau dari internet"
+          },
+          {
+            "istilah": "NAT",
+            "arti": "penukaran IP privat menjadi IP publik di router"
+          }
+        ]
+      },
+      "gambar": "nat"
+    },
+    {
+      "id": 5,
+      "judul": "IP statis dan dinamis",
+      "uraian": "IP statis diatur manual dan tidak berubah, sedangkan IP dinamis dibagikan otomatis oleh server DHCP.",
+      "poin": [
+        "Statis: untuk server, printer, dan router yang alamatnya harus tetap",
+        "Dinamis: untuk laptop dan HP yang sering datang dan pergi",
+        "DHCP bekerja dalam 4 langkah: Discover, Offer, Request, Acknowledge"
+      ],
+      "cek": {
+        "pertanyaan": "Perangkat yang sebaiknya memakai IP statis adalah…",
+        "opsi": [
+          "HP tamu di kafe",
+          "Printer bersama di kantor",
+          "Laptop mahasiswa di Wi-Fi kampus"
+        ],
+        "benar": 1,
+        "penjelasan": "Printer bersama harus mudah ditemukan di alamat yang sama setiap hari, jadi diberi IP statis. Perangkat yang datang dan pergi cukup memakai IP dinamis dari DHCP."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pada IP statis, admin mengisi sendiri IP address, subnet mask, gateway, dan DNS di perangkat. Alamatnya tidak berubah, tetapi admin harus mencatat agar tidak ada dua perangkat memakai IP yang sama.",
+          "Pada IP dinamis, perangkat meminta alamat ke server DHCP. Prosesnya: perangkat mengirim Discover secara broadcast, server menjawab Offer berisi tawaran IP, perangkat mengirim Request untuk menerima tawaran itu, lalu server mengirim Acknowledge. Langkah ini disingkat DORA.",
+          "Alamat dari DHCP dipinjamkan untuk jangka waktu tertentu (lease). Jika perangkat pergi dan lease habis, alamat itu bisa dipakai perangkat lain. Router rumah biasanya sekaligus menjadi server DHCP."
+        ],
+        "analogi": "IP statis seperti kursi bernama di kantor: selalu milik orang yang sama. IP dinamis seperti kursi di perpustakaan: siapa yang datang diberi kursi kosong, dan kursinya dipakai orang lain setelah ia pulang.",
+        "contoh": "Saat laptopmu tersambung ke Wi-Fi kampus, ia otomatis mendapat IP, gateway, dan DNS dari DHCP tanpa kamu mengisi apa pun. Di Lab Jar'ecom, kamu mengisi IP secara statis lewat jendela pengaturan perangkat.",
+        "istilah": [
+          {
+            "istilah": "DHCP",
+            "arti": "Dynamic Host Configuration Protocol, pemberi IP otomatis"
+          },
+          {
+            "istilah": "Lease",
+            "arti": "masa pinjam alamat IP dari server DHCP"
+          },
+          {
+            "istilah": "Gateway",
+            "arti": "alamat router yang dipakai untuk keluar ke jaringan lain"
+          }
+        ]
+      },
+      "gambar": "dhcp"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Nilai terbesar yang mungkin untuk satu oktet IPv4 adalah…",
+      "opsi": [
+        "128",
+        "999",
+        "256",
+        "255"
+      ],
+      "benar": 3,
+      "penjelasan": "Satu oktet berisi 8 bit. Jika semuanya 1, nilainya 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."
+    },
+    {
+      "pertanyaan": "Bentuk biner dari oktet 192 adalah…",
+      "opsi": [
+        "11100000",
+        "10100000",
+        "11000000",
+        "10000001"
+      ],
+      "benar": 2,
+      "penjelasan": "192 = 128 + 64, jadi dua bit pertama bernilai 1: 11000000. 11100000 bernilai 224."
+    },
+    {
+      "pertanyaan": "Subnet mask 255.255.0.0 sama dengan prefiks…",
+      "opsi": [
+        "/16",
+        "/8",
+        "/24",
+        "/32"
+      ],
+      "benar": 0,
+      "penjelasan": "Dua oktet 255 berarti 16 bit bernilai 1, jadi /16."
+    },
+    {
+      "pertanyaan": "Laptop 192.168.1.10/24 dan server 192.168.2.10/24 ingin berkomunikasi. Yang benar adalah…",
+      "opsi": [
+        "Berbeda jaringan, paket harus lewat router",
+        "Keduanya satu jaringan, bisa langsung",
+        "Tidak mungkin berkomunikasi sama sekali",
+        "Harus memakai kabel crossover"
+      ],
+      "benar": 0,
+      "penjelasan": "Dengan /24, bagian network adalah tiga oktet pertama: 192.168.1 dan 192.168.2 berbeda, jadi perlu router."
+    },
+    {
+      "pertanyaan": "Pada jaringan 192.168.5.0/24, alamat broadcast-nya adalah…",
+      "opsi": [
+        "192.168.5.0",
+        "192.168.5.255",
+        "192.168.5.254",
+        "192.168.5.1"
+      ],
+      "benar": 1,
+      "penjelasan": "Broadcast adalah alamat dengan semua bit host bernilai 1. Pada /24 itu oktet terakhir 255."
+    },
+    {
+      "pertanyaan": "Pada jaringan /24, berapa alamat yang bisa dipasang ke perangkat?",
+      "opsi": [
+        "256",
+        "254",
+        "255",
+        "128"
+      ],
+      "benar": 1,
+      "penjelasan": "Ada 256 alamat, dikurangi alamat network dan broadcast, jadi 254 host."
+    },
+    {
+      "pertanyaan": "IP 172.20.10.5 termasuk…",
+      "opsi": [
+        "IP publik kelas A",
+        "Alamat multicast",
+        "Alamat loopback",
+        "IP privat di rentang 172.16.0.0/12"
+      ],
+      "benar": 3,
+      "penjelasan": "Rentang privat 172.16.0.0/12 mencakup 172.16.x.x sampai 172.31.x.x, jadi 172.20.10.5 adalah IP privat."
+    },
+    {
+      "pertanyaan": "Fungsi NAT pada router rumah adalah…",
+      "opsi": [
+        "Memberi IP otomatis ke perangkat",
+        "Mengenkripsi Wi-Fi",
+        "Menukar IP privat perangkat dengan IP publik router saat ke internet",
+        "Mengubah IPv4 menjadi IPv6"
+      ],
+      "benar": 2,
+      "penjelasan": "NAT mengganti IP privat pengirim dengan IP publik router, lalu mengembalikan jawaban ke perangkat yang tepat. Pemberi IP otomatis adalah DHCP."
+    },
+    {
+      "pertanyaan": "Urutan proses DHCP yang benar adalah…",
+      "opsi": [
+        "Discover, Offer, Request, Acknowledge",
+        "Discover, Request, Offer, Acknowledge",
+        "Request, Offer, Discover, Acknowledge",
+        "Offer, Discover, Acknowledge, Request"
+      ],
+      "benar": 0,
+      "penjelasan": "DORA: perangkat mencari server (Discover), server menawarkan IP (Offer), perangkat meminta IP itu (Request), server mengonfirmasi (Acknowledge)."
+    },
+    {
+      "pertanyaan": "Kelemahan utama IP statis dibanding IP dinamis adalah…",
+      "opsi": [
+        "Alamatnya sering berubah",
+        "Harus diatur dan dicatat manual, rawan IP bentrok",
+        "Tidak bisa dipakai server",
+        "Tidak bisa memakai gateway"
+      ],
+      "benar": 1,
+      "penjelasan": "IP statis diisi manual satu per satu. Jika pencatatan tidak rapi, dua perangkat bisa memakai IP yang sama dan saling mengganggu."
+    }
+  ]
+}

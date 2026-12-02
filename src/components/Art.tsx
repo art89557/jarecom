@@ -155,6 +155,22 @@ const Tx = ({ x, y, children, s = 5.5, w = 600, c = INK, a = 'middle' }: { x: nu
   <text x={x} y={y} textAnchor={a} fontSize={s} fontWeight={w} fill={c} fontFamily="Inter, sans-serif">{children}</text>
 )
 
+/** Diagram urutan pesan antara dua pihak (kiri dan kanan). Baris: [arah '>' atau '<', label, warna, putus-putus]. */
+function Seq({ l, r, rows, w = 130 }: { l: [NodeT, string]; r: [NodeT, string]; rows: [string, string, string, boolean?][]; w?: number }) {
+  const h = 20 + rows.length * 10
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-full w-full" aria-hidden="true">
+      <Sm t={l[0]} x={12} y={7} /><Tx x={20} y={8.5} a="start" s={4} w={700}>{l[1]}</Tx>
+      <Sm t={r[0]} x={w - 12} y={7} /><Tx x={w - 20} y={8.5} a="end" s={4} w={700}>{r[1]}</Tx>
+      <path d={`M12 14V${h - 2}M${w - 12} 14V${h - 2}`} stroke={GREY} strokeWidth=".8" strokeDasharray="1.5 1.5" />
+      {rows.map(([d, t, c, dash], i) => {
+        const y = 24 + i * 10, a = d === '>' ? 14 : w - 14, b = d === '>' ? w - 14 : 14, k = d === '>' ? -2.6 : 2.6
+        return <g key={i}><path d={`M${a} ${y}H${b}l${k} -2M${b} ${y}l${k} 2`} fill="none" stroke={c} strokeWidth="1.2" strokeDasharray={dash ? '2.5 1.5' : undefined} /><Tx x={w / 2} y={y - 1.8} s={4}>{t}</Tx></g>
+      })}
+    </svg>
+  )
+}
+
 /** Daftar diagram: kunci, keterangan untuk pembaca layar, keterangan di bawah gambar, dan gambarnya. */
 type Dg = { alt: string; cap: string; sim?: string; art: ReactNode }
 const box = (k: string) => <TopoArt topo={T[k]} className="mx-auto block h-auto w-full max-w-[380px]" />
@@ -206,7 +222,7 @@ export const DIAGRAMS: Record<string, Dg> = {
   },
   kelasc: {
     alt: 'Perbandingan /24 dengan 254 host, /25 dua subnet 126 host, /26 empat subnet 62 host', cap: 'Setiap tambahan 1 bit prefix membagi jaringan jadi dua kali lebih banyak subnet.', sim: 'subnet',
-    art: <svg viewBox="0 0 120 50" className="h-full w-full" aria-hidden="true">{[[1, '/24', '254 host'], [2, '/25', '126 host'], [4, '/26', '62 host']].map(([k, p, h], r) => <g key={String(p)}><Tx x={6} y={9 + r * 15} a="start" w={700}>{p}</Tx>{Array.from({ length: Number(k) }, (_, i) => <rect key={i} x={22 + i * (72 / Number(k))} y={3 + r * 15} width={72 / Number(k) - 1.5} height="9" rx="2" fill={r === 0 ? '#DBE4FF' : r === 1 ? '#93A9F5' : BLUE} />)}<Tx x={100} y={9 + r * 15} a="start" s={4.8} c="#4A5568">{h}</Tx></g>)}</svg>
+    art: <svg viewBox="0 0 120 50" className="h-full w-full" aria-hidden="true">{[[1, '/24', '254 host'], [2, '/25', '126 host'], [4, '/26', '62 host']].map(([k, p, h], r) => <g key={String(p)}><Tx x={6} y={9 + r * 15} a="start" w={700}>{p}</Tx>{Array.from({ length: Number(k) }, (_, i) => <rect key={i} x={22 + i * (72 / Number(k))} y={3 + r * 15} width={72 / Number(k) - 1.5} height="9" rx="2" fill={r === 0 ? '#DBE4FF' : r === 1 ? '#93A9F5' : BLUE} />)}<Tx x={98} y={9 + r * 15} a="start" s={4.6} c="#4A5568">{h}</Tx></g>)}</svg>
   },
   routing: { alt: 'LAN A dan LAN B terhubung lewat beberapa router; paket memilih jalur terbaik', cap: 'Router membaca alamat tujuan dan meneruskan paket lewat jalur terbaik ke jaringan lain.', art: box('routing') },
   swvsr: { alt: 'Switch menghubungkan PC dalam satu LAN, router menghubungkan LAN ke jaringan lain', cap: 'Switch bekerja di dalam satu jaringan (MAC); router antar jaringan (IP).', sim: 'perangkat', art: box('swvsr') },
@@ -265,6 +281,60 @@ export const DIAGRAMS: Record<string, Dg> = {
   protokol: {
     alt: 'Empat lapisan TCP/IP dengan protokolnya. Application: HTTP, HTTPS, DNS, DHCP. Transport: TCP, UDP. Internet: IP, ICMP. Network Access: Ethernet, Wi-Fi', cap: 'Setiap protokol punya lapisan sendiri. Mengenali lapisannya membantu memahami fungsinya.',
     art: <svg viewBox="0 0 130 54" className="h-full w-full" aria-hidden="true">{([['Application', ['HTTP/S', 'DNS', 'DHCP']], ['Transport', ['TCP', 'UDP']], ['Internet', ['IP', 'ICMP']], ['Network Access', ['Ethernet', 'Wi-Fi']]] as [string, string[]][]).map(([l, ps], i) => <g key={l}><rect x="3" y={3 + i * 12.5} width="124" height="11" rx="2.5" fill={['#C7D4FB', '#93A9F5', '#6B8AF0', BLUE][i]} /><Tx x={7} y={10 + i * 12.5} a="start" s={4.6} w={700} c={i < 2 ? INK : '#fff'}>{l}</Tx>{ps.map((p, k) => <g key={p}><rect x={50 + k * 25} y={5 + i * 12.5} width="22" height="7" rx="3.5" fill="#fff" /><Tx x={61 + k * 25} y={9.9 + i * 12.5} s={4}>{p}</Tx></g>)}</g>)}</svg>
+  },
+  // Level 5-8 susunan baru.
+  oktet: {
+    alt: 'Alamat 192.168.1.10 terdiri dari empat oktet. Setiap oktet 8 bit: 192 = 11000000, 168 = 10101000, 1 = 00000001, 10 = 00001010', cap: 'IPv4 = 4 oktet × 8 bit = 32 bit. Setiap oktet bernilai 0 sampai 255.', sim: 'ip-biner',
+    art: <svg viewBox="0 0 120 46" className="h-full w-full" aria-hidden="true">{([['192', '11000000'], ['168', '10101000'], ['1', '00000001'], ['10', '00001010']] as [string, string][]).map(([v, b], i) => { const x = 3 + i * 29.5; return <g key={i}><rect x={x} y="4" width="26" height="12" rx="2.5" fill={SOFT} stroke={BLUE} strokeWidth="1" /><Tx x={x + 13} y={12.4} s={6.5} w={700}>{v}</Tx>{i < 3 && <Tx x={x + 27.8} y={13} s={6} w={700}>.</Tx>}{b.split('').map((d, j) => <rect key={j} x={x + j * 3.25} y="20" width="2.8" height="7" rx=".6" fill={d === '1' ? GREEN : '#fff'} stroke={d === '1' ? GREEN : GREY} strokeWidth=".5" />)}<Tx x={x + 13} y={33} s={3.6} c="#4A5568">8 bit</Tx></g> })}<Tx x={60} y={43} s={4.6} w={700}>4 oktet × 8 bit = 32 bit</Tx></svg>
+  },
+  alamatkhusus: {
+    alt: 'Jaringan 192.168.1.0/24: alamat pertama .0 adalah network, .1 sampai .254 untuk perangkat, alamat terakhir .255 adalah broadcast. 127.0.0.1 adalah loopback', cap: 'Alamat pertama (network) dan terakhir (broadcast) tidak dipasang ke perangkat. 127.0.0.1 selalu menunjuk ke perangkat sendiri.',
+    art: <svg viewBox="0 0 120 46" className="h-full w-full" aria-hidden="true"><Tx x={60} y={6} s={4.6} w={700}>192.168.1.0/24</Tx><rect x="4" y="10" width="12" height="12" rx="2" fill="#FFEDD5" stroke={ORANGE} strokeWidth="1" /><rect x="16" y="10" width="88" height="12" fill={SOFT} stroke={BLUE} strokeWidth="1" /><rect x="104" y="10" width="12" height="12" rx="2" fill="#FFEDD5" stroke={ORANGE} strokeWidth="1" /><Tx x={10} y={17.6} s={4.2} w={700}>.0</Tx><Tx x={60} y={17.6} s={4.4} c={BLUE} w={700}>.1 sampai .254 (254 host)</Tx><Tx x={110} y={17.6} s={4.2} w={700}>.255</Tx><Tx x={10} y={28} s={3.6} c="#C2410C">network</Tx><Tx x={110} y={28} s={3.6} c="#C2410C">broadcast</Tx><rect x="24" y="33" width="72" height="10" rx="5" fill="#F1F5F9" /><Tx x={60} y={39.6} s={4.2}>127.0.0.1 = loopback (perangkat sendiri)</Tx></svg>
+  },
+  dhcp: {
+    alt: 'Proses DHCP antara laptop dan server: Discover dikirim broadcast, server menjawab Offer, laptop mengirim Request, server membalas Acknowledge', cap: 'DORA: Discover, Offer, Request, Acknowledge. Setelah itu laptop memakai IP pinjaman dari server.',
+    art: <Seq l={['l', 'Laptop']} r={['r', 'Server DHCP']} rows={[['>', '1. Discover (broadcast): ada server DHCP?', ORANGE, true], ['<', '2. Offer: pakai 192.168.1.23', BLUE], ['>', '3. Request: saya ambil .23', BLUE], ['<', '4. Acknowledge: oke, berlaku 24 jam', GREEN]]} />
+  },
+  subnetkantor: { alt: 'Router di atas memisahkan dua subnet: switch kiri dengan dua PC dan switch kanan dengan dua PC', cap: 'Setiap bagian punya subnet sendiri. Lalu lintas antarsubnet lewat router, yang bisa diberi aturan keamanan.', art: box('kantor') },
+  rentang: {
+    alt: 'Subnet 192.168.1.128/26: network .128, host .129 sampai .190, broadcast .191. Di kiri subnet .64/26, di kanan subnet .192/26', cap: 'Network di awal blok, broadcast tepat sebelum subnet berikutnya, host di antaranya.',
+    art: <svg viewBox="0 0 130 40" className="h-full w-full" aria-hidden="true"><rect x="2" y="12" width="22" height="12" fill="#F1F5F9" /><Tx x={13} y={19.6} s={3.8} c="#94A3B8">.64/26</Tx><rect x="106" y="12" width="22" height="12" fill="#F1F5F9" /><Tx x={117} y={19.6} s={3.8} c="#94A3B8">.192/26</Tx><rect x="24" y="12" width="12" height="12" fill="#FFEDD5" stroke={ORANGE} strokeWidth="1" /><rect x="36" y="12" width="58" height="12" fill={SOFT} stroke={BLUE} strokeWidth="1" /><rect x="94" y="12" width="12" height="12" fill="#FFEDD5" stroke={ORANGE} strokeWidth="1" /><Tx x={30} y={19.6} s={3.8} w={700}>.128</Tx><Tx x={65} y={19.6} s={4.2} c={BLUE} w={700}>.129 – .190</Tx><Tx x={100} y={19.6} s={3.8} w={700}>.191</Tx><Tx x={65} y={7} s={4.6} w={700}>192.168.1.128/26 (blok 64)</Tx><Tx x={30} y={31} s={3.6} c="#C2410C">network</Tx><Tx x={65} y={31} s={3.6} c={BLUE}>62 host</Tx><Tx x={100} y={31} s={3.6} c="#C2410C">broadcast</Tx></svg>
+  },
+  vlsm: {
+    alt: 'Satu blok 192.168.1.0/24 dibagi VLSM: A /25 alamat .0 sampai .127, B /26 .128 sampai .191, C /27 .192 sampai .223, sambungan router /30 .224 sampai .227, sisanya masih bebas', cap: 'VLSM: subnet terbesar dibagikan dulu, lalu yang lebih kecil mengisi sisa blok tanpa tumpang tindih.',
+    art: <svg viewBox="0 0 130 46" className="h-full w-full" aria-hidden="true"><Tx x={65} y={6} s={4.6} w={700}>192.168.1.0/24</Tx>{([[0, 128, 'A /25', '100 host', BLUE], [128, 64, 'B /26', '50 host', '#6B8AF0'], [192, 32, 'C /27', '20 host', '#93A9F5'], [224, 4, '', '', ORANGE], [228, 28, 'sisa', '', '#E2E8F0']] as [number, number, string, string, string][]).map(([a, n, l, h, c]) => { const x = 4 + a * 0.4766, w = n * 0.4766; return <g key={a}><rect x={x} y="10" width={w} height="12" fill={c} stroke="#fff" strokeWidth=".6" />{l && <Tx x={x + w / 2} y={17.6} s={4} c={c === '#E2E8F0' || c === '#93A9F5' ? INK : '#fff'} w={700}>{l}</Tx>}{h && <Tx x={x + w / 2} y={29} s={3.6} c="#33415A">{h}</Tx>}{a !== 228 && <Tx x={x + 0.5} y={36} a="start" s={3.2} c="#4A5568">{'.' + a}</Tx>}</g> })}<path d="M112.8 23v18" stroke={ORANGE} strokeWidth=".8" /><Tx x={110} y={44} a="end" s={3.6} c="#C2410C">/30 sambungan router</Tx></svg>
+  },
+  ipv6singkat: {
+    alt: 'Penyingkatan IPv6: 2001:0db8:0000:0000:0000:0000:0000:0001, nol di depan dihapus menjadi 2001:db8:0:0:0:0:0:1, lalu deretan nol diganti :: menjadi 2001:db8::1', cap: 'Dua aturan: hapus nol di depan tiap kelompok, lalu ganti satu deretan kelompok nol dengan :: (hanya sekali).',
+    art: <svg viewBox="0 0 130 50" className="h-full w-full" aria-hidden="true"><Tx x={4} y={7} a="start" s={3.8} c="#4A5568">Lengkap: 8 kelompok × 4 digit heksadesimal</Tx><Tx x={4} y={14} a="start" s={4.6} w={700}>2001:0db8:0000:0000:0000:0000:0000:0001</Tx><Tx x={4} y={24} a="start" s={3.8} c="#4A5568">Aturan 1: hapus nol di depan</Tx><Tx x={4} y={31} a="start" s={4.6} w={700}>2001:db8:0:0:0:0:0:1</Tx><Tx x={4} y={41} a="start" s={3.8} c="#4A5568">Aturan 2: deretan nol menjadi :: (sekali saja)</Tx><Tx x={4} y={48.5} a="start" s={5.6} w={700} c={BLUE}>2001:db8::1</Tx></svg>
+  },
+  ipv6jenis: {
+    alt: 'Empat jenis alamat IPv6: global unicast 2000::/3 untuk internet, link-local fe80::/10 untuk jaringan lokal, loopback ::1 untuk perangkat sendiri, multicast ff00::/8 untuk grup', cap: 'IPv6 tidak punya broadcast; pengiriman ke banyak perangkat memakai multicast.',
+    art: <svg viewBox="0 0 130 54" className="h-full w-full" aria-hidden="true">{([['Global unicast', '2000::/3', 'bisa dijangkau dari internet', BLUE], ['Link-local', 'fe80::/10', 'otomatis, satu jaringan lokal', GREEN], ['Loopback', '::1', 'perangkat sendiri', '#B45309'], ['Multicast', 'ff00::/8', 'ke grup, pengganti broadcast', '#7E22CE']] as [string, string, string, string][]).map(([n, p, h, c], i) => <g key={n}><rect x="2" y={2 + i * 13} width="126" height="11" rx="2.5" fill={i % 2 ? '#fff' : '#F8FAFC'} stroke={GREY} strokeWidth=".5" /><rect x="2" y={2 + i * 13} width="3" height="11" rx="1" fill={c} /><Tx x={8} y={9.2 + i * 13} a="start" s={4.4} w={700}>{n}</Tx><Tx x={58} y={9.2 + i * 13} s={4.4} w={700} c={c}>{p}</Tx><Tx x={126} y={9.2 + i * 13} a="end" s={3.6} c="#33415A">{h}</Tx></g>)}</svg>
+  },
+  slaac: {
+    alt: 'SLAAC: router mengirim Router Advertisement berisi prefiks 2001:db8:1::/64. Laptop memakai prefiks itu sebagai 64 bit pertama, lalu membuat 64 bit sisanya sendiri', cap: 'Router memberi prefiks /64; perangkat membuat interface ID-nya sendiri. Tidak perlu server DHCP.',
+    art: <svg viewBox="0 0 130 50" className="h-full w-full" aria-hidden="true"><Sm t="r" x={14} y={10} /><Tx x={14} y={21} s={4} w={700}>Router</Tx><Sm t="l" x={116} y={10} /><Tx x={116} y={21} s={4} w={700}>Laptop</Tx><path d="M24 10H104l-2.6-2M104 10l-2.6 2" fill="none" stroke={BLUE} strokeWidth="1.2" /><Tx x={64} y={7} s={4}>RA: prefiks 2001:db8:1::/64</Tx><rect x="4" y="28" width="61" height="11" fill={SOFT} stroke={BLUE} strokeWidth="1" /><rect x="65" y="28" width="61" height="11" fill="#DCFCE7" stroke={GREEN} strokeWidth="1" /><Tx x={34.5} y={35.2} s={4.2} w={700}>2001:db8:1:0</Tx><Tx x={95.5} y={35.2} s={4.2} w={700}>a1b:ff:fe2c:1</Tx><Tx x={34.5} y={46} s={3.6} c={BLUE}>64 bit dari router</Tx><Tx x={95.5} y={46} s={3.6} c={GREEN}>64 bit dibuat laptop</Tx></svg>
+  },
+  arp: {
+    alt: 'ARP: PC A mengirim ARP Request secara broadcast menanyakan pemilik 192.168.1.20. PC B menjawab dengan ARP Reply unicast berisi MAC-nya, lalu PC A menyimpannya di tabel ARP', cap: 'Pertanyaan dikirim broadcast, jawaban dikirim unicast, lalu disimpan di tabel ARP.',
+    art: <Seq l={['p', 'PC A .10']} r={['p', 'PC B .20']} rows={[['>', 'ARP Request (broadcast): siapa 192.168.1.20?', ORANGE, true], ['<', 'ARP Reply (unicast): .20 = 00:1A:2B:3C:4D:5E', GREEN], ['>', 'Frame dikirim ke MAC PC B', BLUE]]} />
+  },
+  ndp: {
+    alt: 'Neighbor Discovery: host mengirim Router Solicitation, router menjawab Router Advertisement berisi prefiks. Lalu host mengirim Neighbor Solicitation lewat multicast dan tetangga menjawab Neighbor Advertisement berisi MAC', cap: 'RS/RA untuk menemukan router dan prefiks; NS/NA untuk mencari MAC tetangga, pengganti ARP. Semuanya lewat multicast.',
+    art: <Seq l={['l', 'Host']} r={['r', 'Router / tetangga']} rows={[['>', 'RS: ada router di sini? (multicast)', ORANGE, true], ['<', 'RA: prefiks 2001:db8:1::/64, gateway', BLUE], ['>', 'NS: siapa pemilik fe80::1? (multicast)', ORANGE, true], ['<', 'NA: fe80::1 = 00:1A:2B:3C:4D:5E', GREEN]]} />
+  },
+  tabelrouting: {
+    alt: 'Contoh tabel routing: C 192.168.1.0/24 tersambung langsung di G0/0; S 192.168.2.0/24 lewat 10.0.0.2; O 172.16.0.0/16 lewat 10.0.0.6; S* 0.0.0.0/0 default route lewat 203.0.113.1', cap: 'C connected, S static, O OSPF, S* default route. Router mencocokkan IP tujuan dengan baris-baris ini.',
+    art: <svg viewBox="0 0 130 52" className="h-full w-full" aria-hidden="true"><rect x="2" y="2" width="126" height="9" rx="2" fill={BLUE} /><Tx x={10} y={8} s={4} c="#fff" w={700}>Kode</Tx><Tx x={50} y={8} s={4} c="#fff" w={700}>Jaringan tujuan</Tx><Tx x={102} y={8} s={4} c="#fff" w={700}>Lewat</Tx>{([['C', '192.168.1.0/24', 'G0/0 (langsung)'], ['S', '192.168.2.0/24', '10.0.0.2'], ['O', '172.16.0.0/16', '10.0.0.6'], ['S*', '0.0.0.0/0', '203.0.113.1']] as [string, string, string][]).map(([k, n, v], i) => <g key={k}><rect x="2" y={12 + i * 9.6} width="126" height="8.8" fill={i === 3 ? '#FFEDD5' : i % 2 ? '#fff' : '#F8FAFC'} /><Tx x={10} y={17.8 + i * 9.6} s={4.4} w={700} c={i === 3 ? '#C2410C' : BLUE}>{k}</Tx><Tx x={50} y={17.8 + i * 9.6} s={4.2}>{n}</Tx><Tx x={102} y={17.8 + i * 9.6} s={4}>{v}</Tx></g>)}</svg>
+  },
+  pilihrute: {
+    alt: 'Paket ke 10.1.1.5 cocok dengan rute 10.0.0.0/8 dan 10.1.1.0/24; router memilih /24 karena paling spesifik. Di samping, administrative distance: connected 0, static 1, OSPF 110, RIP 120', cap: 'Pertama longest prefix match; jika prefiks sama, administrative distance terkecil; jika protokolnya sama, metric terkecil.',
+    art: <svg viewBox="0 0 130 50" className="h-full w-full" aria-hidden="true"><rect x="2" y="2" width="58" height="10" rx="5" fill="#F1F5F9" /><Tx x={31} y={8.6} s={4.2} w={700}>Tujuan: 10.1.1.5</Tx><rect x="2" y="17" width="58" height="11" rx="2.5" fill="#fff" stroke={GREY} strokeWidth=".8" /><Tx x={31} y={24.2} s={4.4} c="#94A3B8">10.0.0.0/8</Tx><rect x="2" y="31" width="58" height="11" rx="2.5" fill="#DCFCE7" stroke={GREEN} strokeWidth="1.1" /><Tx x={31} y={38.2} s={4.4} w={700} c={GREEN}>10.1.1.0/24 dipilih</Tx><Tx x={31} y={48} s={3.6} c="#4A5568">prefiks terpanjang menang</Tx><Tx x={96} y={6} s={4.2} w={700}>Administrative distance</Tx>{([['Connected', 0], ['Static', 1], ['OSPF', 110], ['RIP', 120]] as [string, number][]).map(([n, v], i) => <g key={n}><Tx x={68} y={16 + i * 9} a="start" s={4}>{n}</Tx><rect x="90" y={12 + i * 9} width={2 + v * 0.2} height="5" rx="1" fill={BLUE} /><Tx x={94 + v * 0.2} y={16 + i * 9} a="start" s={3.8} w={700}>{v}</Tx></g>)}<Tx x={96} y={48} s={3.6} c="#4A5568">makin kecil makin dipercaya</Tx></svg>
+  },
+  ripospf: {
+    alt: 'Dua jalur dari LAN A ke LAN B. Jalur atas lewat 2 router dengan kabel 10 Mbps, dipilih RIP karena hop lebih sedikit. Jalur bawah lewat 3 router dengan kabel 1 Gbps, dipilih OSPF karena cost lebih kecil', cap: 'RIP menghitung hop; OSPF menghitung cost dari bandwidth. Jalur yang dipilih bisa berbeda.',
+    art: <svg viewBox="0 0 130 60" className="h-full w-full" aria-hidden="true"><path d="M14 31L46 17L84 17L116 31" fill="none" stroke={ORANGE} strokeWidth="1" strokeDasharray="2 1.4" /><path d="M14 31L36 47L65 47L94 47L116 31" fill="none" stroke={GREEN} strokeWidth="2.6" /><Sm t="p" x={8} y={31} /><Sm t="p" x={122} y={31} /><Sm t="r" x={46} y={17} /><Sm t="r" x={84} y={17} /><Sm t="r" x={36} y={47} /><Sm t="r" x={65} y={47} /><Sm t="r" x={94} y={47} /><Tx x={8} y={41} s={3.8} w={700}>LAN A</Tx><Tx x={122} y={41} s={3.8} w={700}>LAN B</Tx><Tx x={65} y={6} s={4} c="#C2410C">10 Mbps · 2 router · RIP memilih ini</Tx><Tx x={65} y={58.5} s={4} c={GREEN} w={700}>1 Gbps · 3 router · OSPF memilih ini</Tx></svg>
   },
   // Level 4 susunan baru: Ethernet, MAC address, dan switch.
   datalink: {
