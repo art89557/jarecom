@@ -33,6 +33,8 @@ export default function Material() {
   // ?sub=k (mulai 1): sub-topik yang dipilih dari peta atau tombol "Kembali ke materi".
   const [params] = useSearchParams()
   const want = Number(params.get('sub')) || 0
+  // ?t=detik: datang dari tombol "Tonton lagi" di kuis; video di sub-topik pertama disiapkan di detik itu.
+  const tAwal = params.has('t') ? Math.max(0, Number(params.get('t')) || 0) : undefined
 
   // Saat halaman dibuka:
   // - Ada ?sub=k dan sub-topik itu sudah pernah dicapai: buka sub-topik k.
@@ -109,7 +111,7 @@ export default function Material() {
         </nav>
       </div>
       {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
-      {video && idx === 0 && <VideoMateri data={video} />}
+      {video && idx === 0 && <VideoMateri data={video} mulai={tAwal} />}
       <p className="text-base leading-[1.7] md:text-[17px]">{s.uraian}</p>
       {MATERI_DIAGRAM[`${n}-${s.id}`] && (
         <Diagram k={MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />

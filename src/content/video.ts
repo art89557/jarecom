@@ -1,184 +1,384 @@
-// Video ringkasan per level (motion graphic + narasi, 60–90 detik).
-// File video (.mp4) dan subtitle (.vtt) disimpan di Supabase Storage, bucket publik `materi-video`,
+// Video ringkasan per level (motion graphic gaya "Kok Bisa?" + narasi, sekitar 2 menit).
+// File video (.mp4, 720p) dan subtitle (.vtt) disimpan di Supabase Storage, bucket publik `materi-video`,
 // supaya ukuran aplikasi tetap kecil: video baru diunduh saat diputar. Gambar sampul ada di /public/video.
-// Transkrip ikut terbangun di aplikasi supaya tetap bisa dibaca saat offline.
+// Transkrip, bab, dan pertanyaan "Coba pikir" ikut terbangun di aplikasi supaya tetap bisa dibaca saat offline.
+
+export interface BabVideo {
+  /** Detik mulai adegan di video. */
+  t: number
+  /** Judul pendek adegan (sama dengan teks utama di layar). */
+  judul: string
+}
 
 export interface VideoMateri {
   /** Nama file di bucket tanpa ekstensi, misalnya `level-5` → level-5.mp4 dan level-5.vtt. */
   file: string
   judul: string
-  /** Durasi untuk ditampilkan, misalnya "1:13". */
+  /** Durasi untuk ditampilkan, misalnya "2:01". */
   durasi: string
-  /** Transkrip narasi, satu paragraf per adegan. */
+  /** Bab per adegan, untuk lompat ke bagian tertentu. */
+  bab: BabVideo[]
+  /** Transkrip narasi, satu paragraf per adegan (urutannya sama dengan `bab`, ditambah penutup). */
   transkrip: string[]
+  /** Pertanyaan refleksi di akhir video beserta pembahasannya. Tidak dinilai, jadi aman disimpan di klien. */
+  cobaPikir: { tanya: string; jawab: string }
 }
 
 const URL_SB = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? ''
 const BASE = `${URL_SB}/storage/v1/object/public/materi-video/`
+/** Versi file. Naikkan angka ini setiap kali video di bucket ditimpa, supaya cache browser dan CDN ikut berganti. */
+const VERSI = 2
 
-export const videoSrc = (v: VideoMateri) => `${BASE}${v.file}.mp4`
-export const videoVtt = (v: VideoMateri) => `${BASE}${v.file}.vtt`
-export const videoPoster = (v: VideoMateri) => `/video/${v.file}-poster.jpg`
+export const videoSrc = (v: VideoMateri) => `${BASE}${v.file}.mp4?v=${VERSI}`
+export const videoVtt = (v: VideoMateri) => `${BASE}${v.file}.vtt?v=${VERSI}`
+export const videoPoster = (v: VideoMateri) => `/video/${v.file}-poster.jpg?v=${VERSI}`
 
-const IP_ADDRESS: VideoMateri = {
-  file: 'level-5',
-  judul: 'Apa itu IP Address?',
-  durasi: '1:13',
-  transkrip: [
-    'Pernah kepikiran nggak, gimana pesan yang kamu kirim bisa sampai ke HP temanmu, cuma dalam hitungan detik?',
-    'Di internet ada miliaran perangkat. Supaya data nggak nyasar, setiap perangkat butuh alamat yang unik. Alamat itu namanya IP Address.',
-    'Gampangnya, IP Address itu mirip alamat rumah. Kurir butuh alamat yang lengkap, supaya paket sampai ke rumah yang tepat.',
-    'Contohnya 192.168.1.10. Ada empat angka yang dipisah titik, dan tiap angka nilainya 0 sampai 255. Format ini namanya IPv4.',
-    'Sebagian angka menunjukkan jaringannya, sisanya menunjukkan perangkatnya. Mirip nama jalan dan nomor rumah. Batasnya ditentukan oleh subnet mask.',
-    'Karena jumlah alamat IPv4 terbatas, sekarang dipakai juga IPv6, yang jumlah alamatnya jauh lebih banyak.',
-    'Jadi, setiap kali kamu kirim pesan, router membaca IP tujuan, lalu meneruskan paketmu langkah demi langkah sampai tiba di HP temanmu.',
-    'Itu dia IP Address. Yuk lanjut belajar subnetting di Jar\'ecom!'
-  ]
-}
+/** Ubah detik menjadi "m:ss" untuk ditampilkan. */
+export const fmtDetik = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
-const V1: VideoMateri = {
+export const V1: VideoMateri = {
   file: 'level-1',
   judul: "Pengantar Jaringan Komputer",
-  durasi: '1:05',
+  durasi: '1:59',
+  bab: [
+    { t: 0, judul: "Kok bisa secepat itu?" },
+    { t: 8, judul: "Jaringan = perangkat yang saling terhubung" },
+    { t: 19, judul: "3 bahan jaringan" },
+    { t: 39, judul: "PAN, LAN, MAN, WAN" },
+    { t: 56, judul: "Siapa yang boleh masuk?" },
+    { t: 71, judul: "> 99% data antarbenua lewat kabel laut" },
+    { t: 95, judul: "Pesanmu lewat banyak jaringan" }
+  ],
   transkrip: [
-    "Coba hitung, berapa perangkat yang terhubung di sekitarmu sekarang? HP, laptop, smart TV, bahkan jam tangan.",
-    "Semuanya bisa saling berbagi data karena ada jaringan komputer: dua perangkat atau lebih yang terhubung untuk bertukar data dan berbagi sumber daya. Jaringan punya tiga bagian. Ada perangkat akhir, seperti HP dan laptop.",
-    "Ada perangkat perantara, seperti switch, router, dan access point, yang mengatur jalannya data. Dan ada media, bisa kabel, serat optik, atau gelombang radio.",
-    "Berdasarkan luasnya, jaringan di rumah atau satu gedung disebut LAN. Satu kota disebut MAN. Antarkota sampai antarnegara disebut WAN, dan internet adalah WAN terbesar di dunia. Sekarang jaringan makin canggih.",
-    "Data disimpan di cloud, benda sehari-hari tersambung lewat IoT, dan internet antarbenua mengalir lewat kabel bawah laut.",
-    "Di level berikutnya, kita lihat gimana perangkat-perangkat ini disusun, lewat topologi dan media transmisi."
-  ]
+    "Kamu kirim pesan, centang dua muncul dalam hitungan detik, padahal temanmu ada di kota lain. Kok bisa secepat itu?",
+    "Rahasianya jaringan komputer: dua perangkat atau lebih yang terhubung supaya bisa bertukar data dan berbagi sumber daya, misalnya printer atau koneksi internet.",
+    "Jaringan punya tiga bahan. Perangkat akhir, seperti HP, laptop, dan server, tempat data dibuat dan dipakai. Perangkat perantara, seperti switch, router, dan access point, yang mengantar data. Dan media, jalan yang dilewati data: kabel, serat optik, atau gelombang radio.",
+    "Ukuran jaringan juga beda-beda. PAN untuk satu orang, misalnya HP dan earbuds. LAN untuk satu gedung, seperti lab kampus. MAN satu kota, dan WAN antarkota bahkan antarnegara. Internet adalah WAN terbesar di dunia.",
+    "Lalu siapa yang boleh masuk? Internet terbuka untuk siapa saja. Intranet hanya untuk orang dalam, misalnya portal akademik kampus. Ekstranet membuka sebagian akses untuk mitra dari luar, misalnya pemasok.",
+    "Sekarang jaringan makin canggih. Data disimpan di cloud, benda sehari-hari tersambung lewat IoT, jaringan diatur lewat software dengan SDN, dan data diolah dekat penggunanya lewat edge computing. Lalu, lebih dari sembilan puluh sembilan persen data antarbenua lewat kabel di dasar laut. Di udara ada Wi-Fi tujuh dan 5G yang makin cepat.",
+    "Jadi, pesanmu cepat sampai karena melewati rangkaian jaringan: dari HP, ke access point, ke router, lewat kabel sampai kota lain, lalu turun lagi ke HP temanmu. Coba pikir: berapa jaringan yang dilewati pesanmu dalam satu detik tadi?",
+    "Di level berikutnya, kita lihat bentuk-bentuk jaringan dan kabel yang dipakainya."
+  ],
+  cobaPikir: {
+    tanya: "Berapa jaringan yang dilewati pesanmu dalam satu detik tadi?",
+    jawab: "Biasanya lebih dari satu: jaringan Wi-Fi rumahmu (LAN), jaringan penyedia internet, beberapa jaringan antarkota (WAN), lalu jaringan penyedia dan LAN temanmu. Internet memang jaringan dari banyak jaringan."
+  }
 }
 
-const V2: VideoMateri = {
+export const V2: VideoMateri = {
   file: 'level-2',
   judul: "Topologi dan Media Transmisi",
-  durasi: '1:10',
+  durasi: '2:09',
+  bab: [
+    { t: 0, judul: "Kok bisa beda?" },
+    { t: 10, judul: "Topologi fisik dan logis" },
+    { t: 22, judul: "Bus dan ring" },
+    { t: 39, judul: "Star, mesh, tree" },
+    { t: 62, judul: "UTP, maksimal 100 m" },
+    { t: 81, judul: "Serat optik: data jadi cahaya" },
+    { t: 94, judul: "Wi-Fi: bebas tapi bisa terganggu" },
+    { t: 104, judul: "4 pertimbangan memilih media" }
+  ],
   transkrip: [
-    "Bayangkan sepuluh komputer di lab kampus. Mau dihubungkan gimana? Cara menyusunnya disebut topologi. Di topologi bus, semua perangkat berbagi satu kabel utama; murah, tapi kalau kabelnya putus, semua ikut putus.",
-    "Di ring, perangkat tersambung melingkar. Yang paling sering dipakai sekarang adalah star: semua perangkat terhubung ke satu switch di tengah. Kalau satu kabel rusak, perangkat lain tetap jalan.",
-    "Untuk jaringan yang harus selalu hidup, ada mesh, dengan banyak jalur cadangan. Lalu datanya lewat apa? Ada kabel tembaga UTP dengan konektor RJ45, yang paling umum di LAN.",
-    "Ada serat optik, yang mengirim data dalam bentuk cahaya: sangat cepat, jangkauannya jauh, dan kebal gangguan listrik. Dan ada nirkabel, seperti Wi-Fi, yang memakai gelombang radio.",
-    "Memilih media itu soal jarak, kecepatan, biaya, dan gangguan. Selanjutnya, kita pelajari aturan main pengiriman data: model OSI dan TCP/IP."
-  ]
+    "Di satu kantor, satu kabel rusak bikin semua komputer mati. Di kantor lain, kabel rusak cuma bikin satu komputer offline. Kok bisa beda?",
+    "Jawabannya ada di topologi, yaitu cara perangkat disusun dan dihubungkan. Topologi fisik adalah susunan kabelnya, sedangkan topologi logis adalah jalur yang dilewati datanya.",
+    "Topologi bus memakai satu kabel utama. Murah, tapi kalau kabel utamanya putus, semua ikut mati. Topologi ring menyusun perangkat melingkar, data berputar dari satu ke yang lain, dan satu titik rusak bisa memutus lingkarannya.",
+    "Topologi star menghubungkan semua perangkat ke satu switch di tengah. Kalau satu kabel rusak, hanya satu perangkat yang terganggu. Makanya hampir semua LAN sekarang memakai star. Mesh menyambungkan banyak jalur sekaligus, mahal tapi tahan putus. Tree atau hybrid menggabungkan beberapa star jadi bertingkat, cocok untuk gedung besar.",
+    "Lalu kabelnya. Kabel UTP Cat5e dan Cat6 dengan konektor RJ45 paling umum di LAN, bisa sampai seratus meter. Kabel straight untuk perangkat berbeda, misalnya PC ke switch, dan crossover untuk perangkat sejenis.",
+    "Untuk jarak jauh dipakai serat optik, yang mengirim data sebagai cahaya. Single-mode untuk jarak sangat jauh, multimode untuk jarak dekat seperti antargedung. Serat optik juga kebal gangguan listrik.",
+    "Tanpa kabel, ada Wi-Fi yang memakai gelombang radio. Praktis dan bebas bergerak, tapi sinyalnya bisa terhalang tembok dan terganggu perangkat lain.",
+    "Jadi memilih media itu soal jarak, kecepatan, biaya, dan ketahanan terhadap gangguan. Coba pikir: di kamar kosmu, kabel atau Wi-Fi yang paling masuk akal, dan kenapa?",
+    "Di level berikutnya, kita bongkar perjalanan data lapis demi lapis lewat model OSI dan TCP/IP."
+  ],
+  cobaPikir: {
+    tanya: "Di kamar kosmu, kabel atau Wi-Fi yang paling masuk akal, dan kenapa?",
+    jawab: "Tidak ada satu jawaban benar. Wi-Fi praktis untuk HP dan laptop yang sering berpindah. Kabel UTP lebih stabil dan cepat untuk PC di meja atau main game. Yang penting alasanmu: jarak, kecepatan, gangguan, dan biaya."
+  }
 }
 
-const V3: VideoMateri = {
+export const V3: VideoMateri = {
   file: 'level-3',
   judul: "Model OSI dan TCP/IP",
-  durasi: '1:12',
+  durasi: '1:56',
+  bab: [
+    { t: 0, judul: "Kok bisa saling paham?" },
+    { t: 8, judul: "Model berlapis = pembagian tugas" },
+    { t: 20, judul: "7 lapisan OSI" },
+    { t: 50, judul: "TCP/IP: 4 lapisan" },
+    { t: 68, judul: "Enkapsulasi: data, segment, packet, frame, bit" },
+    { t: 84, judul: "Protokol di lapisannya" },
+    { t: 95, judul: "Sepakat pada lapisan yang sama" }
+  ],
   transkrip: [
-    "Waktu kamu buka sebuah situs, banyak hal terjadi dalam sekejap. Supaya perangkat dari merek yang berbeda bisa saling paham, prosesnya dibagi menjadi lapisan-lapisan dengan tugas masing-masing.",
-    "Model OSI punya tujuh lapisan: Application, Presentation, Session, Transport, Network, Data Link, dan Physical.",
-    "Model TCP/IP, yang dipakai internet sekarang, meringkasnya jadi empat: Application, Transport, Internet, dan Network Access.",
-    "Saat dikirim, data turun dari lapisan atas ke bawah, dan tiap lapisan menambahkan informasinya sendiri. Proses ini disebut enkapsulasi. Di Transport, data menjadi segment.",
-    "Di Network, ditambah alamat IP dan menjadi packet. Di Data Link, ditambah alamat MAC dan menjadi frame. Lalu di Physical, semuanya dikirim sebagai bit. Di penerima, prosesnya dibalik.",
-    "Itulah kenapa router disebut bekerja di lapisan 3, dan switch di lapisan 2. Di level berikutnya, kita masuk ke lapisan Data Link: Ethernet, MAC address, dan switch."
-  ]
+    "HP-mu buatan satu merek, servernya buatan merek lain, routernya merek lain lagi. Kok bisa semuanya saling paham?",
+    "Karena semua mengikuti model berlapis, yaitu aturan bersama tentang siapa mengerjakan apa. Seperti kirim paket: ada yang mengemas, ada yang menulis alamat, ada kurir yang mengantar.",
+    "Model OSI punya tujuh lapisan. Dari atas: Application, tempat aplikasi seperti browser. Presentation, mengatur format dan enkripsi. Session, menjaga sesi komunikasi. Transport, memecah data dan memastikan sampai. Network, memberi alamat IP dan memilih jalan, di sinilah router bekerja. Data Link, mengantar antarperangkat dalam satu jaringan lewat switch. Dan Physical, sinyal listrik, cahaya, atau radio.",
+    "Di dunia nyata, internet memakai model TCP/IP yang lebih ringkas, empat lapisan: Application, Transport, Internet, dan Network Access. Tiga lapisan atas OSI digabung jadi Application, dan dua lapisan bawah jadi Network Access.",
+    "Saat dikirim, data dibungkus lapis demi lapis. Ini namanya enkapsulasi. Di Transport jadi segment, di Network jadi packet, di Data Link jadi frame, dan di Physical jadi bit. Penerima membuka bungkusnya dengan urutan terbalik.",
+    "Setiap protokol punya tempatnya. HTTP dan DNS di Application, TCP dan UDP di Transport, IP di Network, dan Ethernet di Data Link.",
+    "Jadi, perangkat beda merek bisa saling paham karena semuanya sepakat pada lapisan yang sama. Coba pikir: kalau Wi-Fi diganti kabel, lapisan mana yang berubah, dan mana yang tetap?",
+    "Di level berikutnya, kita turun ke lapisan Data Link: kenalan dengan MAC address dan cara switch bekerja."
+  ],
+  cobaPikir: {
+    tanya: "Kalau Wi-Fi diganti kabel, lapisan mana yang berubah, dan mana yang tetap?",
+    jawab: "Yang berubah hanya lapisan bawah: Physical dan Data Link (media dan format frame dari Wi-Fi ke Ethernet). Lapisan Network (IP), Transport, dan Application tetap sama."
+  }
 }
 
-/** Video Level 4 susunan baru; belum dipasang di konten lama. */
 export const V4: VideoMateri = {
   file: 'level-4',
   judul: "Ethernet, MAC Address, dan Switch",
-  durasi: '1:12',
+  durasi: '1:57',
+  bab: [
+    { t: 0, judul: "Kok bisa switch tahu?" },
+    { t: 9, judul: "Data Link: frame, alamat, cek" },
+    { t: 18, judul: "MAC address: 48 bit" },
+    { t: 37, judul: "Isi frame Ethernet" },
+    { t: 48, judul: "Forward, filter, flood" },
+    { t: 68, judul: "Store-and-forward vs cut-through" },
+    { t: 86, judul: "Unicast, broadcast, multicast" },
+    { t: 96, judul: "Switch belajar dari frame" }
+  ],
   transkrip: [
-    "Di dalam satu jaringan lokal, data tidak diantar pakai IP saja. Setiap kartu jaringan punya alamat fisik dari pabrik, namanya MAC address. Panjangnya 48 bit, ditulis dalam heksadesimal, misalnya AA:BB:CC:11:22:33.",
-    "Data yang lewat LAN dibungkus menjadi frame Ethernet, berisi MAC tujuan, MAC pengirim, data, dan kode pemeriksa kesalahan bernama FCS. Yang mengantar frame ini adalah switch. Switch punya ingatan bernama tabel MAC.",
-    "Setiap ada frame masuk, switch mencatat MAC pengirim itu ada di port mana. Kalau MAC tujuan sudah tercatat, frame dikirim hanya ke port itu. Kalau belum, switch mengirim ke semua port, lalu belajar dari balasannya.",
-    "Switch juga bisa memilih cara meneruskan: store-and-forward yang memeriksa seluruh frame dulu, atau cut-through yang langsung meneruskan begitu tahu tujuannya.",
-    "Berikutnya, kita naik ke lapisan 3 dan belajar pengalamatan IPv4."
-  ]
+    "Satu switch bisa punya dua puluh empat port. Data dari laptop masuk, lalu keluar tepat di kabel menuju printer. Kok bisa switch tahu?",
+    "Itu tugas lapisan Data Link. Lapisan ini membungkus data jadi frame, memberi alamat fisik, dan mengecek apakah ada kerusakan di jalan.",
+    "Alamat fisik itu namanya MAC address, panjangnya empat puluh delapan bit, ditulis heksadesimal, misalnya 00:1A:2B:3C:4D:5E. Separuh depannya, OUI, menunjukkan pabrik pembuat kartu jaringannya.",
+    "Setiap frame Ethernet berisi MAC tujuan, MAC pengirim, tipe, data, dan di ujungnya FCS, angka pemeriksa untuk mendeteksi kerusakan.",
+    "Switch belajar dari frame yang lewat. Ia mencatat MAC pengirim dan port asalnya di tabel MAC. Kalau MAC tujuan sudah dikenal, frame diteruskan ke satu port saja. Kalau tujuannya ada di port yang sama, frame dibuang. Kalau belum dikenal, frame dikirim ke semua port kecuali port asal. Ini namanya flooding.",
+    "Cara meneruskannya ada dua yang utama. Store-and-forward menerima frame utuh dan mengeceknya dulu, lebih aman. Cut-through langsung meneruskan begitu tahu tujuannya, lebih cepat. Ada juga fragment-free, jalan tengah yang mengecek enam puluh empat byte pertama.",
+    "Di dalam LAN, frame bisa dikirim ke satu perangkat, namanya unicast, ke semua perangkat, namanya broadcast, atau ke sekelompok perangkat, namanya multicast.",
+    "Jadi, switch tidak menebak. Ia belajar dari setiap frame dan makin pintar setiap detik. Coba pikir: apa yang terjadi pada tabel MAC kalau laptop dipindah ke port lain?",
+    "Di level berikutnya, kita naik ke lapisan Network dan mengenal alamat IP."
+  ],
+  cobaPikir: {
+    tanya: "Apa yang terjadi pada tabel MAC kalau laptop dipindah ke port lain?",
+    jawab: "Switch belajar lagi. Begitu laptop mengirim frame dari port baru, entri MAC-nya diperbarui ke port itu. Entri lama juga hilang sendiri karena punya batas waktu (aging)."
+  }
 }
 
-const V6: VideoMateri = {
+export const V5: VideoMateri = {
+  file: 'level-5',
+  judul: "IP Address (IPv4)",
+  durasi: '2:38',
+  bab: [
+    { t: 0, judul: "Kok bisa paket nggak nyasar?" },
+    { t: 10, judul: "IP address = alamat perangkat" },
+    { t: 22, judul: "32 bit = 4 oktet" },
+    { t: 44, judul: "/24 = 24 bit nama jalan" },
+    { t: 66, judul: "network · broadcast · 127.0.0.1" },
+    { t: 87, judul: "≈ 4,3 miliar (2 pangkat 32)" },
+    { t: 111, judul: "NAT: privat → publik" },
+    { t: 120, judul: "statis vs dinamis (DHCP)" },
+    { t: 135, judul: "Setiap perangkat punya alamat" }
+  ],
+  transkrip: [
+    "Setiap detik, miliaran paket data lalu lalang di internet. Tapi kok bisa, video yang kamu buka nyampe ke HP kamu, bukan ke HP temanmu?",
+    "Jawabannya: alamat. Rumah punya alamat supaya kurir nggak salah antar. Begitu juga setiap perangkat di jaringan, punya alamat yang namanya IP address.",
+    "IP versi 4 panjangnya 32 bit. Biar gampang dibaca, dipotong jadi empat bagian yang disebut oktet, lalu ditulis angka desimal dengan titik. Contohnya 192.168.1.10. Tiap oktet nilainya nol sampai 255.",
+    "Alamat ini punya dua bagian. Bagian jaringan, seperti nama jalan, dan bagian host, seperti nomor rumah. Batasnya ditentukan subnet mask. Mask 255.255.255.0, atau slash 24, artinya 24 bit pertama adalah nama jalannya.",
+    "Di setiap jaringan ada dua alamat yang tidak dipakai perangkat. Alamat pertama sebagai alamat jaringan, dan alamat terakhir sebagai broadcast, untuk menyapa semua perangkat sekaligus. Ada juga 127.0.0.1, loopback, alamat untuk ngobrol dengan diri sendiri.",
+    "Masalahnya, alamat IPv4 cuma sekitar 4,3 miliar, padahal perangkat di dunia jauh lebih banyak. Solusinya IP privat: rentang 10, 172.16 sampai 172.31, dan 192.168 boleh dipakai ulang di rumah mana pun.",
+    "Saat datanya keluar ke internet, router menukar alamat privat itu dengan satu IP publik. Proses ini namanya NAT.",
+    "Lalu siapa yang membagikan alamat? Server dan printer biasanya pakai IP statis, diatur manual supaya tetap. HP dan laptop pakai IP dinamis, dibagikan otomatis oleh DHCP setiap kali tersambung.",
+    "Jadi, paketmu nggak nyasar karena setiap perangkat punya alamat, dan router tahu jalannya. Coba pikir: kenapa alamat di rumahmu bisa sama persis dengan rumah tetangga, tapi internet tetap nggak bingung?",
+    "Di level berikutnya, kita belajar memecah satu jaringan jadi beberapa jaringan kecil lewat subnetting."
+  ],
+  cobaPikir: {
+    tanya: "Kenapa alamat di rumahmu bisa sama persis dengan rumah tetangga, tapi internet tetap nggak bingung?",
+    jawab: "Rumah memakai IP privat, misalnya 192.168.1.x, yang hanya berlaku di dalam LAN. Saat keluar ke internet, router menggantinya dengan IP publik lewat NAT, jadi di internet alamatnya tetap unik."
+  }
+}
+
+export const V6: VideoMateri = {
   file: 'level-6',
   judul: "Subnetting dan VLSM",
-  durasi: '1:28',
+  durasi: '2:01',
+  bab: [
+    { t: 0, judul: "Kok bisa dibagi?" },
+    { t: 10, judul: "Subnetting = memecah jaringan" },
+    { t: 20, judul: "2^n subnet · 2^h − 2 host" },
+    { t: 34, judul: "/26 = 4 subnet × 62 host" },
+    { t: 54, judul: "Network ID · host · broadcast" },
+    { t: 77, judul: "VLSM: mulai dari yang terbesar" },
+    { t: 102, judul: "Cukup pinjam bit" }
+  ],
   transkrip: [
-    "Satu jaringan /24 bisa menampung 254 perangkat. Tapi gimana kalau kampus mau memisahkan jaringan lab, dosen, dan Wi-Fi tamu? Jawabannya subnetting: memecah satu jaringan besar jadi beberapa jaringan kecil.",
-    "Caranya, kita meminjam bit dari bagian host. Misalnya 192.168.1.0/24 kita jadikan /26. Kita meminjam 2 bit, jadi ada 2 pangkat 2, yaitu 4 subnet.",
-    "Sisa bit host-nya 6, jadi tiap subnet punya 2 pangkat 6 dikurangi 2, yaitu 62 host. Kenapa dikurangi 2? Karena alamat pertama dipakai sebagai network ID, dan alamat terakhir sebagai broadcast.",
-    "Subnet pertama dimulai dari 192.168.1.0, host-nya titik 1 sampai titik 62, dan broadcast-nya titik 63. Subnet berikutnya mulai dari titik 64, dan seterusnya.",
-    "Kalau kebutuhan tiap ruangan berbeda, pakai VLSM: ukuran subnet disesuaikan, mulai dari kebutuhan terbesar, supaya alamat tidak terbuang.",
-    "Di level berikutnya, kita kenalan dengan IPv6 dan cara perangkat menemukan MAC address lewat ARP."
-  ]
+    "Kampus cuma punya satu jaringan, tapi lab, ruang dosen, dan Wi-Fi tamu harus dipisah. Kok bisa dibagi tanpa minta alamat baru?",
+    "Caranya subnetting: memecah satu jaringan besar jadi beberapa jaringan kecil. Hasilnya lebih rapi, lebih aman karena tiap ruangan terpisah, dan alamat tidak terbuang.",
+    "Kuncinya meminjam bit dari bagian host. Kalau kita meminjam n bit, jumlah subnet jadi 2 pangkat n. Sisa bit host, sebut saja h, menentukan jumlah host: 2 pangkat h dikurangi 2.",
+    "Contohnya 192.168.1.0/24 dijadikan /26. Kita meminjam 2 bit, jadi ada 4 subnet. Sisa bit host 6, jadi tiap subnet punya 64 dikurangi 2, yaitu 62 host.",
+    "Kenapa dikurangi 2? Alamat pertama tiap subnet adalah network ID, dan alamat terakhir adalah broadcast. Subnet pertama: network ID titik 0, host titik 1 sampai titik 62, broadcast titik 63. Subnet berikutnya mulai dari titik 64, lalu titik 128, dan titik 192.",
+    "Penulisan garis miring seperti /26 disebut CIDR. Kalau kebutuhan tiap ruangan berbeda, pakai VLSM: ukuran subnet disesuaikan. Mulai dari kebutuhan terbesar, misalnya lab 50 host dapat /26, ruang dosen 20 host dapat /27, dan Wi-Fi tamu 10 host dapat /28.",
+    "Jadi, satu jaringan bisa dibagi rapi tanpa alamat baru, cukup dengan meminjam bit. Coba pikir: kalau lab butuh 100 host, prefiks berapa yang pas?",
+    "Di level berikutnya, kita kenalan dengan IPv6 dan cara perangkat menemukan MAC address."
+  ],
+  cobaPikir: {
+    tanya: "Kalau lab butuh 100 host, prefiks berapa yang pas?",
+    jawab: "100 host butuh 2^h − 2 ≥ 100, jadi h = 7 bit host (126 host). Prefiksnya /25 (32 − 7)."
+  }
 }
 
 export const V7: VideoMateri = {
   file: 'level-7',
   judul: "IPv6, ARP, dan Neighbor Discovery",
-  durasi: '1:28',
+  durasi: '2:28',
+  bab: [
+    { t: 0, judul: "Alamat bisa habis?" },
+    { t: 13, judul: "IPv6: 128 bit" },
+    { t: 24, judul: "2001:db8::1" },
+    { t: 56, judul: "Global · link-local · loopback · multicast" },
+    { t: 74, judul: "Statis · SLAAC · DHCPv6" },
+    { t: 87, judul: "ARP: IP → MAC" },
+    { t: 105, judul: "Neighbor Discovery" },
+    { t: 123, judul: "IPv4 dan IPv6 berdampingan" }
+  ],
   transkrip: [
-    "Alamat IPv4 cuma sekitar 4,3 miliar, dan sudah lama mulai habis. Penggantinya adalah IPv6, dengan panjang 128 bit. Ditulis dalam delapan kelompok heksadesimal, misalnya 2001:0db8, lalu deretan nol, sampai 0001. Panjang, ya?",
-    "Makanya ada aturan menyingkat: nol di depan tiap kelompok boleh dihapus, dan deretan kelompok nol boleh diganti dua titik dua, cukup sekali. Hasilnya: 2001:db8::1. Ada beberapa jenis alamat IPv6.",
-    "Global unicast untuk internet, link-local yang diawali fe80 untuk komunikasi di satu jaringan lokal, dan ::1 sebagai loopback. Sekarang, kalau sudah tahu IP tujuan di LAN yang sama, gimana caranya tahu MAC address-nya?",
-    "Di IPv4, perangkat bertanya lewat ARP: siapa yang punya IP ini? Kirimkan MAC-mu. Pertanyaannya dikirim broadcast, jawabannya dikirim langsung, lalu disimpan di tabel ARP.",
-    "Di IPv6, tugas ini diambil alih Neighbor Discovery, yang memakai pesan ICMPv6 dan multicast. Berikutnya, kita lihat gimana router memilih jalan lewat routing statis dan dinamis."
-  ]
+    "Alamat IPv4 cuma sekitar 4,3 miliar, padahal perangkat yang tersambung ke internet sekarang jauh lebih banyak. Kok bisa alamat sampai habis, dan apa penggantinya?",
+    "Penggantinya IPv6, panjangnya 128 bit. Jumlah alamatnya 2 pangkat 128, angka sepanjang 39 digit.",
+    "IPv6 ditulis dalam delapan kelompok heksadesimal, dipisah titik dua. Contohnya 2001:0db8:0000:0000:0000:0000:0000:0001. Panjang, ya? Ada dua aturan menyingkat: nol di depan tiap kelompok boleh dihapus, dan deretan kelompok nol boleh diganti dua titik dua, tapi cuma sekali. Hasilnya: 2001:db8::1.",
+    "Jenis alamatnya: global unicast untuk internet, link-local yang diawali fe80 untuk satu jaringan lokal, ::1 sebagai loopback, dan multicast untuk mengirim ke sekelompok perangkat. IPv6 tidak punya broadcast.",
+    "Cara mendapat alamatnya ada tiga: diatur statis, dibuat sendiri oleh perangkat lewat SLAAC berdasarkan info dari router, atau dibagikan server DHCPv6.",
+    "Lalu, kalau sudah tahu IP tujuan di LAN yang sama, gimana caranya tahu MAC address-nya? Di IPv4 pakai ARP. Perangkat bertanya lewat broadcast: siapa yang punya IP ini? Pemiliknya menjawab langsung lewat unicast, lalu jawabannya disimpan di tabel ARP.",
+    "Di IPv6, tugas ini dikerjakan Neighbor Discovery lewat pesan ICMPv6 dan multicast. Neighbor Solicitation dan Neighbor Advertisement untuk mencari MAC, Router Solicitation dan Router Advertisement untuk menemukan router.",
+    "Jadi, alamat IPv4 habis karena perangkat terus bertambah, dan IPv6 hadir dengan ruang alamat yang sangat besar. Coba pikir: kenapa sampai sekarang IPv4 dan IPv6 masih dipakai berdampingan?",
+    "Di level berikutnya, kita lihat bagaimana router memilih jalan lewat routing statis dan dinamis."
+  ],
+  cobaPikir: {
+    tanya: "Kenapa sampai sekarang IPv4 dan IPv6 masih dipakai berdampingan?",
+    jawab: "Peralihan dilakukan bertahap. Banyak perangkat dan aplikasi lama hanya mendukung IPv4, dan mengganti semuanya sekaligus mahal. Jadi jaringan memakai keduanya sekaligus (dual stack), sementara NAT memperpanjang umur IPv4."
+  }
 }
 
-const V8: VideoMateri = {
+export const V8: VideoMateri = {
   file: 'level-8',
   judul: "Routing Statis dan Dinamis",
-  durasi: '1:12',
+  durasi: '2:10',
+  bab: [
+    { t: 0, judul: "Jalan mana yang diambil?" },
+    { t: 7, judul: "Router: antarjaringan" },
+    { t: 21, judul: "Connected · static · dynamic · default" },
+    { t: 40, judul: "Statis: sederhana tapi kaku" },
+    { t: 52, judul: "RIP: hop · OSPF: cost" },
+    { t: 73, judul: "Prefix · AD · metric" },
+    { t: 102, judul: "Lompatan demi lompatan" }
+  ],
   transkrip: [
-    "Setiap paket yang keluar dari jaringanmu harus melewati router. Router memutuskan arah lewat tabel routing, semacam peta berisi jaringan tujuan dan ke mana harus diteruskan. Isi tabel itu datang dari tiga sumber. Pertama, jaringan yang terhubung langsung.",
-    "Kedua, routing statis, yang ditulis manual oleh admin: sederhana dan aman, tapi repot kalau jaringannya besar atau ada jalur yang putus. Ketiga, routing dinamis, di mana router saling bertukar informasi dan menyesuaikan rutenya sendiri.",
-    "Contohnya RIP, yang memilih jalur dengan lompatan paling sedikit, dan OSPF, yang menghitung biaya berdasarkan kecepatan link, jadi lebih cocok untuk jaringan besar.",
-    "Kalau tidak ada rute yang cocok, router memakai default route, yang biasanya mengarah ke internet. Kalau ada beberapa rute yang cocok, router memilih yang paling spesifik, atau prefiks terpanjang.",
-    "Di level berikutnya, kita naik ke lapisan Transport dan layanan yang kamu pakai setiap hari: TCP, UDP, DNS, DHCP, dan HTTP."
-  ]
+    "Dari Jakarta ke server di Singapura ada banyak jalur. Kok bisa paket tahu jalan mana yang harus diambil?",
+    "Itu tugas router. Setiap router punya tabel routing, semacam peta berisi jaringan tujuan dan ke mana paket harus diteruskan. Beda dengan switch yang mengantar frame di dalam satu jaringan, router menghubungkan jaringan yang berbeda.",
+    "Isi tabel routing datang dari tiga sumber: jaringan yang terhubung langsung ke port router, rute statis yang ditulis admin, dan rute dinamis yang dipelajari dari router lain. Ada juga default route 0.0.0.0/0, jalan cadangan saat tidak ada rute lain yang cocok.",
+    "Routing statis ditulis manual. Kelebihannya sederhana, aman, dan ringan. Kekurangannya, repot untuk jaringan besar dan tidak bisa menyesuaikan diri kalau ada jalur yang putus.",
+    "Routing dinamis membuat router saling bertukar informasi. Ada dua keluarga. Distance vector, contohnya RIP, memilih jalur dengan hop paling sedikit. Link-state, contohnya OSPF, memetakan seluruh jaringan lalu menghitung cost dari bandwidth, jadi jalur cepat lebih diutamakan walaupun lebih panjang.",
+    "Kalau ada beberapa rute ke tujuan yang sama, router punya tiga aturan. Pertama, longest prefix match: pilih rute dengan prefiks paling panjang, yang paling spesifik. Kedua, administrative distance: kalau rute datang dari sumber berbeda, pilih sumber yang paling dipercaya, misalnya rute statis lebih dipercaya daripada OSPF. Ketiga, metric: dari sumber yang sama, pilih yang biayanya paling kecil.",
+    "Jadi, paket tidak menebak jalan. Setiap router membaca tabelnya dan memilih langkah berikutnya, lompatan demi lompatan. Coba pikir: kalau jalur cepat di OSPF tiba-tiba putus, apa yang terjadi pada tabel routing?",
+    "Di level berikutnya, kita lihat layanan yang bekerja di atasnya: TCP, UDP, DNS, DHCP, dan HTTP."
+  ],
+  cobaPikir: {
+    tanya: "Kalau jalur cepat di OSPF tiba-tiba putus, apa yang terjadi pada tabel routing?",
+    jawab: "OSPF mendeteksi link yang putus, router bertukar informasi lagi, dan jalur dihitung ulang. Rute lewat jalur cepat hilang dari tabel dan diganti jalur lain dengan cost terkecil berikutnya. Kalau rutenya statis, rute itu tetap ada sampai admin mengubahnya."
+  }
 }
 
 export const V9: VideoMateri = {
   file: 'level-9',
   judul: "TCP, UDP, DNS, DHCP, dan HTTP",
-  durasi: '1:15',
+  durasi: '2:01',
+  bab: [
+    { t: 0, judul: "Kok bisa langsung muncul?" },
+    { t: 11, judul: "DHCP: D-O-R-A" },
+    { t: 23, judul: "DNS: nama → IP" },
+    { t: 35, judul: "IP + port = socket" },
+    { t: 58, judul: "TCP: andal" },
+    { t: 72, judul: "UDP: cepat" },
+    { t: 84, judul: "HTTPS terenkripsi" },
+    { t: 97, judul: "Satu Enter, banyak layanan" }
+  ],
   transkrip: [
-    "Kamu mengetik jarecom.vercel.app, dan beberapa detik kemudian halamannya muncul. Di balik itu ada beberapa layanan yang bekerja bareng.",
-    "Pertama, waktu HP-mu tersambung ke Wi-Fi, ia meminta alamat IP lewat DHCP, dengan empat langkah: Discover, Offer, Request, dan Acknowledge.",
-    "Kedua, komputer tidak paham nama domain, jadi DNS menerjemahkan nama tadi menjadi alamat IP, seperti buku telepon internet. Lalu datanya diantar oleh lapisan Transport. Ada dua pilihan.",
-    "TCP itu andal: sebelum kirim, ia membuka koneksi lewat three-way handshake, SYN, SYN-ACK, ACK, lalu memastikan semua data sampai berurutan. UDP lebih cepat tapi tanpa jaminan, cocok untuk video call dan game.",
-    "Supaya data masuk ke aplikasi yang tepat, setiap layanan punya nomor port: 53 untuk DNS, 80 untuk HTTP, dan 443 untuk HTTPS, versi aman yang terenkripsi. Di level berikutnya, kita bahas cara menjaga jaringan tetap aman, termasuk jaringan Wi-Fi."
-  ]
+    "Kamu mengetik jarecom.vercel.app, tekan Enter, dan halamannya muncul dalam sekejap. Kok bisa? Di balik itu ada beberapa layanan yang bekerja bareng.",
+    "Pertama, waktu tersambung ke Wi-Fi, HP-mu dapat alamat IP otomatis dari DHCP lewat empat langkah: Discover, Offer, Request, dan Acknowledge.",
+    "Kedua, komputer tidak paham nama domain. DNS menerjemahkan nama tadi menjadi alamat IP, seperti buku telepon. Hasilnya disimpan sementara di cache, jadi kunjungan berikutnya lebih cepat.",
+    "Ketiga, lapisan Transport memastikan data sampai ke aplikasi yang tepat lewat nomor port. Gabungan alamat IP dan port disebut socket. Port yang umum: 22 untuk SSH, 53 DNS, 67 dan 68 DHCP, 80 HTTP, dan 443 HTTPS.",
+    "TCP itu andal dan berorientasi koneksi. Ia membuka koneksi lewat three-way handshake: SYN, SYN-ACK, ACK. Data diberi nomor urut, dan yang hilang dikirim ulang.",
+    "UDP lebih cepat karena tanpa koneksi dan tanpa jaminan. Cocok untuk video call, game online, dan pertanyaan DNS, di mana kecepatan lebih penting daripada satu paket yang hilang.",
+    "Terakhir, browser mengirim permintaan HTTP, dan server membalas dengan respons berisi halaman. Kalau memakai HTTPS, semua isinya dienkripsi, jadi tidak bisa dibaca orang di tengah jalan.",
+    "Jadi, satu ketukan Enter menggerakkan DHCP, DNS, TCP, dan HTTP sekaligus. Coba pikir: kalau DNS mati, apakah kamu masih bisa membuka situs dengan mengetik alamat IP-nya langsung?",
+    "Di level berikutnya, kita bahas cara menjaga jaringan tetap aman, termasuk jaringan Wi-Fi."
+  ],
+  cobaPikir: {
+    tanya: "Kalau DNS mati, apakah kamu masih bisa membuka situs dengan mengetik alamat IP-nya langsung?",
+    jawab: "Sering bisa, karena DNS hanya menerjemahkan nama menjadi IP. Tapi banyak situs berbagi satu server dan memakai HTTPS yang terikat ke nama domain, jadi membuka lewat IP bisa gagal atau memunculkan peringatan sertifikat."
+  }
 }
 
-const V10: VideoMateri = {
+export const V10: VideoMateri = {
   file: 'level-10',
   judul: "Keamanan Jaringan dan WLAN",
-  durasi: '1:16',
+  durasi: '1:59',
+  bab: [
+    { t: 0, judul: "Kok bisa dibaca orang?" },
+    { t: 9, judul: "6 ancaman" },
+    { t: 23, judul: "Confidentiality · Integrity · Availability" },
+    { t: 35, judul: "Hardening" },
+    { t: 50, judul: "Firewall dan ACL" },
+    { t: 60, judul: "VPN: site-to-site · remote access" },
+    { t: 72, judul: "WLAN aman" },
+    { t: 95, judul: "Lindungi datamu" }
+  ],
   transkrip: [
-    "Jaringan yang lancar belum tentu aman. Ancamannya macam-macam: malware, phishing, serangan DDoS yang membanjiri server, sampai penyadapan data di jaringan yang sama.",
-    "Keamanan jaringan menjaga tiga hal yang disebut CIA: kerahasiaan, keutuhan, dan ketersediaan data.",
-    "Langkah pertama adalah hardening: pakai password yang kuat, matikan layanan yang tidak dipakai, perbarui firmware, dan akses perangkat lewat SSH, bukan Telnet, karena SSH mengenkripsi semua yang kamu ketik.",
-    "Kedua, pasang firewall dan ACL, aturan yang mengizinkan atau menolak lalu lintas berdasarkan alamat dan port. Ketiga, untuk akses dari luar, pakai VPN, yang membuat terowongan terenkripsi lewat internet.",
-    "Wi-Fi perlu perhatian khusus, karena sinyalnya bisa ditangkap siapa saja di sekitar. Pakai enkripsi WPA3, atau minimal WPA2, dengan password yang kuat, dan pisahkan Wi-Fi tamu dari jaringan internal.",
+    "Kamu login ke akun di Wi-Fi gratis kafe. Tanpa sadar, ada orang di meja sebelah yang ikut membaca datamu. Kok bisa?",
+    "Jaringan punya banyak ancaman: malware, phishing yang menipu lewat pesan palsu, DoS dan DDoS yang membanjiri server, penyadapan, man-in-the-middle yang menyelinap di tengah percakapan, dan akses tidak sah.",
+    "Keamanan jaringan menjaga tiga hal yang disebut CIA: Confidentiality atau kerahasiaan, Integrity atau keutuhan, dan Availability atau ketersediaan.",
+    "Langkah pertama adalah hardening perangkat: pakai password kuat, matikan layanan yang tidak dipakai, perbarui firmware, dan akses perangkat lewat SSH, bukan Telnet. Telnet mengirim teks polos, sedangkan SSH mengenkripsinya.",
+    "Kedua, pasang firewall dan ACL, aturan permit dan deny yang mengizinkan atau menolak lalu lintas berdasarkan alamat dan port.",
+    "Ketiga, VPN membuat terowongan terenkripsi lewat internet. Site-to-site menghubungkan dua kantor, sedangkan remote access menghubungkan satu pengguna dari mana saja ke jaringan kantor.",
+    "Terakhir, WLAN. Wi-Fi mengikuti standar 802.11, yang terbaru Wi-Fi 6 dan 7. Nama jaringannya disebut SSID. Pakai enkripsi WPA3, atau minimal WPA2, pisahkan Wi-Fi tamu dari jaringan internal, dan letakkan access point supaya sinyal merata tanpa bocor jauh keluar gedung.",
+    "Jadi, Wi-Fi kafe berbahaya kalau terbuka tanpa enkripsi, dan VPN serta HTTPS bisa melindungimu. Coba pikir: dari tiga huruf CIA, mana yang diserang oleh DDoS?",
     "Di level terakhir, kita gabungkan semuanya: merancang, mengelola, dan memperbaiki jaringan."
-  ]
+  ],
+  cobaPikir: {
+    tanya: "Dari tiga huruf CIA, mana yang diserang oleh DDoS?",
+    jawab: "Availability. DDoS membanjiri server dengan permintaan sampai layanannya tidak bisa diakses pengguna yang sah."
+  }
 }
 
-const V11: VideoMateri = {
+export const V11: VideoMateri = {
   file: 'level-11',
   judul: "Desain, Manajemen, dan Troubleshooting",
-  durasi: '1:10',
+  durasi: '2:06',
+  bab: [
+    { t: 0, judul: "Kok tetap jalan?" },
+    { t: 8, judul: "Mulai dari kebutuhan" },
+    { t: 22, judul: "HLD dan LLD" },
+    { t: 35, judul: "Akses · distribusi · inti" },
+    { t: 53, judul: "SNMP · Syslog · NTP" },
+    { t: 69, judul: "Troubleshooting dari bawah" },
+    { t: 87, judul: "Studi kasus: lab 30 PC" },
+    { t: 103, judul: "Desain · kelola · perbaiki" }
+  ],
   transkrip: [
-    "Sekarang kamu sudah tahu potongan-potongannya. Saatnya merangkai jaringan yang utuh. Desain dimulai dari kebutuhan: berapa pengguna, layanan apa, dan berapa anggarannya.",
-    "Dari situ kita buat desain tingkat tinggi, gambaran besar topologinya, lalu desain rinci: perangkat apa, port mana, dan tabel alamat IP untuk tiap subnet.",
-    "Jaringan yang lebih besar dibuat berlapis: akses, distribusi, dan inti, dengan jalur cadangan supaya tidak ada satu titik yang bikin semuanya mati. Setelah jalan, jaringan perlu dikelola: dipantau dengan SNMP, dicatat lewat log, didokumentasikan, dan dirawat.",
-    "Kalau ada masalah, lakukan troubleshooting dari lapisan bawah. Cek kabel dan lampu port. Cek alamat IP dengan ipconfig. Uji koneksi dengan ping, telusuri jalurnya dengan traceroute, dan cek DNS dengan nslookup.",
-    "Dengan begitu, kamu siap merancang jaringanmu sendiri. Selamat, kamu sudah menyelesaikan semua level Jar'ecom!"
-  ]
+    "Ribuan mahasiswa memakai jaringan kampus setiap hari. Satu kabel putus, tapi internet tetap jalan. Kok bisa?",
+    "Karena jaringannya dirancang. Desain dimulai dari analisis kebutuhan: berapa pengguna, layanan apa, dan berapa anggarannya. Lalu ditentukan topologi, tabel pengalamatan, dan perangkat yang dipakai.",
+    "Hasilnya dua dokumen. Desain tingkat tinggi, atau HLD, berisi gambaran besar. Desain rinci, atau LLD, berisi detail: perangkat, port, dan alamat IP.",
+    "Jaringan besar memakai desain hierarkis tiga lapisan: akses tempat perangkat pengguna tersambung, distribusi yang mengumpulkan dan menyaring, dan inti yang menjadi jalan tol berkecepatan tinggi. Setiap lapisan punya jalur cadangan, jadi satu kabel putus tidak mematikan semuanya.",
+    "Setelah berjalan, jaringan dikelola: dipantau lewat SNMP, kejadian dicatat lewat Syslog, jam semua perangkat disamakan dengan NTP supaya catatan bisa dicocokkan, lalu semuanya didokumentasikan dan dirawat.",
+    "Kalau ada masalah, cek dari lapisan bawah. Kabel dan lampu port dulu. Lalu ipconfig untuk melihat alamat IP, ping untuk menguji koneksi, traceroute atau tracert di Windows untuk melihat jalur, dan nslookup untuk mengecek DNS.",
+    "Contohnya merancang lab kecil berisi 30 PC. Butuh satu switch 48 port, satu router ke internet, subnet /26 untuk lab, dan Wi-Fi dosen di subnet terpisah. Semua dicatat di tabel alamat, lalu diuji dengan ping.",
+    "Jadi, jaringan yang tangguh lahir dari desain yang rapi, pemantauan rutin, dan troubleshooting yang runtut. Coba pikir: kalau kamu yang merancang jaringan kosmu, apa langkah pertamamu?",
+    "Selamat, kamu sudah menyelesaikan semua level Jar'ecom. Sekarang kamu siap merancang jaringanmu sendiri."
+  ],
+  cobaPikir: {
+    tanya: "Kalau kamu yang merancang jaringan kosmu, apa langkah pertamamu?",
+    jawab: "Analisis kebutuhan dulu: berapa penghuni dan perangkat, dipakai untuk apa (kuliah online, streaming, game), dan berapa anggarannya. Setelah itu baru tentukan topologi, perangkat, dan tabel alamat."
+  }
 }
 
 /**
- * Video per nomor level. Video IP Address dibuat untuk Level 5 pada susunan 11 level yang baru (file `level-5`),
+ * Video per nomor level. Video dibuat untuk susunan 11 level yang baru (nama file level-N),
  * tetapi selama konten lama masih dipakai, tiap video dipasang di level lama yang topiknya sama.
  * Saat konten pindah ke susunan baru, kunci diganti mengikuti nomor file (level-N).
  */
 export const VIDEO: Partial<Record<number, VideoMateri>> = {
   1: V1, // Jaringan Komputer Terkini
-  2: IP_ADDRESS, // IP Address
+  2: V5, // IP Address
   3: V2, // Topologi Jaringan
   4: V3, // OSI Layer vs TCP/IP
   7: V6, // Subnetting
@@ -191,3 +391,27 @@ export const VIDEO: Partial<Record<number, VideoMateri>> = {
 
 /** Video level ini, atau undefined. Di mode lokal (tanpa Supabase) video tidak ditampilkan karena filenya ada di Storage. */
 export const getVideo = (level: number): VideoMateri | undefined => (URL_SB ? VIDEO[level] : undefined)
+
+// Kata umum yang tidak membantu mencocokkan soal dengan adegan video.
+const UMUM = new Set('yang dan di ke dari untuk dengan atau ini itu adalah pada dalam tidak bisa jadi juga akan lebih satu dua tiga kalau karena oleh sebagai setiap ada apa mana tersebut berikut kamu kita data jaringan'.split(' '))
+const kata = (s: string) => s.toLowerCase().replace(/[^a-z0-9/]+/g, ' ').split(' ').filter((w) => w.length > 2 && !UMUM.has(w))
+
+/**
+ * Cari adegan video yang paling cocok dengan teks (soal + penjelasan kuis), untuk tombol "Tonton lagi".
+ * Skor: kata penting yang sama dengan judul adegan bernilai 2, dengan narasi adegan bernilai 1. Adegan pembuka (hook)
+ * tidak dipakai. Mengembalikan undefined kalau skor tertinggi kurang dari 4, supaya tidak menunjuk adegan yang keliru.
+ */
+export function babCocok(v: VideoMateri, teks: string): BabVideo | undefined {
+  const cari = new Set(kata(teks))
+  let best: BabVideo | undefined
+  let skor = 3
+  v.bab.forEach((b, i) => {
+    if (i === 0) return
+    const judul = new Set(kata(b.judul))
+    const isi = new Set(kata(v.transkrip[i] ?? ''))
+    let s = 0
+    cari.forEach((w) => { if (judul.has(w)) s += 2; else if (isi.has(w)) s += 1 })
+    if (s > skor) { skor = s; best = b }
+  })
+  return best
+}
