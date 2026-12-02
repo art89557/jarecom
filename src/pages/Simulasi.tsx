@@ -3,7 +3,7 @@
 // Semua gambar SVG buatan sendiri, bisa dipakai dengan keyboard, dan animasinya ikut "Kurangi animasi".
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
-import { Back, Netty } from '../components/ui'
+import { Back, Netty, SEG_WRAP, segItem } from '../components/ui'
 import { SimThumb } from '../components/Art'
 import { Icon } from '../components/icons'
 import { reduceOn } from '../lib/prefs'
@@ -29,9 +29,9 @@ const SIM_BG: Record<string, string> = { kabel: 'bg-[#FFF7ED]', osi: 'bg-primary
 
 /** Tab Rakit / Simulasi (hanya di HP; di laptop keduanya punya menu sendiri). */
 export function LabTabs() {
-  const cls = ({ isActive }: { isActive: boolean }) => `flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-6 text-[15px] font-semibold ${isActive ? 'bg-white text-ink shadow-sm' : 'text-ink-soft'}`
+  const cls = ({ isActive }: { isActive: boolean }) => `${segItem(isActive)} px-6`
   return (
-    <nav aria-label="Lab dan Simulasi" className="flex gap-1 self-start rounded-2xl bg-[#E4E9F2] p-1">
+    <nav aria-label="Lab dan Simulasi" className={`${SEG_WRAP} w-full sm:w-auto sm:self-start`}>
       <NavLink to="/lab" end className={cls}>Rakit</NavLink>
       <NavLink to="/simulasi" className={cls}>Simulasi</NavLink>
     </nav>

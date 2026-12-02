@@ -30,10 +30,28 @@ export default function Help() {
     <div className="flex max-w-2xl flex-col gap-5">
       <Back to="/profil">Profil</Back>
       <h1 className="sr-only">Bantuan</h1>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="btn gap-2 sm:w-auto sm:px-6"><Icon name="play" size={20} sw={2.2} />Ulangi tur aplikasi</button>
-        <a href="/Panduan_Jarecom.pdf" download className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border-2 border-line bg-white px-6 font-semibold"><Icon name="book" size={20} sw={2.2} />Unduh buku panduan (PDF)</a>
+      {/* Dua pintasan: ulangi tur dan unduh panduan PDF. */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="card flex flex-col items-start gap-1.5 p-3.5 text-left transition active:translate-y-[3px] active:border-b-2">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary"><Icon name="repeat" size={22} sw={2.4} /></span>
+          <b className="text-[15px]">Ulangi tur</b><span className="help leading-snug">4 langkah dengan suara</span>
+        </button>
+        <a href="/Panduan_Jarecom.pdf" download className="card flex flex-col items-start gap-1.5 p-3.5 transition active:translate-y-[3px] active:border-b-2">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-pass-soft text-pass-ink"><Icon name="book" size={22} sw={2.2} /></span>
+          <b className="text-[15px]">Panduan PDF</b><span className="help leading-snug">Unduh panduan lengkap</span>
+        </a>
       </div>
+      <section aria-labelledby="faq">
+        <h2 id="faq" className="mb-2.5 text-[20px] font-bold">Pertanyaan umum</h2>
+        <div className="flex flex-col gap-2.5">
+          {FAQ.map(([q, a], i) => (
+            <details key={q} open={i === 0} className="group overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white open:border-[#A9BEFB]">
+              <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[16px] font-bold group-open:bg-primary-soft group-open:text-primary [&::-webkit-details-marker]:hidden">{q}<Icon name="chevd" size={22} sw={2.6} className="shrink-0 text-ink-soft transition group-open:rotate-180 group-open:text-primary" /></summary>
+              <p className="px-4 pb-4 pt-3 text-[15px] leading-relaxed text-[#33415A]">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <section aria-labelledby="langkah">
         <h2 id="langkah" className="mb-2 text-[20px] font-bold">Langkah tur</h2>
         <ol className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white">
@@ -73,17 +91,6 @@ export default function Help() {
         <div className="card flex flex-col gap-2 text-[15px] leading-relaxed text-[#33415A]">
           <p><b>Android (Chrome):</b> buka menu titik tiga, lalu pilih Instal aplikasi atau Tambahkan ke layar utama. Bisa juga lewat Pasang ke layar utama di Profil (muncul jika browser mendukung).</p>
           <p><b>iPhone (Safari):</b> ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih Tambah ke Layar Utama.</p>
-        </div>
-      </section>
-      <section aria-labelledby="faq">
-        <h2 id="faq" className="mb-2 text-[20px] font-bold">Pertanyaan umum</h2>
-        <div className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="group px-4 [&+&]:border-t [&+&]:border-[#E6EAF1]">
-              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 text-[16px] font-semibold">{q}<Icon name="chevd" size={20} className="shrink-0 transition group-open:rotate-180" /></summary>
-              <p className="pb-4 text-[15px] leading-relaxed text-[#33415A]">{a}</p>
-            </details>
-          ))}
         </div>
       </section>
     </div>

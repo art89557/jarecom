@@ -69,28 +69,44 @@ function Lanjut({ n, uid, progress }: { n: number; uid: string; progress: Progre
   )
 }
 
-/** Peta mini: 11 titik level (centang = lulus, biru = sedang dipelajari). Mengarah ke halaman Peta. */
+/** Peta level mini: jendela 5 level di sekitar level aktif, berupa titik tebal di atas rel.
+ * Rel biru sampai level aktif, abu-abu sesudahnya. Biru dengan centang = lulus, biru bercincin = sedang dipelajari (ungu jika kuis siap). */
 function MiniMap({ cur, kuis, progress }: { cur: number | null; kuis: boolean; progress: Progress }) {
-  const passed = progress.passed.length
-  return (
-    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4 transition hover:border-primary hover:shadow-md">
-      <div className="flex items-center justify-between gap-3">
-        <div><div className="font-display text-lg font-bold">Peta belajar</div><div className="help">{passed} dari 11 level lulus</div></div>
-        <span className="inline-flex items-center gap-1 text-[15px] font-semibold text-primary">Buka peta<Icon name="arrow" size={18} sw={2.2} /></span>
-      </div>
-      <ol className="relative mt-3 flex items-center justify-between py-2">
-        <span aria-hidden className="absolute left-3 right-3 top-1/2 h-1 -translate-y-1/2 rounded bg-line" />
-        {LEVELS.map((l) => {
+  const open = Math.min(11, progress.passed.length + 1) // level yang sudah terbuka
+  const focus = cur ?? 11
+  const start = Math.max(1, Math.min(focus - 2, 7)) // 5 titik: 1-5, ..., 7-11
+  // Satu baris titik + rel. HP: 5 titik di sekitar level aktif. Laptop: seluruh 11 level.
+  const rail = (list: typeof LEVELS, cls: string) => {
+    const reach = list.filter((l) => l.level <= focus).length // titik yang relnya sudah biru
+    const span = list.length - 1
+    return (
+      <ol className={`relative mt-3 items-center justify-between px-1 ${cls}`}>
+        <span aria-hidden className="absolute left-6 right-6 top-1/2 h-3 -translate-y-1/2 rounded-full bg-line" />
+        {reach > 1 && <span aria-hidden className="absolute left-6 top-1/2 h-3 -translate-y-1/2 rounded-full bg-primary" style={{ width: `calc((100% - 48px) * ${(reach - 1) / span})` }} />}
+        {list.map((l) => {
           const done = progress.passed.includes(l.level)
           const here = l.level === cur
-          const st = done ? 'lulus' : here ? (kuis ? 'kuis siap' : 'sedang dipelajari') : 'belum'
+          const st = done ? 'lulus' : here ? (kuis ? 'kuis siap' : 'sedang dipelajari') : 'terkunci'
+          const look = done ? 'bg-primary text-white shadow-[0_5px_0_#1B44C4]'
+            : here ? `${kuis ? 'bg-quiz shadow-[0_5px_0_#5B1599]' : 'bg-primary shadow-[0_5px_0_#1B44C4]'} text-white outline outline-[5px] outline-primary-soft`
+            : 'bg-[#E4E9F2] text-ink-soft shadow-[0_5px_0_#C9D1DE]'
           return (
-            <li key={l.level} aria-label={`Level ${l.level}, ${st}`} className={`relative flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold md:h-9 md:w-9 ${done ? 'bg-pass text-white' : here ? `node-act ${kuis ? 'bg-quiz' : 'bg-primary'} text-white` : 'border-2 border-[#C9D1DE] bg-[#E4E9F2] text-ink-soft'}`}>
-              {done ? <Icon name="check" size={14} sw={3.2} /> : <span className="hidden md:inline">{l.level}</span>}
+            <li key={l.level} aria-label={`Level ${l.level}, ${st}`} className={`relative flex h-11 w-11 items-center justify-center rounded-full text-[17px] font-extrabold ${look}`}>
+              {done ? <Icon name="check" size={20} sw={3.2} /> : l.level}
             </li>
           )
         })}
       </ol>
+    )
+  }
+  return (
+    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 pb-5 pt-3.5 transition hover:border-[#A9BEFB]" aria-label={`Peta level, ${open} dari 11 terbuka. Buka peta`}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-base font-extrabold">Peta level</span>
+        <span className="text-sm font-bold text-primary">{open} dari 11 terbuka</span>
+      </div>
+      {rail(LEVELS.slice(start - 1, start + 4), 'flex md:hidden')}
+      {rail(LEVELS, 'hidden md:flex')}
     </Link>
   )
 }

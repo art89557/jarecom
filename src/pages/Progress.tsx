@@ -1,11 +1,11 @@
-// Halaman Progres dengan tiga tab: Ringkasan (cincin, peta panas, detail level), Lencana, dan Riwayat XP.
+// Halaman Progres dengan tiga tab: Ringkasan (angka, lencana, terbaru, peta panas, detail level), Lencana, dan Riwayat XP.
 import { useEffect, useRef, useState } from 'react'
 import { useDialog } from '../lib/useDialog'
 import { Link, NavLink } from 'react-router-dom'
 import { LEVELS } from '../content'
-import { badgeState, bestScore, heatState, LEVEL_XP_MAX, levelXp, overallPct, XP_MATERIAL, type HeatState, type Progress, type XpEvent } from '../lib/engine'
+import { badgeState, bestScore, heatState, LEVEL_XP_MAX, levelLabel, levelXp, XP_MATERIAL, type HeatState, type Progress, type XpEvent } from '../lib/engine'
 import { useApp } from '../state'
-import { Netty, Ring } from '../components/ui'
+import { Netty, SEG_WRAP, segItem } from '../components/ui'
 import { Icon, LevelBadge, type IconName } from '../components/icons'
 
 // Nama pendek tiap level (urut level 1 sampai 11) untuk petak peta panas.
@@ -37,29 +37,37 @@ function useCount(target: number) {
   return v
 }
 
-/** Kartu ringkasan: cincin persen total, total XP (bergulir), dan tiga statistik (lulus, emas, lencana). */
-function RingCard({ progress }: { progress: Progress }) {
-  const pct = overallPct(progress) // persen keseluruhan semua level
+/** Tiga kartu angka: total XP (bergulir), level aktif, dan jumlah lencana. */
+function Stats({ progress }: { progress: Progress }) {
   const xp = useCount(progress.xp)
-  const gold = progress.perfect.length
-  const chip = (v: string, l: string, i: IconName, cls: string) => (
-    <div className={`flex-1 rounded-xl px-2 py-2.5 text-center ${cls}`}><div className="flex items-center justify-center gap-1 font-display text-xl font-bold"><Icon name={i} size={18} sw={2.4} />{v}</div><div className="text-sm">{l}</div></div>
+  const card = (v: React.ReactNode, l: string, cls: string, sr?: string) => (
+    <div className="min-w-0 flex-1 rounded-[18px] border-2 border-b-[5px] border-line bg-white px-3 py-3">
+      <div className={`font-display text-[26px] font-bold leading-tight ${cls}`} aria-hidden={sr ? true : undefined}>{v}</div>
+      {sr && <span className="sr-only">{sr}</span>}
+      <div className="text-sm font-semibold text-ink-soft">{l}</div>
+    </div>
   )
   return (
-    <section className="card flex flex-col gap-4 p-[18px]" aria-label="Ringkasan progres">
-      <div className="flex items-center gap-[18px]">
-        <Ring pct={pct} size={120} stroke={13} label={`Total progres ${pct} persen`} />
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-ink-soft">TOTAL XP</div>
-          <div className="flex items-center gap-2 font-display text-4xl font-bold leading-none text-xp"><Icon name="zap" size={30} sw={2.2} fill="#F5B301" className="text-[#F5B301]" /><span aria-label={`${progress.xp} XP`}>{xp}</span></div>
-          <p className="help mt-1.5 leading-snug">Progres seluruh level: materi 50% dan kuis 50% per level.</p>
-        </div>
-      </div>
-      <div className="flex gap-2">
-        {chip(`${progress.passed.length}/11`, 'Lulus', 'trophy', 'bg-primary-soft text-[#1B46D1]')}
-        {chip(String(gold), 'Emas', 'star', 'bg-xp-soft text-[#8A5A00]')}
-        {chip(String(progress.passed.length), 'Lencana', 'award', 'bg-pass-soft text-pass-ink')}
-      </div>
+    <section className="flex gap-2.5" aria-label="Ringkasan progres">
+      {card(xp, 'Total XP', 'text-xp', `${progress.xp}`)}
+      {card(levelLabel(progress), 'Level', 'text-primary')}
+      {card(`${progress.passed.length}/11`, 'Lencana', 'text-pass-ink')}
+    </section>
+  )
+}
+
+/** Kartu lencana: 8 lencana level pertama, tautan ke tab Lencana. */
+function BadgeCard({ progress }: { progress: Progress }) {
+  return (
+    <section className="card flex flex-col gap-3 p-4" aria-labelledby="lencana-judul">
+      <div className="flex items-center justify-between"><h2 id="lencana-judul" className="text-[17px] font-extrabold">Lencana</h2><Link to="/progres/lencana" className="flex min-h-[44px] items-center text-sm font-bold text-primary hover:underline">Lihat semua</Link></div>
+      <ul className="grid grid-cols-4 gap-x-1 gap-y-2">
+        {LEVELS.slice(0, 8).map((l) => {
+          const st = badgeState(l.level, progress)
+          return <li key={l.level} className="flex justify-center" aria-label={`Lencana Level ${l.level}, ${st === 'gold' ? 'emas' : st === 'got' ? 'lulus' : 'belum'}`}><LevelBadge level={l.level} state={st} size={62} /></li>
+        })}
+      </ul>
+      <p className="help">Emas untuk skor 100, biru untuk lulus kuis.</p>
     </section>
   )
 }
@@ -82,11 +90,11 @@ function Heat({ progress, sel, onSel }: { progress: Progress; sel: number | null
             <span className="text-sm leading-tight opacity-90">{foot}</span>
           </>
         )
-        const cls = `flex min-h-[112px] flex-col items-start gap-0.5 rounded-2xl border-2 p-3 text-left transition ${HEAT_CLS[st]}`
+        const cls = `flex min-h-[112px] flex-col items-start gap-0.5 rounded-2xl border-2 border-b-[5px] p-3 text-left transition ${HEAT_CLS[st]}`
         return (
           <li key={l.level}>
             {st === 'locked' ? <div role="img" aria-label={`Level ${l.level}, ${SHORT[l.level - 1]}, terkunci`} className={`${cls} w-full`}>{body}</div>
-              : <button type="button" onClick={() => onSel(l.level)} aria-pressed={sel === l.level} aria-label={`Level ${l.level}, ${SHORT[l.level - 1]}, ${HEAT_NAME[st]}. Lihat detail`} className={`${cls} w-full hover:-translate-y-0.5 hover:shadow-md ${sel === l.level ? 'shadow-[0_0_0_4px_#D5E0FF]' : ''}`}>{body}</button>}
+              : <button type="button" onClick={() => onSel(l.level)} aria-pressed={sel === l.level} aria-label={`Level ${l.level}, ${SHORT[l.level - 1]}, ${HEAT_NAME[st]}. Lihat detail`} className={`${cls} w-full active:translate-y-[3px] active:border-b-2 ${sel === l.level ? 'shadow-[0_0_0_4px_#D5E0FF]' : ''}`}>{body}</button>}
           </li>
         )
       })}
@@ -226,15 +234,15 @@ export default function ProgressPage({ tab }: { tab: 'ringkasan' | 'lencana' | '
   const curState = badgeState(cur.level, progress)
   // Level yang detailnya tampil secara bawaan: lulus terakhir, atau materi selesai terakhir, atau level 1.
   const defSel = sel ?? (progress.passed.length ? Math.max(...progress.passed) : progress.completed.length ? Math.max(...progress.completed) : 1)
-  const tabs: [string, string][] = [['/progres', 'Ringkasan'], ['/progres/lencana', 'Lencana'], ['/progres/riwayat', 'Riwayat XP']]
+  const tabs: [string, string][] = [['/progres', 'Ringkasan'], ['/progres/lencana', 'Lencana'], ['/progres/riwayat', 'Riwayat']]
   // Pindah tab mengosongkan pilihan level.
   useEffect(() => { setSel(null) }, [tab])
   return (
     <div>
       <h1 className="sr-only">Progres</h1>
-      <nav className="flex gap-1 rounded-2xl bg-[#E4E9F2] p-1 md:max-w-[440px]" aria-label="Tampilan progres">
+      <nav className={`${SEG_WRAP} md:max-w-[440px]`} aria-label="Tampilan progres">
         {tabs.map(([to, t]) => (
-          <NavLink key={to} to={to} end replace className={({ isActive }) => `flex min-h-[44px] flex-1 items-center justify-center rounded-xl text-[15px] font-semibold transition ${isActive ? 'bg-white text-ink shadow-sm' : 'text-ink-soft hover:bg-[#D9E0EC]'}`}>{t}</NavLink>
+          <NavLink key={to} to={to} end replace className={({ isActive }) => segItem(isActive)}>{t}</NavLink>
         ))}
       </nav>
 
@@ -276,7 +284,13 @@ export default function ProgressPage({ tab }: { tab: 'ringkasan' | 'lencana' | '
       {tab === 'ringkasan' && (
         <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-1 flex-col gap-4">
-            <RingCard progress={progress} />
+            <Stats progress={progress} />
+            <BadgeCard progress={progress} />
+            {/* Riwayat terbaru di HP; di laptop tampil di panel samping. */}
+            <section className="overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white pt-1.5 lg:hidden" aria-labelledby="baru-judul">
+              <div className="flex items-center justify-between px-4 pt-2"><h2 id="baru-judul" className="text-[17px] font-extrabold">Terbaru</h2><Link to="/progres/riwayat" className="flex min-h-[44px] items-center text-sm font-bold text-primary hover:underline">Lihat semua</Link></div>
+              {progress.events.length === 0 ? <p className="help px-4 pb-4">Belum ada riwayat. XP muncul setelah materi selesai atau kuis lulus.</p> : progress.events.slice(0, 3).map((e, i) => <EventRow key={i} e={e} progress={progress} />)}
+            </section>
             <h2 className="mt-1 text-xl font-bold">Peta panas level</h2>
             <Heat progress={progress} sel={sel} onSel={setSel} />
             <Legend />
