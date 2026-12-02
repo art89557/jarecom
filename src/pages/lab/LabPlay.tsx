@@ -70,7 +70,8 @@ function Mission() {
     else setMood(tip ? ['halo', tip] : ['menunjuk', 'Ikuti langkah biru di bawah ya.'])
   }, [m?.n, draft])
   // Tur Lab: muncul sekali di perangkat ini saat pertama membuka misi, bisa diulang dari tombol Tur.
-  const [labTour, setLabTour] = useState(() => !!user && !labTourSeen(user.id))
+  // Tur Lab: otomatis saat pertama membuka misi, atau diminta dari Bantuan lewat state rute { tur: true }.
+  const [labTour, setLabTour] = useState(() => (history.state?.usr as { tur?: boolean } | null)?.tur === true || (!!user && !labTourSeen(user.id)))
   const endLabTour = useCallback(() => { if (user) markLabTourSeen(user.id); setLabTour(false) }, [user])
   const say = (text: string, warn = false) => { setToast({ text, warn }); if (warn) setMood(['khawatir', /salah untuk/.test(text) ? 'Kabelnya salah jenis. Lihat lampu merahnya.' : 'Ups, cek lagi ya.']) }
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 4000); return () => clearTimeout(t) }, [toast])

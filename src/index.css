@@ -31,6 +31,7 @@
 .pop { animation: pop .35s ease-out both }
 .rise { animation: rise .3s ease-out both }
 .bob { animation: bob 2.4s ease-in-out infinite }
+.hop { display: inline-block; animation: nt-jump .6s ease-out 1 both }
 
 
 /* Netty hidup: gerak diam per pose, lompat saat bereaksi, kedip, lambaian, dan efek kecil (?, z, nada). */
@@ -194,3 +195,23 @@
 .dark { --ring-track: #2A3850 }
 .dark .text-\[\#8E1B21\] { color: #FCA5A5 }
 .dark .border-\[\#C0262D\] { border-color: #F87171 }
+
+/* Splash pembuka (src/components/LaunchSplash.tsx). Gaya diam = keadaan akhir, jadi saat animasi dimatikan logo tetap tampil utuh. */
+.ls-logo { animation: ls-pop .45s cubic-bezier(.2,.9,.3,1.2) both }
+.ls-draw { stroke-dasharray: 1; animation: ls-draw .55s ease-out .12s both }
+.ls-d2 { animation-delay: .3s }
+.ls-spin { transform-box: fill-box; transform-origin: center; animation: ls-spin .7s ease-in-out .25s both }
+.ls-book { transform-box: fill-box; transform-origin: center bottom; animation: ls-book .4s ease-out both }
+.ls-word { animation: ls-word .35s ease-out .62s both }
+.ls-wait { animation: ls-wait 1s ease-in-out infinite }
+.launch-splash { transition: opacity .26s ease-in }
+.launch-splash.ls-out { opacity: 0 }
+@keyframes ls-pop { from { transform: scale(.7); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes ls-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes ls-spin { 0% { transform: scaleX(1) } 25% { transform: scaleX(.15) } 50% { transform: scaleX(1.9) } 75% { transform: scaleX(.15) } 100% { transform: scaleX(1) } }
+@keyframes ls-book { from { transform: translateY(10px) scaleY(.6); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes ls-word { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes ls-wait { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
+
+/* Splash statis sebelum JavaScript termuat (index.html), hanya saat dibuka dari alamat awal. */
+html.pre-splash, html.pre-splash body { background: #2457F5 }

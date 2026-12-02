@@ -7,7 +7,7 @@ import { AppError, type CheckResult, type QuizQuestion, type QuizResult, type Re
 
 /** Bentuk data yang disimpan di localStorage di bawah satu kunci. */
 interface Db {
-  users: Record<string, { id: string; name: string; password: string }>
+  users: Record<string, { id: string; name: string; password: string; baru?: boolean }>
   session: string | null // email pengguna yang sedang masuk, atau null
   progress: Record<string, Progress>
   konten?: number // versi susunan konten; progres dari versi lain dimulai ulang
@@ -48,19 +48,20 @@ export const localRepo: Repo = {
     const db = load()
     if (!db.session) return null
     const u = db.users[db.session]
-    return u ? { id: u.id, name: u.name, email: db.session } : null
+    return u ? { id: u.id, name: u.name, email: db.session, baru: u.baru } : null
   },
   async signUp(name, email, password) {
     const db = load()
     const e = norm(email)
-    if (db.users[e]) throw new AppError('Email ini sudah terdaftar')
+    if (db.users[e]) throw new AppError('Email ini sudah punya akun.', 'terdaftar')
     const id = crypto.randomUUID()
-    db.users[e] = { id, name: name.trim(), password }
+    db.users[e] = { id, name: name.trim(), password, baru: true }
     db.progress[id] = emptyProgress()
     db.session = e
     save(db)
-    return { id, name: name.trim(), email: e }
+    return { id, name: name.trim(), email: e, baru: true }
   },
+  async resendSignup() { /* mode lokal: tanpa konfirmasi email */ },
   async signIn(email, password) {
     const db = load()
     const e = norm(email)
@@ -68,7 +69,7 @@ export const localRepo: Repo = {
     if (!u || u.password !== password) throw new AppError('Email atau kata sandi salah')
     db.session = e
     save(db)
-    return { id: u.id, name: u.name, email: e }
+    return { id: u.id, name: u.name, email: e, baru: u.baru }
   },
   async signOut() {
     const db = load()
@@ -92,7 +93,7 @@ export const localRepo: Repo = {
     if (!db.session || !u) throw new AppError('Belum masuk')
     u.name = name.trim()
     save(db)
-    return { id: u.id, name: u.name, email: db.session }
+    return { id: u.id, name: u.name, email: db.session, baru: u.baru }
   },
   async updatePassword(next, current) {
     const db = load()

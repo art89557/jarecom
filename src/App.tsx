@@ -1,8 +1,9 @@
 // Daftar rute aplikasi. Halaman publik (login, daftar) di atas; halaman yang butuh login di dalam <Protected />.
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import Shell from './components/Shell'
+import LaunchSplash from './components/LaunchSplash'
 import { Netty } from './components/ui'
-import { Forgot, Login, NewPassword, Register, Splash } from './pages/Auth'
+import { CekEmail, Forgot, Login, NewPassword, Register, Splash } from './pages/Auth'
 import Home from './pages/Home'
 import MapPage from './pages/MapPage'
 import Material, { Done } from './pages/Material'
@@ -49,12 +50,14 @@ function NotFound() {
 export default function App() {
   return (
     <>
+      <LaunchSplash />
       <Offline />
       <Suspense fallback={<p role="status" className="help p-10 text-center">Memuat…</p>}>
       <Routes>
         <Route path="/" element={<Splash />} />
         <Route path="/masuk" element={<Login />} />
         <Route path="/daftar" element={<Register />} />
+        <Route path="/cek-email" element={<CekEmail />} />
         <Route path="/lupa" element={<Forgot />} />
         <Route path="/sandi-baru" element={<NewPassword />} />
         <Route element={<Protected />}>

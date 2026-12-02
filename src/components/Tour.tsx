@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { repo } from '../lib'
 import { useApp } from '../state'
-import { findTarget, markTourSeen, TOUR_STEPS, type TourStep } from '../lib/tour'
+import { findTarget, TOUR_STEPS, type TourStep } from '../lib/tour'
+import { markTour2Seen } from '../lib/onboarding'
 import { useDialog } from '../lib/useDialog'
 import { Icon } from './icons'
 import { hasVoiceFile, probeVoiceFiles, speak, stopVoice, voiceOn, voiceSupported } from '../lib/voice'
@@ -28,20 +29,39 @@ export default function Tour({ steps: custom, onClose }: { steps?: TourStep[]; o
   const close = useCallback(() => {
     stopVoice()
     if (onClose) { onClose(); return }
-    if (user) markTourSeen(user.id)
+    if (user) markTour2Seen(user.id)
     setTour(false)
     // Simpan juga di akun supaya tidak muncul lagi di perangkat lain; gagal simpan tidak mengganggu.
     if (user && !user.tourSeen) void repo.markTourSeen().then(refresh).catch(() => { /* abaikan */ })
   }, [user, setTour, refresh, onClose])
 
+  // Elemen yang fokus sebelum tur dibuka; fokus dikembalikan ke sana saat tur ditutup (pengguna keyboard tidak tersesat).
+  const asal = useRef<HTMLElement | null>(document.activeElement instanceof HTMLElement ? document.activeElement : null)
+  useEffect(() => () => {
+    const el = asal.current
+    if (el && el.isConnected && el !== document.body) window.setTimeout(() => el.focus({ preventScroll: true }), 0)
+  }, [])
+
   // Kartu tur berperilaku sebagai dialog: Esc menutup dan Tab berputar di dalamnya.
   useDialog(card, close, false)
 
   // Langkah yang sasarannya tidak ada di layar dilewati tanpa galat.
+  // Halaman tujuan bisa belum selesai tampil saat tur dibuka (mis. "Ulangi tur" dari Bantuan pindah ke Beranda),
+  // jadi sasaran diperiksa ulang beberapa kali sampai semuanya ada atau waktunya habis (sekitar 1 detik).
   useEffect(() => {
-    const ok = all.filter((s) => findTarget(s.target))
-    if (ok.length === 0) close()
-    else setSteps(ok)
+    let n = 0, t = 0
+    const check = () => {
+      const ok = all.filter((s) => findTarget(s.target))
+      if (ok.length === all.length || n >= 8) {
+        if (ok.length === 0) close()
+        else setSteps((prev) => (prev.length === ok.length ? prev : ok))
+        return
+      }
+      if (ok.length > 0) setSteps((prev) => (prev.length === 0 ? ok : prev))
+      n++; t = window.setTimeout(check, 120)
+    }
+    check()
+    return () => window.clearTimeout(t)
   }, [close, all])
 
   // Cek sekali file rekaman suara; saat tur ditutup suara dihentikan.

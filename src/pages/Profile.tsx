@@ -1,5 +1,6 @@
 // Profil dan pengaturan: identitas, etalase lencana, kartu pencapaian, pengaturan (suara, gerak, pasang aplikasi), dan akun.
 import { useEffect, useState, type ReactNode } from 'react'
+import { installEvent, onInstall, promptInstall, type InstallEvent } from '../lib/onboarding'
 import { Link, useNavigate } from 'react-router-dom'
 import { repo } from '../lib'
 import { setSound, soundOn } from '../lib/sound'
@@ -70,12 +71,9 @@ export default function Profile() {
   const [dlg, setDlg] = useState<'nama' | 'sandi' | null>(null) // dialog yang terbuka
   const [note, setNote] = useState('') // pesan setelah ubah nama/kata sandi
   // Peristiwa pemasangan PWA yang ditahan browser; dipakai tombol "Pasang aplikasi".
-  const [bip, setBip] = useState<{ prompt: () => Promise<void> } | null>(null)
-  useEffect(() => {
-    const h = (e: Event) => { e.preventDefault(); setBip(e as unknown as { prompt: () => Promise<void> }) }
-    window.addEventListener('beforeinstallprompt', h)
-    return () => window.removeEventListener('beforeinstallprompt', h)
-  }, [])
+  // Ditahan sejak aplikasi dimuat (lib/onboarding.ts), karena browser hanya mengirimnya sekali.
+  const [bip, setBip] = useState<InstallEvent | null>(installEvent())
+  useEffect(() => onInstall(setBip), [])
   const name = user?.name ?? ''
   // Etalase lencana: tampilkan hingga 3 slot, emas lebih dulu lalu biru, sisanya diisi "Berikutnya".
   const earned = LEVELS.map((l) => l.level).filter((n) => badgeState(n, progress) !== 'off')
@@ -160,7 +158,7 @@ export default function Profile() {
           </Group>
           {bip && (
             <Group title="Aplikasi">
-              <button type="button" onClick={() => void bip.prompt()} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-bg">
+              <button type="button" onClick={() => void promptInstall()} className="flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-bg">
                 {chipIc('phone')}<span className="flex flex-1 flex-col gap-0.5"><span className="text-base font-semibold">Pasang ke layar utama</span><span className="help leading-snug">Buka Jar’ecom seperti aplikasi biasa</span></span><Icon name="arrow" size={20} sw={2.2} className="text-ink-soft" />
               </button>
             </Group>

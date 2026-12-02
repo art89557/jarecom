@@ -30,8 +30,13 @@ const toUser = (u: { id: string; email?: string; user_metadata?: Record<string, 
   id: u.id,
   email: u.email ?? '',
   name: String(u.user_metadata?.name ?? u.email ?? ''),
-  tourSeen: u.user_metadata?.tour_done === true
+  tourSeen: u.user_metadata?.tour2_done === true,
+  baru: u.user_metadata?.onb === 2
 })
+/** Alamat tujuan tautan konfirmasi: langsung membuka Level 1. Harus terdaftar di Redirect URLs pengaturan Auth Supabase. */
+const confirmUrl = () => window.location.origin + '/materi/1'
+/** Galat jaringan (fetch gagal) atau pesan dari server? */
+const isNet = (m: string) => /fetch|network|failed to|load failed/i.test(m)
 
 // Semua penghitungan XP, skor, dan unlock dilakukan oleh fungsi Postgres (lihat supabase/schema.sql).
 // Berkas ini hanya memanggil fungsi tersebut lewat rpc() dan menerjemahkan hasilnya ke tipe aplikasi.
@@ -45,15 +50,31 @@ export const supabaseRepo: Repo = {
     return data.user ? toUser(data.user) : null
   },
   async signUp(name, email, password) {
-    const { data, error } = await client().auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() } } })
-    if (error) fail(error)
+    // onb: 2 menandai akun onboarding versi 2 (metadata akun, bukan skema).
+    const { data, error } = await client().auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim(), onb: 2 }, emailRedirectTo: confirmUrl() } })
+    if (error) {
+      if (/already|registered|exists/i.test(error.message)) throw new AppError('Email ini sudah punya akun.', 'terdaftar')
+      if (isNet(error.message)) throw new AppError('Tidak bisa terhubung. Periksa internet lalu coba lagi.', 'koneksi')
+      if (/password/i.test(error.message)) throw new AppError(passwordError(error.message))
+      fail(error)
+    }
     if (!data.user) throw new AppError('Pendaftaran gagal')
-    if (!data.session) throw new AppError('Cek email kamu untuk konfirmasi, lalu masuk')
+    // Konfirmasi email aktif: email yang sudah terdaftar dikembalikan tanpa identitas (Supabase tidak membocorkannya lewat galat).
+    if (data.user.identities && data.user.identities.length === 0) throw new AppError('Email ini sudah punya akun.', 'terdaftar')
+    if (!data.session) return null
     return toUser(data.user)
+  },
+  async resendSignup(email) {
+    const { error } = await client().auth.resend({ type: 'signup', email: email.trim(), options: { emailRedirectTo: confirmUrl() } })
+    if (error) throw new AppError('Gagal mengirim. Tunggu sebentar lalu coba lagi.')
   },
   async signIn(email, password) {
     const { data, error } = await client().auth.signInWithPassword({ email: email.trim(), password })
-    if (error) throw new AppError('Email atau kata sandi salah')
+    if (error) {
+      if (/not confirmed/i.test(error.message)) throw new AppError('Email ini belum dikonfirmasi. Buka tautan di email kamu, atau kirim ulang.', 'belum-konfirmasi')
+      if (isNet(error.message)) throw new AppError('Tidak bisa terhubung. Periksa internet lalu coba lagi.', 'koneksi')
+      throw new AppError('Email atau kata sandi salah')
+    }
     return toUser(data.user)
   },
   async signOut() {
@@ -67,7 +88,7 @@ export const supabaseRepo: Repo = {
   },
   // Penanda tur disimpan di metadata akun (hanya preferensi tampilan, bukan data aturan sistem).
   async markTourSeen() {
-    const { error } = await client().auth.updateUser({ data: { tour_done: true } })
+    const { error } = await client().auth.updateUser({ data: { tour2_done: true } })
     if (error) fail(error)
   },
   async resetPassword(email) {

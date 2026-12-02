@@ -9,7 +9,6 @@ const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 await p.goto('http://localhost:4173/');
 await p.screenshot({path:'/tmp/s_splash.png'});
-await p.click('text=Lewati');
 await p.click('a:has-text("Daftar")');
 // validasi
 await p.click('button:has-text("Daftar")');

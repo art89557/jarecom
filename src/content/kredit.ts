@@ -65,10 +65,11 @@ export const SUMBER: Sumber[] = [
 ]
 
 /** Versi aplikasi. Samakan dengan "version" di package.json bila diubah. */
-export const VERSI = '2.0.0'
+export const VERSI = '2.1.0'
 
 /** Riwayat perubahan, terbaru di atas. */
 export const CHANGELOG: { tanggal: string; isi: string }[] = [
+  { tanggal: '2 Des 2026', isi: 'Versi 2.1.0. Aplikasi kini dibuka dengan animasi logo singkat. Awal pemakaian dibuat lebih singkat: dua slide perkenalan lalu satu soal contoh untuk dicoba sebelum mendaftar, formulir Daftar punya tombol tampilkan kata sandi dan pesan galat yang lebih jelas, dan setelah mendaftar ada halaman Cek email dengan tombol kirim ulang. Tautan di email langsung membuka Level 1. Tur aplikasi dipendekkan menjadi 4 langkah dan baru muncul setelah sub-topik pertama selesai. Bantuan ditambah bagian Menu akun, Tampilan, dan Pasang aplikasi.' },
   { tanggal: '2 Des 2026', isi: 'Versi 2.0.0. Materi disusun ulang menjadi 11 level baru mengikuti RPS terbaru: Ethernet dan switch, IPv6 dan ARP, serta TCP, UDP, DNS, DHCP, dan HTTP kini punya level sendiri. Setiap level dibuka dengan video ringkasan (bab, subtitle, transkrip, dan pertanyaan Coba pikir) yang perlu ditonton atau dibaca transkripnya sebelum sub-topik 1, setiap sub-topik punya gambar penjelas dengan teks yang lebih ringkas, dan semua kuis diganti. Karena susunan level berubah, progres belajar dimulai ulang dari Level 1.' },
   { tanggal: '28 Nov 2026', isi: 'Materi Level 9 (VPN) dan Level 10 (Manajemen Jaringan) disesuaikan dengan slide kuliah, termasuk soal kuisnya. Misi Lab yang selesai kini tersimpan di akun sehingga ikut pindah perangkat. Di ponsel, misi Lab memberi ruang lebih luas untuk area kerja. Aplikasi kini memberi tahu saat versi baru tersedia.' },
   { tanggal: '28 Nov 2026', isi: 'Semua 11 level kini punya Penjelasan lengkap; Level 8 sampai 11 (Routing, VPN, Manajemen Jaringan, Keamanan) ditambah contoh soal RIP dan RSA. Bar atas kini selalu menampilkan judul bagian (misalnya Lab: Rakit, Lab: Simulasi, Progres: Ringkasan).' },
