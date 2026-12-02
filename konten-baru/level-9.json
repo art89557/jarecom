@@ -1,0 +1,419 @@
+{
+  "level": 9,
+  "judul": "Transport dan Layanan: TCP, UDP, DNS, DHCP, HTTP",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 11–12: Transport dan Application Layer) dan RPS Jaringan Komputer UNESA 2026 (minggu 7). Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Fungsi lapisan Transport",
+      "uraian": "Lapisan Transport mengantar data ke aplikasi yang tepat memakai nomor port; pasangan IP dan port disebut socket.",
+      "poin": [
+        "IP mengantar ke perangkat, port mengantar ke aplikasi di perangkat itu",
+        "Port 0–65535; port terkenal 0–1023 dipakai layanan standar",
+        "Socket = IP + port, misalnya 203.0.113.5:443"
+      ],
+      "cek": {
+        "pertanyaan": "Yang membuat data sampai ke aplikasi yang tepat di sebuah perangkat adalah…",
+        "opsi": [
+          "MAC address",
+          "Subnet mask",
+          "Nomor port"
+        ],
+        "benar": 2,
+        "penjelasan": "IP address mengantar data ke perangkat, lalu nomor port menentukan aplikasi mana yang menerimanya, misalnya browser atau aplikasi chat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Satu laptop bisa menjalankan browser, aplikasi chat, dan musik streaming sekaligus. Semua data masuk lewat IP yang sama, jadi perlu penanda tambahan agar tiap data sampai ke aplikasi yang benar. Penanda itu adalah nomor port di header lapisan Transport.",
+          "Server memakai port tetap yang sudah dikenal, misalnya 443 untuk HTTPS. Klien memakai port sementara acak bernomor besar. Kombinasi IP dan port disebut socket, dan satu koneksi ditandai pasangan socket klien dan socket server.",
+          "Selain memilih aplikasi, lapisan Transport bisa memecah data menjadi segment, memberi nomor urut, mengatur kecepatan kirim, dan meminta kirim ulang. Seberapa banyak fitur itu dipakai bergantung pada protokolnya: TCP atau UDP."
+        ],
+        "analogi": "IP address seperti alamat gedung apartemen, nomor port seperti nomor unitnya. Kurir butuh keduanya agar paket sampai ke orang yang tepat.",
+        "contoh": "Saat membuka https://iti.ac.id, laptopmu membuka koneksi dari socket 192.168.1.10:51234 (port acak) ke socket server iti.ac.id:443.",
+        "istilah": [
+          {
+            "istilah": "Port",
+            "arti": "nomor 0–65535 penanda aplikasi di lapisan Transport"
+          },
+          {
+            "istilah": "Socket",
+            "arti": "pasangan IP address dan nomor port"
+          },
+          {
+            "istilah": "Well-known port",
+            "arti": "port 0–1023 untuk layanan standar"
+          }
+        ]
+      },
+      "gambar": "port"
+    },
+    {
+      "id": 2,
+      "judul": "TCP",
+      "uraian": "TCP adalah protokol yang andal dan berorientasi koneksi: membuka koneksi dengan three-way handshake, menjaga urutan data, dan mengirim ulang yang hilang.",
+      "poin": [
+        "Three-way handshake: SYN, SYN-ACK, ACK",
+        "Nomor urut (sequence) menjaga data tersusun sesuai urutan",
+        "ACK memastikan data diterima; yang hilang dikirim ulang"
+      ],
+      "cek": {
+        "pertanyaan": "Urutan three-way handshake TCP adalah…",
+        "opsi": [
+          "SYN, SYN-ACK, ACK",
+          "ACK, SYN, SYN-ACK",
+          "SYN, ACK, FIN"
+        ],
+        "benar": 0,
+        "penjelasan": "Klien mengirim SYN, server membalas SYN-ACK, lalu klien mengirim ACK. Setelah itu koneksi terbuka dan data bisa dikirim."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Sebelum mengirim data, TCP membuka koneksi. Klien mengirim SYN (ingin tersambung, nomor awal saya sekian), server menjawab SYN-ACK (setuju, nomor awal saya sekian), lalu klien mengirim ACK (oke). Proses tiga langkah ini disebut three-way handshake.",
+          "Setiap segment diberi nomor urut. Penerima mengirim ACK untuk data yang sudah diterima. Jika ACK tidak datang dalam waktu tertentu, pengirim menganggap data hilang dan mengirimnya ulang. Penerima juga menyusun ulang segment yang datang tidak berurutan.",
+          "TCP juga mengatur kecepatan kirim agar tidak membanjiri penerima atau jaringan. Semua jaminan ini membuat TCP cocok untuk data yang harus utuh: halaman web, email, unduhan file, dan login."
+        ],
+        "analogi": "TCP seperti mengirim barang lewat ekspedisi dengan resi dan tanda terima: ada konfirmasi di awal, setiap paket dicatat, dan paket yang hilang dikirim ulang.",
+        "contoh": "Saat mengunduh file PDF, satu bagian yang hilang akan merusak file. TCP memastikan semua bagian sampai lengkap dan berurutan sebelum file dibuka.",
+        "istilah": [
+          {
+            "istilah": "Three-way handshake",
+            "arti": "pembukaan koneksi TCP: SYN, SYN-ACK, ACK"
+          },
+          {
+            "istilah": "ACK",
+            "arti": "acknowledgment, tanda bahwa data sudah diterima"
+          },
+          {
+            "istilah": "Sequence number",
+            "arti": "nomor urut data pada TCP"
+          }
+        ]
+      },
+      "gambar": "handshake"
+    },
+    {
+      "id": 3,
+      "judul": "UDP",
+      "uraian": "UDP mengirim data tanpa membuka koneksi dan tanpa jaminan sampai, sehingga cepat dan ringan; dipakai video call, game daring, dan DNS.",
+      "poin": [
+        "Tanpa handshake, tanpa ACK, tanpa kirim ulang",
+        "Header kecil (8 byte), jeda paling rendah",
+        "Cocok untuk data yang lebih baik telat dibuang daripada ditunggu"
+      ],
+      "cek": {
+        "pertanyaan": "Layanan yang paling cocok memakai UDP adalah…",
+        "opsi": [
+          "Unduh file PDF",
+          "Kirim email",
+          "Panggilan video"
+        ],
+        "benar": 2,
+        "penjelasan": "Pada panggilan video, potongan suara yang telat tidak berguna lagi, jadi lebih baik dilewati daripada dikirim ulang. Unduhan dan email harus utuh, jadi memakai TCP."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "UDP (User Datagram Protocol) langsung mengirim datagram tanpa memeriksa apakah penerima siap. Tidak ada handshake, tidak ada nomor urut untuk menyusun ulang, dan tidak ada kirim ulang.",
+          "Karena tidak menunggu konfirmasi, jedanya sangat kecil. Itu penting untuk aplikasi waktu nyata: dalam panggilan video atau game daring, data yang terlambat setengah detik sudah tidak berguna, jadi lebih baik dilewati.",
+          "UDP juga cocok untuk pertukaran singkat satu tanya satu jawab, seperti DNS. Jika jawaban tidak datang, aplikasi cukup bertanya lagi. Jika aplikasi butuh keandalan di atas UDP, aplikasi itu sendiri yang mengaturnya."
+        ],
+        "analogi": "UDP seperti siaran radio: penyiar terus berbicara tanpa menunggu pendengar membalas. Jika satu kata terlewat, siaran tetap jalan.",
+        "contoh": "Saat sinyal buruk di panggilan video WhatsApp, gambar sempat patah-patah lalu lanjut lagi, bukan berhenti menunggu. Itu ciri pengiriman ala UDP.",
+        "istilah": [
+          {
+            "istilah": "Datagram",
+            "arti": "satuan data pada UDP"
+          },
+          {
+            "istilah": "Connectionless",
+            "arti": "mengirim tanpa membuka koneksi lebih dulu"
+          }
+        ]
+      },
+      "gambar": "tcpudp"
+    },
+    {
+      "id": 4,
+      "judul": "Port umum",
+      "uraian": "Beberapa layanan memakai nomor port standar yang perlu dihafal, misalnya 22 SSH, 53 DNS, 67/68 DHCP, 80 HTTP, dan 443 HTTPS.",
+      "poin": [
+        "22 SSH (akses jarak jauh aman), 53 DNS",
+        "67 dan 68 DHCP (server dan klien)",
+        "80 HTTP dan 443 HTTPS"
+      ],
+      "cek": {
+        "pertanyaan": "HTTPS memakai port berapa secara bawaan?",
+        "opsi": [
+          "80",
+          "443",
+          "53"
+        ],
+        "benar": 1,
+        "penjelasan": "HTTPS memakai port 443. Port 80 untuk HTTP tanpa enkripsi, dan 53 untuk DNS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Nomor port standar ditetapkan agar klien tahu ke mana harus menyambung tanpa bertanya dulu. Browser yang membuka https:// otomatis menuju port 443, dan yang membuka http:// menuju port 80.",
+          "Port juga dipakai untuk mengatur keamanan. Firewall bisa mengizinkan port 443 untuk web tetapi menutup port 23 (Telnet) yang tidak aman. Mengenali nomor port membantu membaca aturan firewall dan log jaringan.",
+          "Port bawaan bisa diubah, misalnya server web uji coba di port 8080. Dalam alamat, port ditulis setelah titik dua: http://localhost:8080."
+        ],
+        "analogi": "Port standar seperti nomor loket yang sudah dikenal di kantor pelayanan: loket 1 untuk pendaftaran, loket 2 untuk pembayaran. Semua orang tahu harus ke loket mana.",
+        "contoh": "Perintah netstat -an di Command Prompt menampilkan koneksi laptopmu. Alamat yang berakhiran :443 adalah koneksi HTTPS ke situs yang sedang dibuka.",
+        "istilah": [
+          {
+            "istilah": "SSH",
+            "arti": "Secure Shell, akses jarak jauh terenkripsi, port 22"
+          },
+          {
+            "istilah": "Telnet",
+            "arti": "akses jarak jauh tanpa enkripsi, port 23, sebaiknya tidak dipakai"
+          }
+        ]
+      },
+      "gambar": "portumum"
+    },
+    {
+      "id": 5,
+      "judul": "DNS",
+      "uraian": "DNS menerjemahkan nama domain seperti iti.ac.id menjadi alamat IP, dan menyimpan hasilnya di cache agar pencarian berikutnya lebih cepat.",
+      "poin": [
+        "Pengguna mengingat nama, komputer butuh IP",
+        "Resolver bertanya ke root, TLD (.id), lalu server otoritatif domain",
+        "Jawaban disimpan sementara di cache (TTL)"
+      ],
+      "cek": {
+        "pertanyaan": "Fungsi utama DNS adalah…",
+        "opsi": [
+          "Memberi IP otomatis ke perangkat",
+          "Menerjemahkan nama domain menjadi IP address",
+          "Mengenkripsi halaman web"
+        ],
+        "benar": 1,
+        "penjelasan": "DNS mengubah nama domain menjadi IP. Memberi IP otomatis adalah tugas DHCP, dan enkripsi halaman web dilakukan HTTPS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat kamu mengetik iti.ac.id, laptop bertanya ke DNS resolver (biasanya milik penyedia internet atau server publik). Jika resolver belum tahu jawabannya, ia bertanya berjenjang: ke root server, lalu ke server TLD .id, lalu ke server otoritatif yang memegang data domain iti.ac.id.",
+          "Jawaban berupa record, misalnya record A berisi IPv4 dan record AAAA berisi IPv6. Resolver dan laptop menyimpan jawaban di cache selama waktu yang ditentukan (TTL), sehingga kunjungan berikutnya tidak perlu bertanya dari awal.",
+          "DNS biasanya memakai UDP port 53 karena pertanyaannya singkat. Jika DNS bermasalah, internet terasa mati walaupun koneksinya hidup, karena nama situs tidak bisa diterjemahkan."
+        ],
+        "analogi": "DNS seperti kontak di HP: kamu cukup menekan nama \"Ibu\", HP yang mencari nomornya. Tanpa kontak, kamu harus menghafal nomor setiap orang.",
+        "contoh": "Ketik nslookup iti.ac.id di Command Prompt. Hasilnya menampilkan server DNS yang menjawab dan alamat IP domain itu.",
+        "istilah": [
+          {
+            "istilah": "Resolver",
+            "arti": "server DNS yang mencarikan jawaban untuk klien"
+          },
+          {
+            "istilah": "Record A dan AAAA",
+            "arti": "data DNS berisi IPv4 dan IPv6 sebuah nama"
+          },
+          {
+            "istilah": "TTL",
+            "arti": "Time To Live, lama jawaban boleh disimpan di cache"
+          }
+        ]
+      },
+      "gambar": "dns"
+    },
+    {
+      "id": 6,
+      "judul": "DHCP",
+      "uraian": "DHCP membagikan IP address, subnet mask, gateway, dan DNS secara otomatis lewat empat langkah: Discover, Offer, Request, Acknowledge.",
+      "poin": [
+        "Discover dikirim broadcast karena klien belum punya IP",
+        "Offer dan Acknowledge berisi IP, mask, gateway, DNS, dan masa pinjam",
+        "Memakai UDP: port 67 di server, port 68 di klien"
+      ],
+      "cek": {
+        "pertanyaan": "Urutan proses DHCP adalah…",
+        "opsi": [
+          "Request, Discover, Offer, Acknowledge",
+          "Offer, Discover, Acknowledge, Request",
+          "Discover, Offer, Request, Acknowledge"
+        ],
+        "benar": 2,
+        "penjelasan": "DORA: klien mencari server (Discover), server menawarkan (Offer), klien meminta tawaran itu (Request), server mengonfirmasi (Acknowledge)."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Perangkat yang baru tersambung belum punya IP, jadi ia mengirim DHCP Discover secara broadcast ke seluruh jaringan lokal. Server DHCP menjawab dengan Offer berisi IP yang ditawarkan beserta mask, gateway, dan DNS.",
+          "Klien mengirim Request untuk menerima tawaran itu (juga broadcast, agar server lain yang ikut menawar tahu tawarannya tidak diambil). Server mengirim Acknowledge, dan sejak itu klien memakai alamat tersebut selama masa pinjam (lease).",
+          "Sebelum lease habis, klien meminta perpanjangan. Karena Discover memakai broadcast dan broadcast berhenti di router, jaringan dengan server DHCP di subnet lain memerlukan fitur DHCP relay di router."
+        ],
+        "analogi": "DHCP seperti meja tamu acara: tamu datang dan bertanya \"saya duduk di mana?\", panitia menawarkan kursi, tamu menyetujui, panitia mencatat. Setelah acara selesai, kursi bisa dipakai tamu lain.",
+        "contoh": "Perintah ipconfig /release lalu ipconfig /renew di Windows membuat laptop melepas IP lamanya dan menjalankan DORA lagi untuk meminta IP baru.",
+        "istilah": [
+          {
+            "istilah": "DORA",
+            "arti": "Discover, Offer, Request, Acknowledge"
+          },
+          {
+            "istilah": "Lease",
+            "arti": "masa pinjam IP dari server DHCP"
+          },
+          {
+            "istilah": "DHCP relay",
+            "arti": "fitur router yang meneruskan permintaan DHCP ke server di subnet lain"
+          }
+        ]
+      },
+      "gambar": "dhcp"
+    },
+    {
+      "id": 7,
+      "judul": "HTTP dan HTTPS",
+      "uraian": "HTTP adalah protokol permintaan dan respons untuk web; HTTPS adalah HTTP yang dienkripsi dengan TLS sehingga isinya tidak bisa dibaca penyadap.",
+      "poin": [
+        "Browser mengirim request (misalnya GET), server membalas response dengan kode status",
+        "Kode status: 200 berhasil, 404 tidak ditemukan, 500 galat server",
+        "HTTPS (port 443) mengenkripsi isi dan memastikan server asli lewat sertifikat"
+      ],
+      "cek": {
+        "pertanyaan": "Kode status HTTP yang berarti halaman tidak ditemukan adalah…",
+        "opsi": [
+          "404",
+          "200",
+          "500"
+        ],
+        "benar": 0,
+        "penjelasan": "404 berarti halaman tidak ditemukan. 200 berarti berhasil, dan 500 berarti terjadi galat di server."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Saat membuka sebuah halaman, browser mengirim HTTP request berisi metode (GET untuk mengambil, POST untuk mengirim data formulir), alamat halaman, dan header. Server membalas HTTP response berisi kode status dan isi halaman.",
+          "HTTP biasa dikirim sebagai teks polos. Siapa pun yang bisa menyadap jaringan, misalnya di Wi-Fi publik, bisa membaca kata sandi yang dikirim. HTTPS membungkus HTTP dengan enkripsi TLS sehingga isinya hanya bisa dibaca browser dan server.",
+          "Sertifikat digital pada HTTPS juga membuktikan bahwa server benar-benar milik domain itu. Browser menampilkan peringatan jika sertifikatnya tidak sah, tanda bahwa koneksi mungkin sedang disadap atau dipalsukan."
+        ],
+        "analogi": "HTTP seperti mengirim kartu pos: semua kurir yang memegangnya bisa membaca isinya. HTTPS seperti surat dalam amplop bersegel yang hanya bisa dibuka penerima.",
+        "contoh": "Tekan F12 di browser, buka tab Network, lalu muat ulang halaman. Kamu bisa melihat setiap request, metodenya, dan kode statusnya.",
+        "istilah": [
+          {
+            "istilah": "Request dan response",
+            "arti": "permintaan dari browser dan jawaban dari server"
+          },
+          {
+            "istilah": "TLS",
+            "arti": "protokol enkripsi yang dipakai HTTPS"
+          },
+          {
+            "istilah": "Kode status",
+            "arti": "angka tiga digit hasil request, misalnya 200 atau 404"
+          }
+        ]
+      },
+      "gambar": "http"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Pasangan IP address dan nomor port disebut…",
+      "opsi": [
+        "Subnet",
+        "Frame",
+        "Socket",
+        "Gateway"
+      ],
+      "benar": 2,
+      "penjelasan": "Socket adalah gabungan IP dan port, misalnya 203.0.113.5:443. Satu koneksi ditandai pasangan socket klien dan server."
+    },
+    {
+      "pertanyaan": "Pada TCP, pengiriman ulang data terjadi jika…",
+      "opsi": [
+        "ACK dari penerima tidak datang dalam waktu tertentu",
+        "Penerima mengirim SYN",
+        "Data terlalu kecil",
+        "Port tujuan 80"
+      ],
+      "benar": 0,
+      "penjelasan": "Pengirim menunggu ACK. Jika tidak datang tepat waktu, data dianggap hilang dan dikirim ulang."
+    },
+    {
+      "pertanyaan": "Langkah kedua three-way handshake TCP dikirim oleh server berupa…",
+      "opsi": [
+        "SYN",
+        "SYN-ACK",
+        "ACK",
+        "FIN"
+      ],
+      "benar": 1,
+      "penjelasan": "Klien mengirim SYN, server membalas SYN-ACK, lalu klien mengirim ACK."
+    },
+    {
+      "pertanyaan": "Perbedaan utama UDP dibanding TCP adalah…",
+      "opsi": [
+        "UDP memakai handshake tiga langkah",
+        "UDP hanya untuk IPv6",
+        "UDP selalu lebih aman",
+        "UDP mengirim tanpa koneksi dan tanpa jaminan sampai"
+      ],
+      "benar": 3,
+      "penjelasan": "UDP tidak membuka koneksi, tidak memakai ACK, dan tidak mengirim ulang. Karena itu jedanya kecil."
+    },
+    {
+      "pertanyaan": "DNS umumnya memakai port…",
+      "opsi": [
+        "22",
+        "53",
+        "80",
+        "443"
+      ],
+      "benar": 1,
+      "penjelasan": "DNS memakai port 53, biasanya lewat UDP. Port 22 SSH, 80 HTTP, 443 HTTPS."
+    },
+    {
+      "pertanyaan": "Admin ingin mengakses router dari jauh dengan aman. Protokol dan port yang tepat adalah…",
+      "opsi": [
+        "Telnet, port 23",
+        "HTTP, port 80",
+        "SSH, port 22",
+        "DHCP, port 67"
+      ],
+      "benar": 2,
+      "penjelasan": "SSH mengenkripsi seluruh sesi, termasuk kata sandi. Telnet mengirim teks polos sehingga mudah disadap."
+    },
+    {
+      "pertanyaan": "Saat laptop pertama kali membuka situs, DNS resolver yang belum tahu jawabannya akan bertanya berurutan ke…",
+      "opsi": [
+        "Server otoritatif, root, TLD",
+        "TLD, root, server otoritatif",
+        "Router, switch, server",
+        "Root, TLD, server otoritatif"
+      ],
+      "benar": 3,
+      "penjelasan": "Pencarian dimulai dari root server, lalu server TLD (misalnya .id), lalu server otoritatif domain itu."
+    },
+    {
+      "pertanyaan": "Mengapa DHCP Discover dikirim secara broadcast?",
+      "opsi": [
+        "Agar lebih cepat",
+        "Agar dienkripsi",
+        "Karena memakai TCP",
+        "Karena klien belum punya IP dan belum tahu alamat server DHCP"
+      ],
+      "benar": 3,
+      "penjelasan": "Klien baru belum punya alamat dan belum tahu di mana server DHCP, jadi satu-satunya cara adalah bertanya ke semua perangkat."
+    },
+    {
+      "pertanyaan": "Kode status HTTP 200 berarti…",
+      "opsi": [
+        "Halaman tidak ditemukan",
+        "Galat di server",
+        "Permintaan berhasil",
+        "Harus login dulu"
+      ],
+      "benar": 2,
+      "penjelasan": "200 OK berarti permintaan berhasil dan isi halaman dikirim. 404 tidak ditemukan, 500 galat server."
+    },
+    {
+      "pertanyaan": "Keunggulan HTTPS dibanding HTTP adalah…",
+      "opsi": [
+        "Isi komunikasi dienkripsi dan identitas server diverifikasi sertifikat",
+        "Halaman pasti lebih cepat",
+        "Tidak membutuhkan DNS",
+        "Tidak memakai TCP"
+      ],
+      "benar": 0,
+      "penjelasan": "HTTPS memakai TLS untuk mengenkripsi isi dan sertifikat untuk membuktikan server asli, sehingga aman dari penyadapan."
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "level": 11,
+  "judul": "Desain, Manajemen, dan Troubleshooting Jaringan",
+  "sumber": "RPS Computer Networks UPJ 2025 (minggu 14–15) dan RPS Jaringan Komputer UNESA 2026 (minggu 13–15); bagian manajemen dari materi Level 10 lama. Uraian, contoh, dan soal disusun tim, perlu diperiksa dosen.",
+  "subtopik": [
+    {
+      "id": 1,
+      "judul": "Tahap desain jaringan",
+      "uraian": "Merancang jaringan dimulai dari analisis kebutuhan, lalu menyusun topologi, tabel pengalamatan, dan pemilihan perangkat.",
+      "poin": [
+        "Analisis kebutuhan: jumlah pengguna, layanan, lokasi, anggaran, rencana tumbuh",
+        "Topologi dan tabel pengalamatan: perangkat, subnet, IP tiap port",
+        "Pemilihan perangkat: switch, router, access point, dan kabel sesuai kebutuhan"
+      ],
+      "cek": {
+        "pertanyaan": "Langkah pertama dalam merancang jaringan adalah…",
+        "opsi": [
+          "Membeli switch dan router",
+          "Menganalisis kebutuhan pengguna dan layanan",
+          "Memasang kabel di semua ruangan"
+        ],
+        "benar": 1,
+        "penjelasan": "Tanpa tahu kebutuhan (berapa pengguna, layanan apa, berapa anggaran), perangkat yang dibeli bisa kurang atau berlebihan."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Analisis kebutuhan menjawab pertanyaan: siapa penggunanya dan berapa banyak, layanan apa yang dipakai (web, video, server internal), di gedung atau lantai mana, berapa anggaran, dan berapa pertumbuhan dalam beberapa tahun ke depan.",
+          "Dari kebutuhan itu disusun topologi (perangkat apa ditaruh di mana dan saling tersambung bagaimana) serta tabel pengalamatan yang mencatat subnet setiap bagian dan IP setiap port router, server, dan perangkat penting.",
+          "Terakhir dipilih perangkatnya: jumlah port switch, kemampuan router, jumlah access point, serta jenis kabel. Desain yang baik menyisakan ruang tumbuh, misalnya port cadangan dan subnet yang belum dipakai."
+        ],
+        "analogi": "Merancang jaringan seperti merancang rumah: tanya dulu penghuninya berapa dan kebutuhannya apa, baru gambar denah, lalu pilih bahan bangunan.",
+        "contoh": "Lab berisi 30 PC dan 1 printer membutuhkan minimal 32 alamat host, satu switch 48 port (ada sisa untuk tambahan), dan satu port router sebagai gateway.",
+        "istilah": [
+          {
+            "istilah": "Analisis kebutuhan",
+            "arti": "mengumpulkan kebutuhan pengguna sebelum merancang"
+          },
+          {
+            "istilah": "Tabel pengalamatan",
+            "arti": "daftar perangkat, port, IP, mask, dan gateway"
+          }
+        ]
+      },
+      "gambar": "tahapdesain"
+    },
+    {
+      "id": 2,
+      "judul": "Desain tingkat tinggi dan rinci (HLD dan LLD)",
+      "uraian": "HLD (High-Level Design) menggambarkan gambaran besar jaringan, sedangkan LLD (Low-Level Design) berisi rincian teknis yang siap dipasang.",
+      "poin": [
+        "HLD: lokasi, blok utama, hubungan antargedung, teknologi yang dipakai",
+        "LLD: nomor port, VLAN, IP setiap port, konfigurasi perangkat",
+        "HLD untuk menyepakati arah, LLD untuk teknisi yang memasang"
+      ],
+      "cek": {
+        "pertanyaan": "Dokumen yang memuat nomor port switch dan IP setiap port router adalah…",
+        "opsi": [
+          "HLD",
+          "LLD",
+          "Analisis kebutuhan"
+        ],
+        "benar": 1,
+        "penjelasan": "LLD (Low-Level Design) berisi rincian teknis seperti port, VLAN, dan IP. HLD hanya gambaran besar."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "HLD dibuat lebih dulu dan dibaca oleh pengambil keputusan. Isinya gambaran umum: gedung mana tersambung ke mana, di mana ruang server, apakah memakai serat optik antargedung, dan layanan apa yang disediakan.",
+          "LLD menerjemahkan HLD menjadi rincian yang bisa langsung dikerjakan teknisi: nama dan model perangkat, port mana tersambung ke perangkat mana, VLAN dan subnet tiap port, IP setiap antarmuka, serta potongan konfigurasi.",
+          "Memisahkan keduanya membuat diskusi lebih mudah: perubahan arah dibahas di HLD tanpa terganggu detail, dan pemasangan berpedoman pada LLD agar tidak ada yang dikira-kira."
+        ],
+        "analogi": "HLD seperti sketsa denah rumah untuk pemilik: kamar di mana, dapur di mana. LLD seperti gambar kerja untuk tukang: ukuran tiap dinding dan letak setiap stopkontak.",
+        "contoh": "HLD kampus: \"Gedung A dan B tersambung serat optik ke ruang server\". LLD-nya: \"Switch-A1 port Gi0/1 ke Core port Gi1/0/3, VLAN 10, IP 10.10.10.2/30\".",
+        "istilah": [
+          {
+            "istilah": "HLD",
+            "arti": "High-Level Design, rancangan gambaran besar"
+          },
+          {
+            "istilah": "LLD",
+            "arti": "Low-Level Design, rancangan rinci siap pasang"
+          }
+        ]
+      },
+      "gambar": "hldlld"
+    },
+    {
+      "id": 3,
+      "judul": "Desain hierarkis",
+      "uraian": "Jaringan besar dirancang bertingkat dalam tiga lapisan: akses (access), distribusi (distribution), dan inti (core), dengan jalur cadangan di lapisan atas.",
+      "poin": [
+        "Access: switch tempat PC, printer, dan access point tersambung",
+        "Distribution: mengumpulkan switch akses dan menerapkan aturan antar-VLAN",
+        "Core: tulang punggung cepat antargedung; diberi jalur dan perangkat cadangan"
+      ],
+      "cek": {
+        "pertanyaan": "Switch tempat PC dan printer tersambung langsung berada di lapisan…",
+        "opsi": [
+          "Core",
+          "Distribution",
+          "Access"
+        ],
+        "benar": 2,
+        "penjelasan": "Lapisan access adalah pintu masuk pengguna ke jaringan. Distribution mengumpulkan switch access, dan core menjadi tulang punggung."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Lapisan access berisi switch di setiap ruang atau lantai, tempat perangkat pengguna tersambung. Di sini biasanya diterapkan pembagian VLAN dan pengamanan port.",
+          "Lapisan distribution mengumpulkan beberapa switch access, misalnya satu per gedung, dan menjadi batas tempat routing antar-VLAN serta aturan keamanan dijalankan.",
+          "Lapisan core menghubungkan semua distribution dan ruang server dengan kecepatan tinggi. Karena gangguan di core mematikan seluruh jaringan, lapisan ini diberi perangkat dan jalur ganda. Jaringan kecil sering menggabungkan core dan distribution menjadi satu (collapsed core)."
+        ],
+        "analogi": "Desain hierarkis seperti jaringan jalan: gang di depan rumah (access), jalan kecamatan (distribution), dan jalan tol (core). Jalan tol dibuat dua jalur supaya satu kecelakaan tidak menutup seluruh kota.",
+        "contoh": "Di kampus, switch tiap ruang kelas adalah access, switch di ruang panel tiap gedung adalah distribution, dan dua switch besar di ruang server adalah core yang saling menjadi cadangan.",
+        "istilah": [
+          {
+            "istilah": "Access, distribution, core",
+            "arti": "tiga lapisan desain jaringan hierarkis"
+          },
+          {
+            "istilah": "Redundansi",
+            "arti": "perangkat atau jalur cadangan agar jaringan tetap jalan saat ada yang rusak"
+          },
+          {
+            "istilah": "Collapsed core",
+            "arti": "core dan distribution digabung untuk jaringan kecil"
+          }
+        ]
+      },
+      "gambar": "hierarkis"
+    },
+    {
+      "id": 4,
+      "judul": "Manajemen jaringan",
+      "uraian": "Jaringan dikelola dengan pemantauan (SNMP, Syslog, NTP), dokumentasi yang selalu diperbarui, dan pemeliharaan rutin.",
+      "poin": [
+        "SNMP: memantau status dan kinerja perangkat dari satu server manager",
+        "Syslog: mengumpulkan catatan kejadian; NTP: menyamakan jam semua perangkat",
+        "Dokumentasi dan pemeliharaan: topologi, tabel IP, cadangan konfigurasi, pembaruan"
+      ],
+      "cek": {
+        "pertanyaan": "Protokol yang dipakai untuk memantau perangkat jaringan dari satu server adalah…",
+        "opsi": [
+          "SNMP",
+          "DHCP",
+          "ARP"
+        ],
+        "benar": 0,
+        "penjelasan": "SNMP (Simple Network Management Protocol) dipakai server manager untuk menanyakan status dan angka kinerja ke agent di setiap perangkat."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "SNMP bekerja dengan pola manager dan agent. Server manager menanyakan data ke agent di router, switch, dan server, misalnya beban CPU, lalu lintas per port, dan status port. Agent juga bisa mengirim pesan peringatan (trap) saat terjadi masalah, misalnya port mati.",
+          "Syslog mengumpulkan catatan kejadian dari semua perangkat ke satu server log, dengan tingkat keparahan 0 (darurat) sampai 7 (debug). Agar urutan kejadian di log bisa dibandingkan, jam semua perangkat disamakan dengan NTP.",
+          "Manajemen juga mencakup dokumentasi (topologi, tabel pengalamatan, daftar aset) yang selalu diperbarui, pencadangan konfigurasi, serta pemeliharaan terjadwal seperti pembaruan firmware dan penggantian perangkat tua. Pembagian tugas ini sering dirangkum dengan FCAPS: Fault, Configuration, Accounting, Performance, Security."
+        ],
+        "analogi": "Manajemen jaringan seperti merawat kendaraan: ada indikator di dasbor (SNMP), buku catatan servis (Syslog dan dokumentasi), jam yang tepat untuk mencatat kapan kejadian (NTP), dan servis berkala (pemeliharaan).",
+        "contoh": "Saat Wi-Fi gedung B mati pukul 10.15, admin membuka server log dan menemukan pesan port switch distribusi gedung B down pada pukul 10.14. Jam yang sama berkat NTP membuat penyebabnya cepat ditemukan.",
+        "istilah": [
+          {
+            "istilah": "SNMP",
+            "arti": "protokol pemantauan perangkat jaringan dengan pola manager dan agent"
+          },
+          {
+            "istilah": "Syslog",
+            "arti": "protokol pengiriman catatan kejadian ke server log"
+          },
+          {
+            "istilah": "NTP",
+            "arti": "Network Time Protocol, penyelaras jam perangkat"
+          }
+        ]
+      },
+      "gambar": "snmp"
+    },
+    {
+      "id": 5,
+      "judul": "Troubleshooting berlapis",
+      "uraian": "Masalah jaringan dicari lapis demi lapis, biasanya dari lapisan fisik ke atas, memakai perintah ipconfig, ping, tracert, dan nslookup.",
+      "poin": [
+        "Fisik dulu: kabel, lampu port, Wi-Fi tersambung atau tidak",
+        "ipconfig untuk cek IP dan gateway; ping untuk cek jangkauan",
+        "tracert untuk melihat jalur paket; nslookup untuk cek DNS"
+      ],
+      "cek": {
+        "pertanyaan": "Perintah untuk melihat jalur router yang dilewati paket menuju tujuan adalah…",
+        "opsi": [
+          "ipconfig",
+          "tracert (traceroute)",
+          "nslookup"
+        ],
+        "benar": 1,
+        "penjelasan": "tracert di Windows (traceroute di Linux) menampilkan setiap router yang dilewati. ipconfig menampilkan pengaturan IP, dan nslookup menguji DNS."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Pendekatan bottom-up memeriksa dari lapisan bawah: apakah kabel tersambung dan lampu port menyala, atau apakah Wi-Fi benar-benar terhubung. Banyak masalah ternyata selesai di lapisan fisik. Pendekatan lain adalah top-down (mulai dari aplikasi) dan divide-and-conquer (mulai dari tengah, misalnya langsung ping).",
+          "Setelah fisik beres, ipconfig memastikan perangkat punya IP yang benar. IP berawalan 169.254 berarti perangkat gagal mendapat IP dari DHCP. Lalu ping berurutan: ke gateway, ke IP di internet (misalnya 8.8.8.8), lalu ke nama domain.",
+          "Jika ping ke IP internet berhasil tetapi ke nama domain gagal, masalahnya di DNS; nslookup membantu memastikannya. Jika ping ke internet gagal, tracert menunjukkan di router mana paket berhenti."
+        ],
+        "analogi": "Troubleshooting berlapis seperti mencari kenapa lampu mati: cek dulu stekernya, lalu sakelar, lalu bohlam, baru meteran listrik. Tidak langsung membongkar panel.",
+        "contoh": "Laptop tidak bisa membuka situs. ipconfig menampilkan IP 169.254.10.5, tanda DHCP gagal. Setelah kabel dicolok ulang dan ipconfig /renew dijalankan, laptop mendapat IP 192.168.1.23 dan situs terbuka.",
+        "istilah": [
+          {
+            "istilah": "Bottom-up",
+            "arti": "mencari masalah dari lapisan fisik ke atas"
+          },
+          {
+            "istilah": "169.254.x.x",
+            "arti": "alamat otomatis (APIPA) saat perangkat gagal mendapat IP dari DHCP"
+          },
+          {
+            "istilah": "tracert",
+            "arti": "perintah untuk melihat jalur paket per router"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Ping 8.8.8.8 berhasil, tetapi browser gagal membuka iti.ac.id dan ping iti.ac.id menjawab \"could not find host\". Di mana kemungkinan masalahnya?",
+        "langkah": [
+          "Ping ke 8.8.8.8 berhasil berarti kabel, IP, gateway, dan routing ke internet sudah bekerja (lapisan 1 sampai 3 aman).",
+          "Ping ke nama domain gagal dengan pesan tidak menemukan host, artinya nama itu tidak bisa diterjemahkan menjadi IP.",
+          "Penerjemahan nama adalah tugas DNS, jadi jalankan nslookup iti.ac.id untuk memastikan.",
+          "Periksa alamat DNS di ipconfig /all; jika salah atau servernya tidak menjawab, ganti ke DNS yang benar."
+        ],
+        "jawaban": "Masalahnya di DNS, bukan koneksi. Koneksi ke internet sudah jalan; yang gagal adalah menerjemahkan nama domain."
+      },
+      "gambar": "troubleshoot"
+    },
+    {
+      "id": 6,
+      "judul": "Studi kasus: merancang jaringan lab",
+      "uraian": "Studi kasus menyatukan semua level: merancang jaringan lab kecil dari kebutuhan, topologi, pengalamatan, sampai pengujian.",
+      "poin": [
+        "Kebutuhan: 30 PC mahasiswa, 1 PC dosen, 1 printer, akses internet",
+        "Desain: topologi star ke switch, satu router ke internet, subnet /26",
+        "Uji: ping ke gateway dan internet, cek DNS, catat di dokumentasi"
+      ],
+      "cek": {
+        "pertanyaan": "Lab dengan 32 perangkat membutuhkan subnet terkecil…",
+        "opsi": [
+          "/26 (62 host)",
+          "/27 (30 host)",
+          "/24 (254 host)"
+        ],
+        "benar": 0,
+        "penjelasan": "32 perangkat ditambah gateway butuh minimal 33 alamat host. /27 hanya 30 host, jadi tidak cukup; /26 (62 host) cukup dan masih menyisakan ruang tumbuh."
+      },
+      "lengkap": {
+        "caraKerja": [
+          "Kebutuhan: 30 PC mahasiswa, 1 PC dosen, dan 1 printer bersama, semuanya perlu internet. Totalnya 32 perangkat ditambah 1 port router sebagai gateway, jadi butuh 33 alamat host.",
+          "Desain: topologi star dengan satu switch 48 port (sisa port untuk tambahan), dan satu router yang menghubungkan lab ke jaringan kampus. Subnet /26 (62 host) cukup. Gateway diberi host pertama, printer dan PC dosen diberi IP statis, PC mahasiswa memakai DHCP dari router.",
+          "Pengujian: dari PC mahasiswa, ping ke gateway, ping ke 8.8.8.8, lalu buka situs untuk menguji DNS, dan cetak ke printer. Hasilnya dicatat di dokumentasi bersama topologi dan tabel pengalamatan, lalu konfigurasi router dan switch dicadangkan."
+        ],
+        "analogi": "Studi kasus ini seperti ujian praktik memasak: semua teknik yang sudah dipelajari dipakai sekaligus untuk menyajikan satu hidangan lengkap.",
+        "contoh": "Kamu bisa merakit versi kecil desain ini di Lab Jar'ecom: switch, beberapa PC, router, IP satu subnet, lalu uji dengan Simple PDU dan ping.",
+        "istilah": [
+          {
+            "istilah": "Gateway",
+            "arti": "port router yang menjadi jalan keluar subnet"
+          },
+          {
+            "istilah": "Ruang tumbuh",
+            "arti": "kapasitas cadangan untuk perangkat tambahan di masa depan"
+          }
+        ]
+      },
+      "contohSoal": {
+        "soal": "Susun tabel pengalamatan lab memakai 192.168.50.0/26: gateway, printer, PC dosen, dan rentang DHCP untuk PC mahasiswa.",
+        "langkah": [
+          "Hitung rentang /26 dari 192.168.50.0: network .0, host .1 sampai .62, broadcast .63, mask 255.255.255.192.",
+          "Gateway (port router) memakai host pertama: 192.168.50.1.",
+          "Perangkat statis diberi alamat awal berikutnya: printer 192.168.50.2, PC dosen 192.168.50.3.",
+          "Rentang DHCP untuk PC mahasiswa dimulai setelahnya, misalnya 192.168.50.10 sampai 192.168.50.60, menyisakan .4–.9 untuk perangkat statis tambahan.",
+          "Semua perangkat memakai mask 255.255.255.192, gateway 192.168.50.1, dan DNS dari kampus."
+        ],
+        "jawaban": "Gateway .1, printer .2, PC dosen .3, DHCP .10–.60, mask 255.255.255.192, broadcast .63. Sisa alamat menjadi ruang tumbuh."
+      },
+      "gambar": "studikasus"
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Isi analisis kebutuhan dalam desain jaringan adalah…",
+      "opsi": [
+        "Konfigurasi setiap port switch",
+        "Daftar kode status HTTP",
+        "Hasil ping ke internet",
+        "Jumlah pengguna, layanan, lokasi, anggaran, dan rencana tumbuh"
+      ],
+      "benar": 3,
+      "penjelasan": "Analisis kebutuhan mengumpulkan siapa pengguna, layanan apa, di mana, berapa anggaran, dan pertumbuhannya, sebelum merancang apa pun."
+    },
+    {
+      "pertanyaan": "Perbedaan HLD dan LLD yang benar adalah…",
+      "opsi": [
+        "HLD gambaran besar, LLD rincian teknis siap pasang",
+        "HLD berisi IP setiap port, LLD berisi gambaran besar",
+        "Keduanya sama saja",
+        "LLD hanya dibuat untuk jaringan nirkabel"
+      ],
+      "benar": 0,
+      "penjelasan": "HLD menggambarkan arah dan blok utama; LLD merinci port, VLAN, IP, dan konfigurasi."
+    },
+    {
+      "pertanyaan": "Lapisan desain hierarkis yang menjadi tulang punggung cepat antargedung dan diberi perangkat cadangan adalah…",
+      "opsi": [
+        "Access",
+        "Core",
+        "Distribution",
+        "Physical"
+      ],
+      "benar": 1,
+      "penjelasan": "Core menghubungkan semua bagian jaringan. Karena gangguannya berdampak ke semua, core diberi redundansi."
+    },
+    {
+      "pertanyaan": "Pada jaringan kecil, lapisan core dan distribution sering digabung. Desain ini disebut…",
+      "opsi": [
+        "Collapsed core",
+        "Full mesh",
+        "Bus",
+        "Point-to-point"
+      ],
+      "benar": 0,
+      "penjelasan": "Collapsed core menggabungkan core dan distribution menjadi satu lapisan agar lebih hemat untuk jaringan kecil."
+    },
+    {
+      "pertanyaan": "Pesan peringatan yang dikirim agent SNMP ke manager saat terjadi masalah disebut…",
+      "opsi": [
+        "Lease",
+        "Ping",
+        "Trap",
+        "Frame"
+      ],
+      "benar": 2,
+      "penjelasan": "Trap dikirim agent secara otomatis, misalnya saat port mati, tanpa menunggu ditanya manager."
+    },
+    {
+      "pertanyaan": "Mengapa jam semua perangkat jaringan perlu disamakan dengan NTP?",
+      "opsi": [
+        "Agar internet lebih cepat",
+        "Agar IP tidak bentrok",
+        "Agar urutan kejadian di log bisa dibandingkan dengan tepat",
+        "Agar Wi-Fi lebih kuat"
+      ],
+      "benar": 2,
+      "penjelasan": "Saat mencari penyebab masalah, catatan dari banyak perangkat dibandingkan berdasarkan waktu. Jam yang berbeda membuat urutannya membingungkan."
+    },
+    {
+      "pertanyaan": "Laptop mendapat IP 169.254.20.7. Kemungkinan penyebabnya adalah…",
+      "opsi": [
+        "DNS salah",
+        "Laptop gagal mendapat IP dari server DHCP",
+        "Router memakai OSPF",
+        "Port 443 tertutup"
+      ],
+      "benar": 1,
+      "penjelasan": "Alamat 169.254.x.x dibuat otomatis oleh sistem operasi saat tidak ada jawaban dari DHCP."
+    },
+    {
+      "pertanyaan": "Ping ke gateway berhasil tetapi ping ke 8.8.8.8 gagal. Perintah yang paling membantu langkah berikutnya adalah…",
+      "opsi": [
+        "nslookup",
+        "arp -a",
+        "ipconfig /release",
+        "tracert 8.8.8.8"
+      ],
+      "benar": 3,
+      "penjelasan": "tracert menunjukkan di router mana paket berhenti dalam perjalanan ke 8.8.8.8, sehingga lokasi masalah bisa dipersempit."
+    },
+    {
+      "pertanyaan": "Pendekatan troubleshooting yang dimulai dari kabel dan lampu port disebut…",
+      "opsi": [
+        "Top-down",
+        "Divide-and-conquer",
+        "Bottom-up",
+        "Load balancing"
+      ],
+      "benar": 2,
+      "penjelasan": "Bottom-up memeriksa dari lapisan fisik ke atas. Top-down dimulai dari aplikasi."
+    },
+    {
+      "pertanyaan": "Pada tabel pengalamatan lab 192.168.50.0/26, alamat yang TIDAK boleh dipakai perangkat adalah…",
+      "opsi": [
+        "192.168.50.1",
+        "192.168.50.63",
+        "192.168.50.62",
+        "192.168.50.30"
+      ],
+      "benar": 1,
+      "penjelasan": "192.168.50.63 adalah alamat broadcast subnet /26 tersebut. Host yang sah adalah .1 sampai .62."
+    }
+  ]
+}
