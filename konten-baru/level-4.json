@@ -46,7 +46,8 @@
             "arti": "dua sub-lapisan Data Link"
           }
         ]
-      }
+      },
+      "gambar": "datalink"
     },
     {
       "id": 2,
@@ -91,7 +92,8 @@
             "arti": "bilangan basis 16, digit 0 sampai 9 dan A sampai F"
           }
         ]
-      }
+      },
+      "gambar": "macaddr"
     },
     {
       "id": 3,
@@ -136,7 +138,8 @@
             "arti": "frame terlalu pendek (< 64 byte) dan terlalu panjang (> 1518 byte)"
           }
         ]
-      }
+      },
+      "gambar": "frameeth"
     },
     {
       "id": 4,
@@ -191,7 +194,8 @@
           "MAC tujuan AA sudah tercatat di port 1, jadi balasan hanya dikirim ke port 1 (forward)."
         ],
         "jawaban": "Frame pertama di-flood, balasannya di-forward ke port 1. Tabel MAC kini berisi AA di port 1 dan BB di port 2."
-      }
+      },
+      "gambar": "tabelmac"
     },
     {
       "id": 5,
@@ -235,7 +239,8 @@
             "arti": "Quality of Service, pengaturan prioritas lalu lintas"
           }
         ]
-      }
+      },
+      "gambar": "metodefwd"
     },
     {
       "id": 6,
@@ -280,7 +285,8 @@
             "arti": "LAN virtual untuk memecah broadcast domain di satu switch"
           }
         ]
-      }
+      },
+      "gambar": "castmode"
     }
   ],
   "kuis": [

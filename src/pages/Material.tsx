@@ -113,8 +113,8 @@ export default function Material() {
       {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
       {video && idx === 0 && <VideoMateri data={video} mulai={tAwal} />}
       <p className="text-base leading-[1.7] md:text-[17px]">{s.uraian}</p>
-      {MATERI_DIAGRAM[`${n}-${s.id}`] && (
-        <Diagram k={MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
+      {(s.gambar ?? MATERI_DIAGRAM[`${n}-${s.id}`]) && (
+        <Diagram k={s.gambar ?? MATERI_DIAGRAM[`${n}-${s.id}`]} simLink={(slug) => <Link to={`/simulasi/${slug}`} state={fromHere} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-3.5 text-[15px] font-semibold text-[#1B46D1] hover:bg-[#DCE5FF]"><Icon name="sim" size={18} sw={2.2} />Coba di Simulasi</Link>} />
       )}
       <ul className="card flex flex-col gap-2.5">
         {s.poin.map((p) => (
