@@ -1,7 +1,8 @@
 // Membaca materi satu level, sub-topik demi sub-topik. Tiap sub-topik berisi uraian, poin, dan satu soal cek pemahaman,
 // ditambah (jika ada) penjelasan lengkap dan contoh soal bertahap yang bisa dibuka-tutup.
 // Tombol lanjut baru aktif setelah soal cek dijawab benar. Setelah sub-topik terakhir, materi ditandai selesai.
-// Jika level punya video ringkasan, video tampil sebagai langkah pembuka tersendiri sebelum sub-topik 1 (tidak wajib ditonton).
+// Jika level punya video ringkasan, video tampil sebagai langkah pembuka sebelum sub-topik 1 (wajib di level yang belum dimulai).
+// Akun baru (onboarding v2) mendapat kartu sambutan di kunjungan pertama Level 1 dan satu baris perayaan setelah cek pertama benar.
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getLevel } from '../content'
@@ -17,6 +18,7 @@ import { Diagram } from '../components/Art'
 import { ContohSoalBertahap, PenjelasanLengkap } from '../components/Penjelasan'
 import { VideoMateri } from '../components/VideoMateri'
 import { getVideo } from '../content/video'
+import { installEvent, markSeen, onInstall, promptInstall, seen } from '../lib/onboarding'
 
 /** Halaman membaca materi (/materi/:n). */
 export default function Material() {
@@ -42,6 +44,9 @@ export default function Material() {
   // Video wajib dituntaskan (ditonton sampai akhir atau transkrip dibaca) sebelum sub-topik 1, hanya untuk level yang belum dimulai.
   const [kunci, setKunci] = useState(false)
   const [baruBuka, setBaruBuka] = useState(false) // video baru saja dituntaskan, untuk pengumuman
+  // Onboarding v2 (hanya akun baru, Level 1): kartu sambutan sekali tampil dan baris perayaan cek pertama.
+  const [sambutan, setSambutan] = useState(false)
+  const [rayakan, setRayakan] = useState(false)
 
   // Saat halaman dibuka:
   // - Ada ?sub=k dan sub-topik itu sudah pernah dicapai: buka sub-topik k.
@@ -61,6 +66,11 @@ export default function Material() {
     setVid(!!video && (terkunci || wantVideo || (k < 0 && !alreadyDone && getDoneSubtopics(user.id, n) === 0)))
     // Cek di sub-topik ini sudah dijawab benar sebelum pindah menu: tampilkan lagi jawabannya, tidak perlu menjawab ulang.
     setPicked(!alreadyDone && getAnsweredCheck(user.id, n) === at ? lv.subtopik[at].cek.benar : null)
+    // Sambutan: kunjungan pertama ke Level 1 setelah mendaftar. Langsung dicatat, jadi kunjungan berikutnya tanpa sambutan.
+    const sapa = !!user.baru && n === 1 && !alreadyDone && getDoneSubtopics(user.id, n) === 0 && !seen('sambutan', user.id)
+    // Muat ulang data akun memicu efek ini lagi; sambutan yang sudah tampil di kunjungan ini tetap tampil.
+    setSambutan((v) => v || sapa)
+    if (sapa) markSeen('sambutan', user.id)
   }, [user, n, lv, total, alreadyDone, want, wantVideo, video])
   // Titipan asal untuk tautan "Coba di Simulasi": kembali tepat ke sub-topik yang sedang dibaca.
   const fromHere = useFromHere(`Materi Level ${n} · Sub-topik ${idx + 1}`, `/materi/${n}?sub=${idx + 1}`)
@@ -82,7 +92,11 @@ export default function Material() {
     if (correct) return
     setPicked(i)
     play(i === s.cek.benar ? 'benar' : 'salah')
-    if (user && i === s.cek.benar) setAnsweredCheck(user.id, n, idx)
+    if (user && i === s.cek.benar) {
+      setAnsweredCheck(user.id, n, idx)
+      // Cek pertama di Level 1 untuk akun baru: satu baris perayaan, sekali saja.
+      if (user.baru && n === 1 && idx === 0 && !alreadyDone && !seen('perayaan', user.id)) { markSeen('perayaan', user.id); setRayakan(true) }
+    }
   }
   // Alur tombol "Lanjut":
   // - Bukan sub-topik terakhir: simpan posisi baca (di perangkat dulu, lalu server) dan pindah ke sub-topik berikutnya.
@@ -125,6 +139,13 @@ export default function Material() {
           })}
         </nav>
       </div>
+      {sambutan && (vid || idx === 0) && (
+        <section aria-label="Sambutan" className="rise flex items-start gap-3 rounded-[18px] bg-primary-soft p-4">
+          <Netty pose="halo" size={64} label="Netty melambai" />
+          <p className="flex-1 text-base font-medium leading-relaxed">Halo, {user?.name.split(' ')[0]}. Akunmu siap. {vid && kunci ? 'Tonton video ringkasan 2 menit di bawah, lalu sub-topik 1 terbuka.' : 'Mulai dari sub-topik 1. Jawab cek pemahaman di bawah untuk lanjut.'}</p>
+          <button type="button" onClick={() => setSambutan(false)} aria-label="Tutup sambutan" className="-m-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-soft hover:bg-white/60"><Icon name="x" size={22} sw={2.2} /></button>
+        </section>
+      )}
       {farNote && <p role="status" className="help rounded-xl bg-primary-soft px-3 py-2">Sub-topik yang kamu pilih belum terbuka. Selesaikan sub-topik ini dulu, ya.</p>}
       {vid && video ? (
         // Langkah pembuka: video ringkasan. Di level yang belum dimulai, sub-topik 1 terbuka setelah video ditonton sampai akhir atau transkripnya dibaca.
@@ -178,6 +199,11 @@ export default function Material() {
             <span><b>{correct ? 'Benar.' : 'Belum tepat, coba lagi.'}</b> {correct ? s.cek.penjelasan : 'Baca lagi uraian di atas, lalu pilih jawaban lain.'}</span>
           </div>
         )}
+        {rayakan && correct && idx === 0 && (
+          <p role="status" className="flex items-center gap-3 text-[15px] font-semibold text-pass-ink">
+            <span className="hop"><Netty pose="rayakan" size={44} /></span>Cek pertama beres. Sisa {total - 1} sub-topik lagi, lalu kuis.
+          </p>
+        )}
       </section>
 
       <ErrorMsg>{err}</ErrorMsg>
@@ -210,7 +236,15 @@ const CONFETTI = Array.from({ length: 22 }, (_, i) => ({
 export function Done() {
   const n = Number(useParams().n)
   const lv = getLevel(n)
-  const { progress } = useApp()
+  const { progress, user } = useApp()
+  // Ajakan pasang aplikasi (onboarding v2): sekali, setelah materi Level 1 selesai, hanya jika browser menyediakan peristiwa pasang.
+  const [pasang, setPasang] = useState(false)
+  useEffect(() => {
+    if (!user?.baru || n !== 1 || seen('pasang', user.id)) return
+    const cek = () => { if (installEvent() && !seen('pasang', user.id)) { markSeen('pasang', user.id); setPasang(true) } }
+    cek()
+    return onInstall(cek)
+  }, [user, n])
   if (!lv) return <Navigate to="/materi" replace />
   // XP dibawa dari halaman sebelumnya lewat state router; 0 jika halaman dibuka langsung.
   const xp = (history.state?.usr as { xp?: number } | null)?.xp ?? 0
@@ -237,6 +271,18 @@ export function Done() {
           <div className="h-full rounded-full bg-[#FACC15]" style={{ width: `${levelPct(n, progress)}%`, animation: 'grow 1.2s ease-out both' }} />
         </div>
       </div>
+      {pasang && (
+        <section aria-labelledby="pasang-judul" className="relative flex w-full flex-col gap-3 rounded-2xl bg-white p-4 text-left text-ink">
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary"><Icon name="phone" size={24} sw={2.2} /></span>
+            <div><h2 id="pasang-judul" className="text-lg font-bold">Pasang Jar’ecom di HP</h2><p className="help">Buka langsung dari layar utama, tanpa cari tab.</p></div>
+          </div>
+          <div className="flex gap-2">
+            <button type="button" className="btn flex-1" onClick={() => { setPasang(false); void promptInstall() }}>Pasang</button>
+            <button type="button" className="inline-flex min-h-[44px] items-center rounded-xl px-3 font-semibold text-ink-soft hover:underline" onClick={() => setPasang(false)}>Nanti saja</button>
+          </div>
+        </section>
+      )}
       <div className="relative flex w-full gap-2.5">{stat('book', `${lv.subtopik.length}/${lv.subtopik.length}`, 'Sub-topik')}{stat('zap', String(progress.xp), 'Total XP')}{stat('trophy', 'Terbuka', 'Kuis')}</div>
       <p className="relative text-[15px] opacity-95">Lulus kuis dengan skor {PASS_SCORE} atau lebih untuk membuka Level {Math.min(n + 1, 11)}.</p>
       <div className="relative mt-1 flex w-full flex-col gap-2.5">

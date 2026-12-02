@@ -6,6 +6,8 @@ import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import UpdateToast from './components/UpdateToast'
 import { startSW } from './lib/swUpdate'
+// Menahan peristiwa pasang aplikasi dan membaca galat tautan konfirmasi sejak awal (lihat lib/onboarding.ts).
+import './lib/onboarding'
 // Font di-host sendiri (bukan Google Fonts): tidak memblokir tampilan pertama, ikut tersimpan untuk offline, dan aman untuk CSP.
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-500.css'

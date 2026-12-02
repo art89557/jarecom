@@ -31,6 +31,7 @@
 .pop { animation: pop .35s ease-out both }
 .rise { animation: rise .3s ease-out both }
 .bob { animation: bob 2.4s ease-in-out infinite }
+.hop { display: inline-block; animation: nt-jump .6s ease-out 1 both }
 
 
 /* Netty hidup: gerak diam per pose, lompat saat bereaksi, kedip, lambaian, dan efek kecil (?, z, nada). */

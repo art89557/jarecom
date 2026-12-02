@@ -9,7 +9,7 @@ import { pickFakta } from '../lib/fakta'
 import { Icon, LevelBadge } from '../components/icons'
 import { Netty, Ring } from '../components/ui'
 import FaktaCard from '../components/Fakta'
-import { tourSeen } from '../lib/tour'
+import { countTour2, shouldAutoTour } from '../lib/onboarding'
 import { MISSIONS, labDone, labOpen } from '../lib/lab'
 import { useFromHere } from '../lib/backlink'
 
@@ -98,9 +98,13 @@ function MiniMap({ cur, kuis, progress }: { cur: number | null; kuis: boolean; p
 /** Halaman Beranda. */
 export default function Home() {
   const { user, progress, ready, tour, setTour } = useApp()
-  // Tur muncul otomatis sekali saat pertama kali masuk Beranda.
+  // Tur 4 langkah muncul otomatis untuk akun baru setelah sub-topik pertama Level 1 selesai (nilai pertama dulu, tur kemudian).
+  // Tur yang tertutup paksa (aplikasi ditutup di tengah tur) muncul lagi maksimal satu kali.
   useEffect(() => {
-    if (ready && user && !tour && !user.tourSeen && !tourSeen(user.id)) setTour(true)
+    if (!ready || !user || tour) return
+    if (shouldAutoTour({ baru: !!user.baru, seenOnAccount: !!user.tourSeen, uid: user.id, doneL1: getDoneSubtopics(user.id, 1), completedL1: progress.completed.includes(1) })) {
+      countTour2(user.id); setTour(true)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, user?.id])
   // Titipan asal untuk tautan ke Simulasi dan Lab: tombol kembali di sana menuju Beranda.

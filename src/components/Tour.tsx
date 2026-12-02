@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { repo } from '../lib'
 import { useApp } from '../state'
-import { findTarget, markTourSeen, TOUR_STEPS, type TourStep } from '../lib/tour'
+import { findTarget, TOUR_STEPS, type TourStep } from '../lib/tour'
+import { markTour2Seen } from '../lib/onboarding'
 import { useDialog } from '../lib/useDialog'
 import { Icon } from './icons'
 import { hasVoiceFile, probeVoiceFiles, speak, stopVoice, voiceOn, voiceSupported } from '../lib/voice'
@@ -28,7 +29,7 @@ export default function Tour({ steps: custom, onClose }: { steps?: TourStep[]; o
   const close = useCallback(() => {
     stopVoice()
     if (onClose) { onClose(); return }
-    if (user) markTourSeen(user.id)
+    if (user) markTour2Seen(user.id)
     setTour(false)
     // Simpan juga di akun supaya tidak muncul lagi di perangkat lain; gagal simpan tidak mengganggu.
     if (user && !user.tourSeen) void repo.markTourSeen().then(refresh).catch(() => { /* abaikan */ })

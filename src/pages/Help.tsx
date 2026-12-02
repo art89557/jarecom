@@ -1,5 +1,6 @@
-// Halaman Bantuan (/bantuan): langkah tur dalam bentuk teks, pertanyaan umum, dan buku panduan PDF.
-import { useNavigate } from 'react-router-dom'
+// Halaman Bantuan (/bantuan): langkah tur dalam bentuk teks, menu akun, tampilan, cara memasang aplikasi, pertanyaan umum,
+// dan buku panduan PDF. Panduan yang dipindah dari tur lama (menu akun) dan Splash lama (pasang aplikasi) ada di sini.
+import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/icons'
 import { Back } from '../components/ui'
 import { LAB_TOUR_STEPS, TOUR_STEPS } from '../lib/tour'
@@ -7,6 +8,8 @@ import { useApp } from '../state'
 
 /** Pertanyaan yang paling sering muncul. */
 const FAQ: [string, string][] = [
+  ['Email konfirmasi tidak datang?', 'Cek folder Spam atau Promosi. Masih tidak ada? Buka halaman Masuk, isi email, lalu tekan Masuk: jika akun belum dikonfirmasi, muncul tombol Kirim ulang email. Salah ketik email saat mendaftar? Daftar lagi dengan email yang benar.'],
+  ['Kenapa harus menonton video dulu?', 'Di level yang belum dimulai, video ringkasan sekitar 2 menit membuka sub-topik 1. Tidak bisa memutar video? Buka Transkrip video, baca, lalu tekan Saya sudah membaca transkrip.'],
   ['Kenapa level masih terkunci?', 'Selesaikan materi level sebelumnya dan luluskan kuisnya dengan skor 70 atau lebih.'],
   ['Kenapa tombol Sub-topik berikutnya tidak aktif?', 'Jawab cek pemahaman di akhir sub-topik sampai benar.'],
   ['Uraian materi terlalu singkat?', 'Buka Penjelasan lengkap di bawah uraian. Isinya cara kerja, analogi, contoh, dan arti istilah. Beberapa sub-topik juga punya Contoh soal bertahap.'],
@@ -28,7 +31,7 @@ export default function Help() {
       <Back to="/profil">Profil</Back>
       <h1 className="sr-only">Bantuan</h1>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="btn gap-2 sm:w-auto sm:px-6"><Icon name="play" size={20} sw={2.2} />Mulai tur panduan</button>
+        <button type="button" onClick={() => { nav('/beranda'); setTour(true) }} className="btn gap-2 sm:w-auto sm:px-6"><Icon name="play" size={20} sw={2.2} />Ulangi tur aplikasi</button>
         <a href="/Panduan_Jarecom.pdf" download className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border-2 border-line bg-white px-6 font-semibold"><Icon name="book" size={20} sw={2.2} />Unduh buku panduan (PDF)</a>
       </div>
       <section aria-labelledby="langkah">
@@ -44,7 +47,10 @@ export default function Help() {
       </section>
       <section aria-labelledby="langkah-lab">
         <h2 id="langkah-lab" className="mb-2 text-[20px] font-bold">Tur Lab</h2>
-        <p className="mb-2 text-[15px] text-[#33415A]">Muncul saat pertama membuka misi Lab. Ulangi kapan saja lewat tombol Tur di halaman misi.</p>
+        <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[15px] text-[#33415A]">Muncul saat pertama membuka misi Lab. Ulangi kapan saja lewat tombol Tur di halaman misi.</p>
+          <Link to="/lab/1" state={{ tur: true }} className="btn2 shrink-0 gap-2 sm:!w-auto sm:px-5"><Icon name="play" size={20} sw={2.2} />Ulangi tur Lab</Link>
+        </div>
         <ol className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
           {LAB_TOUR_STEPS.map((s, k) => (
             <li key={s.target} className="flex items-start gap-3.5 px-4 py-3.5 [&+&]:border-t [&+&]:border-[#E6EAF1]">
@@ -53,6 +59,21 @@ export default function Help() {
             </li>
           ))}
         </ol>
+      </section>
+      <section aria-labelledby="menu-akun">
+        <h2 id="menu-akun" className="mb-2 text-[20px] font-bold">Menu akun</h2>
+        <p className="card text-[15px] leading-relaxed text-[#33415A]">Ketuk lingkaran inisialmu di kanan atas untuk membuka Profil, Bantuan, Kredit, atau Keluar.</p>
+      </section>
+      <section aria-labelledby="tampilan">
+        <h2 id="tampilan" className="mb-2 text-[20px] font-bold">Tampilan</h2>
+        <p className="card text-[15px] leading-relaxed text-[#33415A]">Tema terang atau gelap, ukuran teks, dan Kurangi animasi bisa diubah di <Link to="/profil" className="link">Profil</Link>.</p>
+      </section>
+      <section aria-labelledby="pasang">
+        <h2 id="pasang" className="mb-2 text-[20px] font-bold">Pasang aplikasi</h2>
+        <div className="card flex flex-col gap-2 text-[15px] leading-relaxed text-[#33415A]">
+          <p><b>Android (Chrome):</b> buka menu titik tiga, lalu pilih Instal aplikasi atau Tambahkan ke layar utama. Bisa juga lewat Pasang ke layar utama di Profil (muncul jika browser mendukung).</p>
+          <p><b>iPhone (Safari):</b> ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih Tambah ke Layar Utama.</p>
+        </div>
       </section>
       <section aria-labelledby="faq">
         <h2 id="faq" className="mb-2 text-[20px] font-bold">Pertanyaan umum</h2>

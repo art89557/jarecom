@@ -2,7 +2,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import Shell from './components/Shell'
 import { Netty } from './components/ui'
-import { Forgot, Login, NewPassword, Register, Splash } from './pages/Auth'
+import { CekEmail, Forgot, Login, NewPassword, Register, Splash } from './pages/Auth'
 import Home from './pages/Home'
 import MapPage from './pages/MapPage'
 import Material, { Done } from './pages/Material'
@@ -55,6 +55,7 @@ export default function App() {
         <Route path="/" element={<Splash />} />
         <Route path="/masuk" element={<Login />} />
         <Route path="/daftar" element={<Register />} />
+        <Route path="/cek-email" element={<CekEmail />} />
         <Route path="/lupa" element={<Forgot />} />
         <Route path="/sandi-baru" element={<NewPassword />} />
         <Route element={<Protected />}>
