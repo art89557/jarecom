@@ -127,7 +127,9 @@ export function QuizList() {
               </>
             )}
           </div>
-          <Netty pose="senang" size={108} label="Netty bersemangat" lines={['Skor 100 = bintang emas!', 'Aku temani sampai soal terakhir.']} />
+          {/* Di HP gelembung ucapan Netty disembunyikan supaya judul kartu tidak terjepit jadi satu kata per baris. */}
+          <span className="hidden shrink-0 md:block"><Netty pose="senang" size={108} label="Netty bersemangat" lines={['Skor 100 = bintang emas!', 'Aku temani sampai soal terakhir.']} /></span>
+          <span className="shrink-0 md:hidden"><Netty pose="senang" size={80} label="Netty bersemangat" /></span>
         </section>
         <section className="card flex flex-col gap-3 p-4" aria-label="Bintang emas">
           <div className="flex items-center gap-3">
@@ -145,10 +147,10 @@ export function QuizList() {
           )}
         </section>
       </div>
-      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter kuis">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Filter kuis">
         {filters.map(([k, t]) => (
           <button key={k} type="button" role="tab" aria-selected={filter === k} onClick={() => setFilter(k)}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-4 text-[15px] font-semibold transition ${filter === k ? 'border-primary bg-primary text-white' : 'border-line bg-white text-[#3D4A5E] hover:border-primary hover:bg-primary-soft'}`}>{t} <span>{counts[k]}</span></button>
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-4 text-[15px] font-bold transition active:translate-y-[2px] active:border-b-2 ${filter === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-[#3D4A5E] hover:border-[#A9BEFB]'}`}>{t} <span>{counts[k]}</span></button>
         ))}
       </div>
       {shown.length === 0 ? <p className="help py-6 text-center">Belum ada kuis di filter ini.</p> : (

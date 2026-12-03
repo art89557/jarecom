@@ -32,8 +32,9 @@ function Node({ kind, icon, to, label, aria, dx, onLock, extra }: { kind: Kind; 
   return (
     <li className="flex flex-col items-center gap-2" style={{ transform: `translateX(${dx}px)` }}>
       <div className="relative">
-        {kind === 'act' || kind === 'quizOpen' ? (
-          <span className="pop absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl border-2 border-primary bg-white px-3 py-1 text-sm font-bold tracking-wide text-primary after:absolute after:left-1/2 after:top-full after:-mt-1.5 after:h-3 after:w-3 after:-translate-x-1/2 after:rotate-45 after:border-b-2 after:border-r-2 after:border-primary after:bg-white">MULAI</span>
+        {/* Label MULAI ikut menjadi tautan, jadi mengetuk tulisannya sama dengan mengetuk node. Pembaca layar cukup membaca tautan utama. */}
+        {(kind === 'act' || kind === 'quizOpen') && !locked ? (
+          <Link to={to ?? '/materi'} tabIndex={-1} aria-hidden="true" className="pop absolute -top-10 left-1/2 z-[1] -translate-x-1/2 rounded-xl border-2 border-b-4 border-primary bg-white px-2.5 py-0.5 text-[13px] font-extrabold tracking-wide text-primary after:absolute after:left-1/2 after:top-full after:-mt-[5px] after:h-2.5 after:w-2.5 after:-translate-x-1/2 after:rotate-45 after:border-b-2 after:border-r-2 after:border-primary after:bg-white">MULAI</Link>
         ) : null}
         {locked ? (
           <button type="button" data-cable={cable} className={cls} aria-label={aria} aria-disabled="true" onClick={onLock}><Icon name={icon} size={30} sw={2.4} /></button>
@@ -199,7 +200,7 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
   return (
     <div className="relative">
       <Cable host={list} />
-      <ul ref={list} className="relative flex flex-col items-center gap-9 pb-4 pt-12" aria-label={`Jalur Level ${n}`}>{items}</ul>
+      <ul ref={list} className="relative flex flex-col items-center gap-9 pb-4 pt-16" aria-label={`Jalur Level ${n}`}>{items}</ul>
     </div>
   )
 }
