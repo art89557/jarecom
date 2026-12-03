@@ -336,18 +336,18 @@ function Mission() {
         </div>
         {/* Area kerja */}
         <section aria-label="Area kerja" className="order-first flex min-w-0 flex-col rounded-[18px] border-2 border-b-[5px] border-line bg-white lg:order-none lg:overflow-hidden">
-          <div className="flex items-center gap-2 overflow-x-auto border-b border-line p-2.5 lg:flex-wrap">
-            <ToolBtn on={tool === 'select'} onClick={() => pick('select')} label="Select"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 3l14 8-6 2-3 6z" /></svg></ToolBtn>
-            <ToolBtn on={tool === 'delete'} onClick={() => pick('delete')} label="Delete"><Icon name="x" size={18} sw={2.6} /></ToolBtn>
-            <span data-tour="lab-pdu" className="inline-flex shrink-0"><ToolBtn on={tool === 'pdu'} onClick={() => pick('pdu')} label="Add Simple PDU"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></ToolBtn></span>
-            {show.sim && <span className="ml-auto inline-flex shrink-0 gap-1 rounded-xl bg-muted p-[3px]" role="group" aria-label="Mode">
+          <div className="flex flex-wrap items-center gap-2 border-b-2 border-line p-2.5">
+            <ToolBtn on={tool === 'select'} onClick={() => pick('select')} label="Select" stack><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 3l14 8-6 2-3 6z" /></svg></ToolBtn>
+            <ToolBtn on={tool === 'delete'} onClick={() => pick('delete')} label="Delete" stack><Icon name="x" size={18} sw={2.6} /></ToolBtn>
+            <span data-tour="lab-pdu" className="flex min-w-0 flex-1 sm:flex-none"><ToolBtn on={tool === 'pdu'} onClick={() => pick('pdu')} label="Add Simple PDU" short="Add PDU" stack><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></ToolBtn></span>
+            {show.sim && <span className="flex w-full gap-1 rounded-xl bg-muted p-[3px] sm:ml-auto sm:w-auto" role="group" aria-label="Mode">
               {(['realtime', 'sim'] as const).map((k) => (
-                <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(k); setAnim(null) }} className={`min-h-[40px] rounded-lg px-3 text-[14px] ${mode === k ? 'bg-white font-extrabold text-primary shadow-[0_2px_0_#DDE3EC]' : 'font-bold text-ink-soft'}`}>{k === 'realtime' ? 'Realtime' : 'Simulation'}</button>
+                <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(k); setAnim(null) }} className={`min-h-[40px] flex-1 rounded-lg px-3 text-[14px] ${mode === k ? 'bg-white font-extrabold text-primary shadow-[0_2px_0_#DDE3EC]' : 'font-bold text-ink-soft'}`}>{k === 'realtime' ? 'Realtime' : 'Simulation'}</button>
               ))}
             </span>}
           </div>
-          <p className="border-b border-line bg-primary-soft px-3 py-2 text-[15px] font-semibold text-[#1B46D1] lg:hidden">{step < m.steps.length ? `Langkah ${step + 1}/${m.steps.length}: ${cur.text}` : 'Semua langkah selesai'}</p>
-          <p className="border-b border-line bg-muted px-3 py-2 text-[14px] text-[#33415A]" aria-live="polite">{status}</p>
+          <p className="border-b border-line bg-primary-soft px-3 py-1.5 text-[14px] font-bold leading-snug text-[#1B46D1] lg:hidden">{step < m.steps.length ? `Langkah ${step + 1}/${m.steps.length}: ${cur.text}` : 'Semua langkah selesai'}</p>
+          <p className="border-b border-line bg-muted px-3 py-1.5 text-[14px] leading-snug text-[#33415A]" aria-live="polite">{status}</p>
 
           <div ref={area} data-tour="lab-area" onPointerMove={move} onPointerUp={up} onPointerLeave={up} className="paper lab-grid relative min-h-[52vh] w-full touch-none select-none lg:min-h-[320px]" style={{ aspectRatio: `${W} / ${H}` }}>
             <button type="button" aria-label={tool === 'place' ? 'Logical Workspace: taruh perangkat' : 'Logical Workspace'} onClick={areaClick} className={`absolute inset-0 h-full w-full ${tool === 'place' ? 'cursor-crosshair' : 'cursor-default'}`} />
@@ -404,18 +404,17 @@ function Mission() {
               return <span aria-hidden className={`pointer-events-none absolute z-[4] flex h-6 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md text-white ${reply ? 'bg-[#7C3AED]' : 'bg-primary'}`} style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></span>
             })()}
 
-            {toast && <div role="status" className={`pointer-events-none absolute inset-x-3 top-3 z-[5] mx-auto max-w-xl rounded-xl border px-4 py-2.5 text-center text-[15px] font-semibold ${toast.warn ? 'border-[#FCD34D] bg-[#FFFBEB] text-[#78350F]' : 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]'}`}>{toast.text}</div>}
+            {/* Notifikasi kecil di bawah area kerja supaya tidak menutupi perangkat di bagian atas. */}
+            {toast && <div role="status" className={`pop pointer-events-none absolute inset-x-2.5 bottom-2.5 z-[5] mx-auto max-w-md rounded-2xl border-2 border-b-4 px-3 py-2 text-center text-[14px] font-semibold leading-snug ${toast.warn ? 'border-[#F5B301] bg-[#FFFBEB] text-[#78350F]' : 'border-[#A9BEFB] bg-white text-[#1E3A8A]'}`}>{toast.text}</div>}
           </div>
 
           {/* Palet perangkat di kiri bawah, seperti Packet Tracer. Di HP palet menempel di atas menu bawah supaya alat dan area kerja
               terlihat bersamaan (tidak perlu menggulir bolak-balik); di laptop kembali di bawah area kerja. */}
           <div data-tour="lab-palet" className="sticky bottom-[env(safe-area-inset-bottom)] z-10 flex flex-col gap-2 rounded-b-[18px] border-t border-line bg-white p-2.5 shadow-[0_-6px_16px_rgba(15,27,45,.08)] lg:static lg:shadow-none">
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap" role="group" aria-label="Kategori perangkat">
+            <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label="Kategori perangkat">
               {([['network', 'Network Devices'], ['end', 'End Devices'], ['conn', 'Connections']] as const).map(([k, t]) => (
-                <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-3.5 text-[14px] font-extrabold ${cat === k ? 'bg-ink text-white' : 'bg-muted text-[#33415A]'}`}>{t}</button>
+                <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] rounded-xl px-1.5 text-[13px] font-extrabold leading-tight sm:shrink-0 sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:text-[14px] ${cat === k ? 'bg-ink text-white' : 'bg-muted text-[#33415A]'}`}>{t}</button>
               ))}
-              <button type="button" aria-pressed={allTools} onClick={() => setAllTools((v) => !v)} title="Tampilkan semua perangkat dan kabel, bukan hanya yang dipakai misi ini"
-                className={`ml-auto min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-3 text-[14px] font-semibold ${allTools ? 'bg-primary-soft text-[#1B46D1]' : 'text-ink-soft hover:bg-muted'}`}>{allTools ? 'Alat misi ini saja' : 'Semua alat'}</button>
             </div>
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap">
               {cat === 'network' && (['router', 'switch', 'hub'] as DevType[]).filter((t) => (t !== 'router' || show.router) && (t !== 'hub' || show.hub)).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}
@@ -426,6 +425,8 @@ function Mission() {
                   <span><span className="block text-[14px] font-bold">{t}</span><span className="block text-[14px] text-ink-soft">{sub}</span></span>
                 </button>
               ))}
+                <button type="button" aria-pressed={allTools} onClick={() => setAllTools((v) => !v)} title="Tampilkan semua perangkat dan kabel, bukan hanya yang dipakai misi ini"
+                className={`ml-auto min-h-[44px] shrink-0 self-center whitespace-nowrap rounded-xl px-3 text-[14px] font-semibold ${allTools ? 'bg-primary-soft text-[#1B46D1]' : 'text-ink-soft hover:bg-muted'}`}>{allTools ? 'Alat misi ini saja' : 'Semua alat'}</button>
             </div>
           </div>
         </section>
