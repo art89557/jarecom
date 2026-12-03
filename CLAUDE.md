@@ -40,6 +40,10 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 ## Gaya
 - Gaya tebal ala Duolingo (v2.2): `.btn`, `.btn2`, `.card`, `.opt` punya alas bawah (box-shadow atau border-bottom 5px) dan turun saat ditekan; varian `.btn.quiz` dan `.btn.pass`; huruf pilihan memakai `.key`. Latar halaman putih (token `bg`), abu lembut `muted`. Mockup acuan: canvas Design "Jar'ecom tampilan baru ala Duolingo".
 - Jalur peta Materi disambung kabel (`Cable` di MapPage.tsx) yang mengukur posisi node bertanda `data-cable`.
+- Layar akhir (Materi selesai, Hasil kuis) memakai kepingan bersama di src/components/Celebrate.tsx: label kecil, judul, pil XP/skor, kartu progres, kartu info, dua tombol penuh. Hasil kuis tidak menampilkan rincian per soal karena server hanya mengirim skor dan jumlah benar.
+- Tab bersegmen memakai `SEG_WRAP` dan `segItem` dari components/ui.tsx.
+- HP tanpa geser ke samping: jangan pakai `overflow-x-auto` untuk filter, tab, tabel, atau gambar. Filter/tab dibuat satu baris (nama pendek di HP) atau grid; tabel `Compare` di Simulasi jadi kartu di bawah `sm`; gambar SVG simulasi punya tata letak rapat (`useNarrow`). Cek di lebar 320 dan 360 px.
+- Panduan PDF (public/Panduan_Jarecom.pdf) dibuat dari screenshot asli aplikasi; perbarui setiap tampilan berubah.
 - Tanpa emoji; pakai ikon dari src/components/icons.tsx
 - Bahasa UI: Indonesia. Penamaan: "Level 1" sampai "Level 11", judul sesuai file materi.
 - Token warna di tailwind.config.js; teks bantu minimal 14 px; area sentuh minimal 44 px

@@ -64,20 +64,22 @@ Aplikasi dirancang untuk persona **Budi**, mahasiswa Informatika semester awal y
 
 | Menu | Isi |
 | --- | --- |
-| **Beranda** | Kartu *Lanjutkan belajar*, rekomendasi, dan peta 11 level. Netty, maskot Jar'ecom, menyapa dan bereaksi. |
-| **Materi** | Jalur sub-topik bergaya gim per level, cek pemahaman di setiap sub-topik, *Penjelasan lengkap* (cara kerja, analogi, contoh, istilah) dan contoh soal bertahap, diagram untuk topik visual, dan peti fakta jaringan. |
+| **Beranda** | Kartu *Lanjutkan belajar* (ungu saat kuis siap), rekomendasi, dan peta level bertitik tebal. Netty, maskot Jar'ecom, menyapa dan bereaksi. |
+| **Materi** | Video ringkasan 2 menit di awal tiap level (bab, *Coba pikir*, transkrip), jalur sub-topik bergaya gim yang disambung kabel, cek pemahaman di setiap sub-topik, *Penjelasan lengkap* (cara kerja, analogi, contoh, istilah) dan contoh soal bertahap, diagram untuk topik visual, dan peti fakta jaringan. |
 | **Kuis** | 10 soal per level, lulus dengan skor 70. Jawaban diperiksa server dan jawaban pertama langsung terkunci. |
 | **Lab** | Tab **Rakit**: 12 misi bergaya Packet Tracer (topologi, kabel, hub vs switch, IP, subnet, router, troubleshooting, proyek kantor). Tab **Simulasi**: 5 gambar interaktif (kabel, OSI vs TCP/IP, hub/switch/router, IP biner, kalkulator subnet). |
-| **Progres** | XP, cincin persentase, peta panas 11 level, lencana, dan riwayat XP. |
+| **Progres** | Kartu XP, level, dan lencana, riwayat terbaru, peta panas 11 level, tab Lencana, dan tab Riwayat. |
 | **Menu akun** | Profil (kartu pencapaian, tema, ukuran teks, suara, hapus akun), Bantuan, dan Kredit. |
 
 **Yang membuatnya nyaman dipakai**
 
-- **Tur panduan** 8 langkah saat pertama masuk, dan **tur Lab** 5 langkah saat pertama membuka misi. Bisa didengarkan dan diulang.
+- **Onboarding**: logo beranimasi, dua slide dan satu soal contoh sebelum daftar, konfirmasi email, sambutan Netty.
+- **Tur panduan** 4 langkah (bersuara) setelah cek pemahaman pertama, dan **tur Lab** 5 langkah saat pertama membuka misi. Bisa didengarkan dan diulang.
 - **Alat Lab muncul bertahap**: kabel manual dari Misi 7, Hub dan mode Simulation dari Misi 8, Router dari Misi 10. Tombol *Semua alat* tetap tersedia.
 - **Progres tidak hilang**: materi melanjutkan dari sub-topik terakhir, pekerjaan Lab tersimpan otomatis per misi, misi yang selesai tersimpan di akun, dan keluar di tengah kuis selalu ditanya dulu.
-- **Tombol kembali mengingat asal**: dari Materi ke Simulasi lalu kembali, pengguna mendarat lagi di sub-topik yang sama. Bar atas selalu menampilkan judul halaman.
+- **Tombol kembali mengingat asal**: dari Materi ke Simulasi lalu kembali, pengguna mendarat lagi di sub-topik yang sama. Bar atas menampilkan kartu Level, XP, dan Lencana.
 - **Undo dan Ctrl+Z** di Lab, konfirmasi sebelum Reset dan keluar kuis.
+- **Tampilan tebal ala Duolingo** (v2.2): tombol, kartu, dan pilihan jawaban beralas dan turun saat ditekan; di HP semua filter, tabel, dan gambar muat tanpa digeser.
 - **Mode gelap**, tiga ukuran teks, mode kurangi animasi, dan *Netty diam*.
 - **PWA**: bisa dipasang seperti aplikasi biasa dan dibuka saat koneksi putus. Saat ada versi baru, muncul kartu *Versi baru tersedia* dan pengguna memilih kapan memuat ulang.
 - **Aksesibilitas**: diaudit dengan axe-core di 17 halaman dalam mode terang dan gelap (0 pelanggaran), area sentuh minimal 44 px.
@@ -177,7 +179,7 @@ npm run dev        # http://localhost:5173
 | Perintah | Fungsi |
 | --- | --- |
 | `npm run dev` | Server pengembangan |
-| `npm test` | 42 tes aturan XP, unlock, isi materi, tombol kembali, dan logika Lab |
+| `npm test` | 61 tes aturan XP, unlock, isi materi, onboarding, tombol kembali, dan logika Lab |
 | `npm run build` | Build produksi + service worker PWA ke `dist/` |
 | `npm run preview` | Mencoba hasil build di http://localhost:4173 |
 | `npm run seed:sql` | Membuat ulang `supabase/seed.sql` dari `src/content/level-N.json` |
