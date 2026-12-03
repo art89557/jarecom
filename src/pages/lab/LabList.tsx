@@ -28,45 +28,45 @@ export function LabList() {
     <div className="flex flex-col gap-6">
       <LabTabs />
       <h1 className="sr-only">Lab Topologi: rakit jaringan seperti di Cisco Packet Tracer</h1>
-      <div className="flex flex-col gap-4 rounded-[20px] bg-primary-soft px-4 py-3 sm:flex-row sm:items-center md:px-5">
+      <div className="flex flex-col gap-4 rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 py-3 sm:flex-row sm:items-center md:px-5">
         <div className="min-w-0 flex-1"><Netty pose={pose} say={say} size={84} lines={['Di Lab tidak ada kabel yang bisa putus beneran.', 'Ingat: PC ke PC pakai kabel cross.', 'Klik misi yang terbuka untuk mulai.']} /></div>
         <div className="flex shrink-0 flex-col gap-1.5 sm:w-[220px]">
           <span className="text-[15px] text-[#33415A]"><b className="text-ink">{done.length} dari {MISSIONS.length}</b> misi selesai</span>
-          <span className="h-2.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuemin={0} aria-valuemax={MISSIONS.length} aria-valuenow={done.length} aria-label="Misi lab selesai"><span className="block h-full rounded-full bg-primary" style={{ width: `${(done.length / MISSIONS.length) * 100}%` }} /></span>
+          <span className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={MISSIONS.length} aria-valuenow={done.length} aria-label="Misi lab selesai"><span className="block h-full rounded-full bg-primary" style={{ width: `${(done.length / MISSIONS.length) * 100}%` }} /></span>
         </div>
       </div>
-      <div role="tablist" aria-label="Kelompok misi" className="-mx-1 flex gap-1 overflow-x-auto px-1">
+      <div role="tablist" aria-label="Kelompok misi" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {tabs.map(([k, t]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`min-h-[44px] shrink-0 rounded-xl px-4 text-[15px] font-semibold ${tab === k ? 'bg-ink text-white' : 'bg-white text-ink-soft border border-line hover:border-primary'}`}>{t}</button>
+            className={`min-h-[44px] shrink-0 rounded-xl border-2 border-b-4 px-4 text-[15px] font-bold transition active:translate-y-[2px] active:border-b-2 ${tab === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink-soft hover:border-[#A9BEFB]'}`}>{t}</button>
         ))}
       </div>
       {GROUPS.filter(([g]) => tab === 'semua' || g === tab).map(([g, gt]) => (
       <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-3">
         <h2 id={`g-${g}`} className="text-[20px] font-bold">{gt}</h2>
-      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-2.5 md:gap-3 xl:grid-cols-3">
         {MISSIONS.filter((m) => m.group === g).map((m) => {
           const ok = done.includes(m.n), open = labOpen(done, m.n)
           const tn = ok ? 'done' : open ? 'open' : 'lock'
           const body = (
             <>
-              <span className={`paper block h-[118px] w-full ${ok ? 'bg-pass-soft' : open ? 'bg-primary-soft' : 'bg-white'}`}><LabThumb n={m.n} t={tn} /></span>
-              <span className="flex flex-col gap-1 p-4">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold uppercase tracking-wider text-ink-soft">Misi {m.n}</span>
+              <span className={`paper block h-[96px] w-full border-b-2 border-line md:h-[118px] ${ok ? 'bg-pass-soft' : open ? 'bg-primary-soft' : 'bg-white'}`}><LabThumb n={m.n} t={tn} /></span>
+              <span className="flex flex-col gap-1 p-3 md:p-4">
+                <span className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-sm font-extrabold text-ink-soft">Misi {m.n}</span>
                   <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-sm font-bold ${ok ? 'bg-pass-soft text-pass' : open ? 'bg-primary text-white' : 'text-ink-soft'}`}>{ok ? <><Icon name="check" size={14} sw={3} />Selesai</> : open ? 'Mulai' : <><Icon name="lock" size={14} />Terkunci</>}</span>
                 </span>
-                <span className="text-[18px] font-bold">{m.title}</span>
-                <span className="text-[15px] leading-snug text-[#33415A]">{m.goal}</span>
+                <span className="text-base font-bold leading-snug md:text-[18px]">{m.title}</span>
+                <span className="hidden text-[15px] leading-snug text-[#33415A] sm:block">{m.goal}</span>
               </span>
             </>
           )
-          const cls = `flex h-full flex-col overflow-hidden rounded-[18px] border-[1.5px] bg-white text-left transition${nextM?.n === m.n ? ' ring-2 ring-primary' : ''}`
+          const cls = `flex h-full flex-col overflow-hidden rounded-[18px] border-2 border-b-[5px] bg-white text-left transition${nextM?.n === m.n ? ' border-[#A9BEFB]' : ''}`
           return (
             <li key={m.n}>
               {open
-                ? <Link to={`/lab/${m.n}`} className={`${cls} border-line hover:-translate-y-0.5 hover:border-primary hover:shadow-md`}>{body}</Link>
-                : <div aria-disabled="true" className={`${cls} border-dashed border-[#CBD5E1] bg-[#FAFBFD]`}>{body}</div>}
+                ? <Link to={`/lab/${m.n}`} className={`${cls} ${nextM?.n === m.n ? '' : 'border-line'} hover:border-[#A9BEFB] active:translate-y-[3px] active:border-b-2`}>{body}</Link>
+                : <div aria-disabled="true" className={`${cls} border-line opacity-80`}>{body}</div>}
             </li>
           )
         })}

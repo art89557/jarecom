@@ -166,9 +166,9 @@ const EV: Record<XpEvent['type'], { icon: IconName; bg: string; fg: string; labe
 function EventRow({ e, progress }: { e: XpEvent; progress: Progress }) {
   const m = EV[e.type]
   return (
-    <div className="flex items-center gap-3 px-4 py-3 [&+&]:border-t [&+&]:border-[#E6EAF1]">
+    <div className="flex items-center gap-3 px-4 py-3 [&+&]:border-t-2 [&+&]:border-[#EEF1F6]">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: m.bg, color: m.fg }}><Icon name={m.icon} size={22} sw={2.2} /></span>
-      <div className="min-w-0 flex-1"><div className="text-[15px] font-semibold leading-snug">{m.label(e.level, progress)}</div><div className="help">Level {e.level} · {m.sub}</div></div>
+      <div className="min-w-0 flex-1"><div className="text-[15px] font-bold leading-snug">{m.label(e.level, progress)}</div><div className="help">Level {e.level} · {m.sub}</div></div>
       <span className="inline-flex items-center gap-1 rounded-full bg-xp-soft px-2.5 py-1 text-[15px] font-bold text-xp"><Icon name="zap" size={14} sw={2.4} fill="#F5B301" />+{e.xp}</span>
     </div>
   )
@@ -189,11 +189,11 @@ function Riwayat({ progress, aside }: { progress: Progress; aside?: boolean }) {
   }
   const summary = (
     <section className="card flex flex-col gap-3 p-4">
-      <div className="flex items-baseline justify-between"><span className="text-[17px] font-bold">Total {progress.xp} XP</span><span className="help">dari {ev.length} kejadian</span></div>
-      <div className="flex h-3 gap-0.5 overflow-hidden rounded-md bg-line" role="img" aria-label={parts.map(([t, v]) => `${t} ${v}`).join(', ')}>
+      <div className="flex items-baseline justify-between"><span className="font-display text-[24px] font-bold text-xp">{progress.xp} XP</span><span className="help">dari {ev.length} kejadian</span></div>
+      <div className="flex h-3.5 gap-[3px] overflow-hidden rounded-full bg-line" role="img" aria-label={parts.map(([t, v]) => `${t} ${v}`).join(', ')}>
         {parts.map(([t, v, c]) => v > 0 ? <span key={t} style={{ flex: v, background: c }} /> : null)}
       </div>
-      <div className="flex flex-col gap-2">{parts.map(([t, v, c]) => <div key={t} className="flex items-center gap-2 text-[15px]"><span className="h-3 w-3 rounded" style={{ background: c }} /><span className="flex-1">{t}</span><b>{v} XP</b></div>)}</div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5">{parts.map(([t, v, c]) => <div key={t} className="flex items-center gap-1.5 text-sm font-bold text-[#33415A]"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: c }} />{t} {v}</div>)}</div>
     </section>
   )
   const list = ev.length === 0 ? (
@@ -247,22 +247,19 @@ export default function ProgressPage({ tab }: { tab: 'ringkasan' | 'lencana' | '
       </nav>
 
       {tab === 'lencana' && (
-        <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start">
+        <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
           <div className="min-w-0 flex-1">
-            <div className="card flex items-center gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FACC15] text-[#7A4B00]"><Icon name="award" size={26} sw={2.4} /></span>
-              <div><div className="text-[17px] font-bold">{got} dari 11 lencana</div><div className="help">Lulus kuis untuk meraih lencana Level. Skor 100 menambah bintang emas.</div></div>
-            </div>
-            <ul className="mt-4 grid grid-cols-3 gap-2.5 md:grid-cols-4">
+            <div className="flex items-baseline justify-between gap-3 px-1"><b className="text-base">{got} dari 11 lencana</b><span className="help">Ketuk untuk detail</span></div>
+            <ul className="mt-2 grid grid-cols-4 gap-1">
               {LEVELS.map((l) => {
                 const st = badgeState(l.level, progress)
                 return (
                   <li key={l.level}>
                     <button type="button" onClick={() => setBadgeSel(l.level)} aria-pressed={badgeSel === l.level}
-                      className={`flex w-full flex-col items-center gap-1.5 rounded-2xl px-1 py-2 text-center transition hover:bg-[#E4E9F2] ${badgeSel === l.level ? 'bg-primary-soft' : ''}`}>
-                      <LevelBadge level={l.level} state={st} size={88} />
-                      <span className={`text-sm font-semibold ${st === 'off' ? 'text-ink-soft' : ''}`}>Level {l.level}</span>
-                      <span className="text-sm leading-tight text-ink-soft">{SHORT[l.level - 1]}</span>
+                      className={`flex w-full flex-col items-center gap-1 rounded-2xl border-2 px-0.5 py-1.5 text-center transition hover:bg-muted ${badgeSel === l.level ? 'border-[#A9BEFB] bg-primary-soft' : 'border-transparent'}`}>
+                      <LevelBadge level={l.level} state={st} size={64} />
+                      <span className={`text-[13px] font-extrabold ${st === 'off' ? 'text-ink-soft' : ''}`}>Level {l.level}</span>
+                      <span className="text-xs leading-tight text-ink-soft">{SHORT[l.level - 1]}</span>
                       <span className="sr-only">{`, ${l.judul}: ${st === 'gold' ? 'lencana diraih dengan skor 100' : st === 'got' ? 'lencana diraih' : 'lencana belum diraih'}`}</span>
                     </button>
                   </li>
@@ -270,11 +267,14 @@ export default function ProgressPage({ tab }: { tab: 'ringkasan' | 'lencana' | '
               })}
             </ul>
           </div>
-          <aside className="card flex flex-col items-center gap-2 text-center md:w-[320px] md:shrink-0" aria-live="polite">
-            <LevelBadge level={cur.level} state={curState} size={140} />
-            <div className="text-sm font-semibold tracking-wide text-ink-soft">LEVEL {cur.level}</div>
-            <h2 className="text-xl font-bold">{cur.judul}</h2>
-            <p className="help">{curState === 'gold' ? 'Diraih dengan skor sempurna.' : curState === 'got' ? 'Diraih. Ulangi kuis dan raih skor 100 untuk bintang emas.' : 'Belum diraih. Lulus kuis Level ini (skor 70 atau lebih). Kuis boleh diulang.'}</p>
+          <aside className="card order-first flex items-center gap-3.5 p-3.5 md:order-none md:w-[320px] md:shrink-0 md:flex-col md:p-5 md:text-center" aria-live="polite">
+            <span className="shrink-0 md:hidden"><LevelBadge level={cur.level} state={curState} size={84} /></span>
+            <span className="hidden md:block"><LevelBadge level={cur.level} state={curState} size={140} /></span>
+            <div className="min-w-0">
+              <div className="text-[13px] font-extrabold text-ink-soft">LEVEL {cur.level} · {curState === 'gold' ? 'EMAS' : curState === 'got' ? 'LULUS' : 'BELUM'}</div>
+              <h2 className="text-[17px] font-bold leading-snug md:text-xl">{cur.judul}</h2>
+              <p className="help leading-snug">{curState === 'gold' ? 'Diraih dengan skor sempurna.' : curState === 'got' ? `Skor terbaik ${bestScore(cur.level, progress) ?? '-'}. Ulangi kuis dan raih 100 untuk bintang emas.` : 'Belum diraih. Lulus kuis Level ini (skor 70 atau lebih).'}</p>
+            </div>
           </aside>
         </div>
       )}

@@ -44,18 +44,18 @@ export function SimList() {
     <div className="flex flex-col gap-5">
       <LabTabs />
       <h1 className="sr-only">Simulasi: gambar interaktif untuk membandingkan konsep jaringan</h1>
-      <div className="flex items-center gap-4 rounded-[20px] bg-pass-soft px-4 py-3 md:px-5">
+      <div className="flex items-center gap-4 rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 py-3 md:px-5">
         <Netty pose="berpikir" size={84} say="Bingung bedanya straight dan cross? Coba simulasi kabel dulu." lines={['Semua simulasi bisa diutak-atik, tidak ada yang rusak.', 'Kalkulator Subnet cocok untuk Level 6.', 'Klik bit-nya, angka desimalnya ikut berubah.']} />
       </div>
-      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-2.5 md:gap-3 xl:grid-cols-3">
         {SIMS.map((s) => (
           <li key={s.slug}>
-            <Link to={`/simulasi/${s.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-              <span className={`paper block h-[130px] w-full px-4 py-3 ${SIM_BG[s.slug] ?? 'bg-primary-soft'}`}><SimThumb slug={s.slug} /></span>
-              <span className="flex flex-col gap-1.5 p-4">
-                <span className="text-sm font-bold uppercase tracking-wider text-ink-soft">{s.level}</span>
-                <span className="text-[18px] font-bold">{s.title}</span>
-                <span className="text-[15px] leading-snug text-[#33415A]">{s.desc}</span>
+            <Link to={`/simulasi/${s.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[18px] border-2 border-b-[5px] border-line bg-white transition hover:border-[#A9BEFB] active:translate-y-[3px] active:border-b-2">
+              <span className={`paper block h-[100px] w-full border-b-2 border-line px-3 py-2 md:h-[130px] md:px-4 md:py-3 ${SIM_BG[s.slug] ?? 'bg-primary-soft'}`}><SimThumb slug={s.slug} /></span>
+              <span className="flex flex-col gap-1 p-3 md:p-4">
+                <span className="text-sm font-extrabold text-ink-soft">{s.level}</span>
+                <span className="text-base font-bold leading-snug md:text-[18px]">{s.title}</span>
+                <span className="hidden text-[15px] leading-snug text-[#33415A] sm:block">{s.desc}</span>
               </span>
             </Link>
           </li>
@@ -506,11 +506,19 @@ function Subnet() {
       <Card>
         <div className="flex flex-wrap items-end gap-4">
           <label className="flex flex-col gap-1 text-[14px] font-semibold">IP Address
-            <input value={ipS} onChange={(e) => setIpS(e.target.value)} inputMode="decimal" aria-invalid={ip === null} className={`min-h-[44px] w-48 rounded-xl border-2 px-3 font-mono text-[16px] ${ip === null ? 'border-[#DC2626]' : 'border-line'}`} />
+            <input value={ipS} onChange={(e) => setIpS(e.target.value)} inputMode="decimal" aria-invalid={ip === null} className={`field w-48 font-mono ${ip === null ? 'err' : ''}`} />
           </label>
-          <label className="flex min-w-[240px] flex-1 flex-col gap-1 text-[14px] font-semibold">Prefix: /{pre}
-            <input type="range" min={8} max={30} value={pre} onChange={(e) => setPre(+e.target.value)} className="h-11 accent-[#2457F5]" aria-valuetext={`/${pre}`} />
-          </label>
+          <div className="flex min-w-[240px] flex-1 flex-col gap-1.5">
+            <label htmlFor="pre" className="text-[14px] font-semibold">Prefix: /{pre}</label>
+            {/* Pilihan cepat prefix yang paling sering dipakai; slider untuk /8 sampai /30. */}
+            <div className="flex gap-1.5" role="group" aria-label="Pilih prefix cepat">
+              {[24, 25, 26, 27, 28].map((p) => (
+                <button key={p} type="button" aria-pressed={pre === p} onClick={() => setPre(p)}
+                  className={`min-h-[46px] flex-1 rounded-xl border-2 border-b-4 font-display text-[17px] font-bold transition active:translate-y-[2px] active:border-b-2 ${pre === p ? 'border-[#1B44C4] bg-primary text-white' : 'border-line bg-white text-ink'}`}>/{p}</button>
+              ))}
+            </div>
+            <input id="pre" type="range" min={8} max={30} value={pre} onChange={(e) => setPre(+e.target.value)} className="h-11 accent-[#2457F5]" aria-valuetext={`/${pre}`} />
+          </div>
         </div>
         {ip === null ? <p className="mt-3 text-[15px] text-[#B91C1C]">Format IP: empat angka 0-255 dipisah titik.</p> : r && (
           <>

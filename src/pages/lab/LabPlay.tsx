@@ -285,13 +285,13 @@ function Mission() {
       <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
         <div className="flex flex-col gap-4 lg:row-span-2">
         {/* Instructions: seperti jendela Activity di Packet Tracer */}
-        <section aria-labelledby="ins" className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-4">
+        <section aria-labelledby="ins" className="flex flex-col gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4">
           <h2 id="ins" data-tour="lab-ins" className="text-[18px] font-bold">Instructions <span className="text-[14px] font-medium text-ink-soft">· petunjuk misi</span></h2>
           <p className="text-[15px] leading-snug text-[#33415A]">{m.goal}</p>
           <Netty pose={mood[0]} say={mood[1]} size={64} lines={['Aku pantau kabelnya.', 'Pelan-pelan saja.']} />
           <div>
             <p className="text-[14px] font-bold">Completion: {pct}%</p>
-            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#E2E8F0]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Completion"><div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
+            <div className="mt-1 h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Completion"><div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
           </div>
           <ol className="flex flex-col gap-1">
             {m.steps.map((s, i) => (
@@ -316,7 +316,7 @@ function Mission() {
         </section>
 
         {/* Daftar PDU dan Event List */}
-        <section aria-labelledby="pdu" className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-4">
+        <section aria-labelledby="pdu" className="flex flex-col gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4">
           <h2 id="pdu" className="text-[18px] font-bold">PDU List <span className="text-[14px] font-medium text-ink-soft">· hasil ping</span></h2>
           {pdus.length === 0 ? <p className="help">Belum ada PDU. Pilih Add Simple PDU, klik PC pengirim lalu PC tujuan.</p> : (
             <ul className="flex flex-col gap-1.5">
@@ -335,14 +335,14 @@ function Mission() {
         </section>
         </div>
         {/* Area kerja */}
-        <section aria-label="Area kerja" className="order-first flex min-w-0 flex-col rounded-[18px] border-[1.5px] border-line bg-white lg:order-none lg:overflow-hidden">
+        <section aria-label="Area kerja" className="order-first flex min-w-0 flex-col rounded-[18px] border-2 border-b-[5px] border-line bg-white lg:order-none lg:overflow-hidden">
           <div className="flex items-center gap-2 overflow-x-auto border-b border-line p-2.5 lg:flex-wrap">
             <ToolBtn on={tool === 'select'} onClick={() => pick('select')} label="Select"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 3l14 8-6 2-3 6z" /></svg></ToolBtn>
             <ToolBtn on={tool === 'delete'} onClick={() => pick('delete')} label="Delete"><Icon name="x" size={18} sw={2.6} /></ToolBtn>
             <span data-tour="lab-pdu" className="inline-flex shrink-0"><ToolBtn on={tool === 'pdu'} onClick={() => pick('pdu')} label="Add Simple PDU"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></ToolBtn></span>
-            {show.sim && <span className="ml-auto inline-flex shrink-0 overflow-hidden rounded-xl border border-line" role="group" aria-label="Mode">
+            {show.sim && <span className="ml-auto inline-flex shrink-0 gap-1 rounded-xl bg-muted p-[3px]" role="group" aria-label="Mode">
               {(['realtime', 'sim'] as const).map((k) => (
-                <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(k); setAnim(null) }} className={`min-h-[44px] px-3.5 text-[14px] font-semibold ${mode === k ? 'bg-primary text-white' : 'bg-white text-ink'}`}>{k === 'realtime' ? 'Realtime' : 'Simulation'}</button>
+                <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(k); setAnim(null) }} className={`min-h-[40px] rounded-lg px-3 text-[14px] ${mode === k ? 'bg-white font-extrabold text-primary shadow-[0_2px_0_#DDE3EC]' : 'font-bold text-ink-soft'}`}>{k === 'realtime' ? 'Realtime' : 'Simulation'}</button>
               ))}
             </span>}
           </div>
@@ -385,7 +385,7 @@ function Mission() {
                   onPointerDown={(e) => down(e, d.id)} onClick={() => { if (!wasDrag()) devClick(d.id) }}
                   className="absolute z-[2] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-xl p-1"
                   style={{ left: `${(d.x / W) * 100}%`, top: `${(d.y / H) * 100}%` }}>
-                  <span className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 ${core ? 'border-primary bg-[#E8EEFE] text-primary' : 'border-[#CBD5E1] bg-white text-ink'} ${sel ? 'ring-4 ring-[#F59E0B]' : ''} ${d.on ? '' : 'opacity-45 grayscale'}`}><DevIcon t={d.type} /></span>
+                  <span className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-[5px] ${core ? 'border-primary bg-[#E8EEFE] text-primary' : 'border-[#CBD5E1] bg-white text-ink'} ${sel ? 'ring-4 ring-[#F59E0B]' : ''} ${d.on ? '' : 'opacity-45 grayscale'}`}><DevIcon t={d.type} /></span>
                   <span className="rounded-md bg-white/90 px-1.5 text-[14px] font-bold leading-tight">{d.name}</span>
                 </button>)
             })}
@@ -412,7 +412,7 @@ function Mission() {
           <div data-tour="lab-palet" className="sticky bottom-[env(safe-area-inset-bottom)] z-10 flex flex-col gap-2 rounded-b-[18px] border-t border-line bg-white p-2.5 shadow-[0_-6px_16px_rgba(15,27,45,.08)] lg:static lg:shadow-none">
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap" role="group" aria-label="Kategori perangkat">
               {([['network', 'Network Devices'], ['end', 'End Devices'], ['conn', 'Connections']] as const).map(([k, t]) => (
-                <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border px-3 text-[14px] font-bold ${cat === k ? 'border-ink bg-ink text-white' : 'border-line bg-white'}`}>{t}</button>
+                <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-3.5 text-[14px] font-extrabold ${cat === k ? 'bg-ink text-white' : 'bg-muted text-[#33415A]'}`}>{t}</button>
               ))}
               <button type="button" aria-pressed={allTools} onClick={() => setAllTools((v) => !v)} title="Tampilkan semua perangkat dan kabel, bukan hanya yang dipakai misi ini"
                 className={`ml-auto min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-3 text-[14px] font-semibold ${allTools ? 'bg-primary-soft text-[#1B46D1]' : 'text-ink-soft hover:bg-muted'}`}>{allTools ? 'Alat misi ini saja' : 'Semua alat'}</button>
@@ -421,7 +421,7 @@ function Mission() {
               {cat === 'network' && (['router', 'switch', 'hub'] as DevType[]).filter((t) => (t !== 'router' || show.router) && (t !== 'hub' || show.hub)).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}
               {cat === 'end' && (['pc', 'laptop'] as DevType[]).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}
               {cat === 'conn' && ([['auto', 'Automatic', 'Pilih jenis otomatis'], ['straight', 'Copper Straight-Through', 'Kabel lurus'], ['cross', 'Copper Cross-Over', 'Kabel silang']] as const).filter(([k]) => k === 'auto' || show.manual).map(([k, t, sub]) => (
-                <button key={k} type="button" aria-pressed={tool === 'cable' && cableKind === k} onClick={() => { pick('cable'); setCableKind(k) }} className={`flex min-h-[52px] shrink-0 items-center gap-2 rounded-xl border-2 px-3 text-left ${tool === 'cable' && cableKind === k ? 'border-primary bg-primary-soft' : 'border-line bg-white'}`}>
+                <button key={k} type="button" aria-pressed={tool === 'cable' && cableKind === k} onClick={() => { pick('cable'); setCableKind(k) }} className={`flex min-h-[52px] shrink-0 items-center gap-2 rounded-xl border-2 border-b-4 px-3 text-left ${tool === 'cable' && cableKind === k ? 'border-[#A9BEFB] bg-primary-soft' : 'border-line bg-white'}`}>
                   {k === 'auto' ? <Icon name="zap" size={22} /> : <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden><path d={k === 'straight' ? 'M2 20 24 2' : 'M2 20 24 2'} stroke="#0F172A" strokeWidth="2.4" strokeDasharray={k === 'cross' ? '4 3' : undefined} /></svg>}
                   <span><span className="block text-[14px] font-bold">{t}</span><span className="block text-[14px] text-ink-soft">{sub}</span></span>
                 </button>

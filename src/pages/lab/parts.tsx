@@ -31,7 +31,7 @@ export function hopText(n: Net, prev: string | undefined, at: string, next: stri
 /** Tombol alat dengan label Packet Tracer dan keterangan kecil opsional. */
 export function ToolBtn({ on = false, onClick, label, short, stack = false, sub, disabled = false, children }: { on?: boolean; onClick: () => void; label: string; /** label pendek untuk layar sempit */ short?: string; /** ponsel: ikon di atas label, lebar dibagi rata */ stack?: boolean; sub?: string; disabled?: boolean; children: ReactNode }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} title={sub} disabled={disabled} className={`flex min-h-[44px] items-center whitespace-nowrap rounded-xl border text-[14px] font-semibold ${stack ? 'min-w-0 flex-1 flex-col justify-center gap-0.5 px-1 py-1.5 sm:flex-none sm:flex-row sm:gap-2 sm:px-3 sm:py-0' : 'shrink-0 gap-2 px-3'} disabled:cursor-not-allowed disabled:opacity-45 ${on ? 'border-primary bg-primary text-white' : 'border-line bg-white text-ink hover:bg-muted'}`}>
+    <button type="button" aria-pressed={on} onClick={onClick} title={sub} disabled={disabled} className={`flex min-h-[44px] items-center whitespace-nowrap rounded-xl border-2 border-b-4 text-[14px] font-bold transition active:translate-y-[2px] active:border-b-2 ${stack ? 'min-w-0 flex-1 flex-col justify-center gap-0.5 px-1 py-1.5 sm:flex-none sm:flex-row sm:gap-2 sm:px-3 sm:py-0' : 'shrink-0 gap-2 px-3'} disabled:cursor-not-allowed disabled:opacity-45 ${on ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink hover:bg-muted'}`}>
       {children}{short ? <><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span></> : label}
     </button>
   )
@@ -40,7 +40,7 @@ export function ToolBtn({ on = false, onClick, label, short, stack = false, sub,
 /** Satu perangkat di palet. */
 export function PaletteBtn({ t, on, onClick }: { t: DevType; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className={`flex min-h-[52px] shrink-0 items-center gap-2 rounded-xl border-2 px-3 text-left ${on ? 'border-primary bg-primary-soft text-primary' : 'border-line bg-white'}`}>
+    <button type="button" aria-pressed={on} onClick={onClick} className={`flex min-h-[52px] shrink-0 items-center gap-2 rounded-xl border-2 border-b-4 px-3 text-left ${on ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white'}`}>
       <DevIcon t={t} /><span><span className="block text-[14px] font-bold text-ink">{t === 'switch' ? 'Switch 2960' : t === 'router' ? 'Router 1941' : MODEL[t]}</span><span className="block text-[14px] text-ink-soft">{LABEL[t]}</span></span>
     </button>
   )

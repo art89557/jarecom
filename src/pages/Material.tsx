@@ -12,7 +12,8 @@ import { getAnsweredCheck, getVideoDone, setVideoDone, videoLocks, getDoneSubtop
 import { play } from '../lib/sound'
 import { useApp } from '../state'
 import { useFromHere } from '../lib/backlink'
-import { Icon, type IconName } from '../components/icons'
+import { Icon } from '../components/icons'
+import { EndChip, EndHead, EndScreen, ResultPill } from '../components/Celebrate'
 import { Back, ErrorMsg, Netty, XpBadge } from '../components/ui'
 import { Diagram } from '../components/Art'
 import { ContohSoalBertahap, PenjelasanLengkap } from '../components/Penjelasan'
@@ -221,17 +222,6 @@ export default function Material() {
   )
 }
 
-// Data konfeti layar selesai: posisi, ukuran, jeda, durasi, warna, dan bentuk (bulat/persegi) dihitung tetap dari indeks (tanpa acak)
-// supaya tampilan sama setiap kali. Animasi jatuhnya ada di index.css (`fall`).
-const CONFETTI = Array.from({ length: 22 }, (_, i) => ({
-  x: (i * 37 + 11) % 96 + 2,
-  s: 8 + ((i * 5) % 7),
-  d: ((i * 13) % 30) / 10,
-  t: 3 + ((i * 7) % 25) / 10,
-  c: ['#FACC15', '#FFFFFF', '#7FE3B5', '#9CB4FF', '#F5B301'][i % 5],
-  r: i % 3 === 0
-}))
-
 /** Layar "Materi selesai!" (/materi/:n/selesai): XP yang didapat, progres level, dan ajakan mengerjakan kuis. */
 export function Done() {
   const n = Number(useParams().n)
@@ -248,47 +238,35 @@ export function Done() {
   if (!lv) return <Navigate to="/materi" replace />
   // XP dibawa dari halaman sebelumnya lewat state router; 0 jika halaman dibuka langsung.
   const xp = (history.state?.usr as { xp?: number } | null)?.xp ?? 0
-  // Kotak statistik kecil (ikon, nilai, label).
-  const stat = (icon: IconName, v: string, l: string) => (
-    <div className="flex flex-1 flex-col items-center gap-1 rounded-2xl bg-white/15 px-2 py-3.5">
-      <Icon name={icon} size={22} sw={2.2} /><b className="font-display text-xl">{v}</b><span className="text-sm opacity-90">{l}</span>
-    </div>
-  )
+  const pct = levelPct(n, progress)
   return (
-    <div className="relative mx-auto mt-2 flex max-w-md flex-col items-center gap-3.5 overflow-hidden rounded-[28px] bg-primary px-6 pb-6 pt-8 text-center text-white">
-      {CONFETTI.map((c, i) => (
-        <span key={i} aria-hidden="true" className="pointer-events-none absolute top-0" style={{ left: `${c.x}%`, width: c.s, height: c.r ? c.s : c.s * 2, borderRadius: c.r ? '50%' : 2, background: c.c, animation: `fall ${c.t}s linear ${c.d}s infinite` }} />
-      ))}
-      <div className="bob relative flex h-[210px] w-[210px] items-center justify-center rounded-[36px] bg-white/15"><Netty pose="rayakan" size={180} label="Netty merayakan" /></div>
-      <p className="relative text-sm font-semibold tracking-wide opacity-90">LEVEL {n} · {lv.judul.toUpperCase()}</p>
-      <h1 className="rise relative text-[34px] font-bold tracking-tight">Materi selesai!</h1>
-      {xp > 0 && (
-        <span className="pop relative inline-flex min-h-[56px] items-center gap-2.5 rounded-full bg-xp-soft px-6 font-display text-[28px] font-bold text-xp"><Icon name="zap" size={28} sw={2.2} fill="#F5B301" />+{xp} XP</span>
-      )}
-      <div className="relative flex w-full flex-col gap-1.5">
-        <div className="flex justify-between text-sm font-semibold"><span>Progres Level {n}</span><span>{levelPct(n, progress)}%</span></div>
-        <div className="h-3 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={levelPct(n, progress)}>
-          <div className="h-full rounded-full bg-[#FACC15]" style={{ width: `${levelPct(n, progress)}%`, animation: 'grow 1.2s ease-out both' }} />
+    <EndScreen confetti>
+      <EndHead art={<span className="bob"><Netty pose="rayakan" size={140} label="Netty merayakan" /></span>} label={`Level ${n} · ${lv.judul}`} title="Materi selesai!"
+        pill={xp > 0 ? <ResultPill tone="xp">+{xp} XP</ResultPill> : <ResultPill tone="pass">Sub-topik {lv.subtopik.length}/{lv.subtopik.length}</ResultPill>} />
+      <section className="card relative flex flex-col gap-2.5 p-3.5">
+        <div className="flex justify-between text-[15px] font-extrabold"><span>Progres Level {n}</span><span className="text-primary">{pct}%</span></div>
+        <div className="h-3.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Progres Level ${n}`}>
+          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%`, animation: 'grow 1.2s ease-out both' }} />
         </div>
-      </div>
+        <div className="flex gap-2"><EndChip icon="check" tone="pass">Materi</EndChip>{progress.passed.includes(n) ? <EndChip icon="check" tone="pass">Kuis lulus</EndChip> : <EndChip icon="help" tone="quiz">Kuis menunggu</EndChip>}</div>
+      </section>
       {pasang && (
-        <section aria-labelledby="pasang-judul" className="relative flex w-full flex-col gap-3 rounded-2xl bg-white p-4 text-left text-ink">
-          <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary"><Icon name="phone" size={24} sw={2.2} /></span>
-            <div><h2 id="pasang-judul" className="text-lg font-bold">Pasang Jar’ecom di HP</h2><p className="help">Buka langsung dari layar utama, tanpa cari tab.</p></div>
+        <section aria-labelledby="pasang-judul" className="card relative flex flex-col gap-3 p-3.5">
+          <div className="flex items-center gap-3">
+            <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary"><Icon name="phone" size={22} sw={2.2} /></span>
+            <div><h2 id="pasang-judul" className="text-base font-bold">Pasang Jar’ecom di HP</h2><p className="help leading-snug">Buka langsung dari layar utama, tanpa cari tab.</p></div>
           </div>
           <div className="flex gap-2">
-            <button type="button" className="btn flex-1" onClick={() => { setPasang(false); void promptInstall() }}>Pasang</button>
-            <button type="button" className="inline-flex min-h-[44px] items-center rounded-xl px-3 font-semibold text-ink-soft hover:underline" onClick={() => setPasang(false)}>Nanti saja</button>
+            <button type="button" className="btn min-h-[46px] flex-1" onClick={() => { setPasang(false); void promptInstall() }}>Pasang</button>
+            <button type="button" className="inline-flex min-h-[46px] items-center rounded-xl px-3 font-bold text-ink-soft hover:underline" onClick={() => setPasang(false)}>Nanti saja</button>
           </div>
         </section>
       )}
-      <div className="relative flex w-full gap-2.5">{stat('book', `${lv.subtopik.length}/${lv.subtopik.length}`, 'Sub-topik')}{stat('zap', String(progress.xp), 'Total XP')}{stat('trophy', 'Terbuka', 'Kuis')}</div>
-      <p className="relative text-[15px] opacity-95">Lulus kuis dengan skor {PASS_SCORE} atau lebih untuk membuka Level {Math.min(n + 1, 11)}.</p>
-      <div className="relative mt-1 flex w-full flex-col gap-2.5">
-        <Link to={`/kuis/${n}`} className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-white px-5 font-semibold text-ink active:scale-[.97]">Kerjakan kuis Level {n}</Link>
-        <Link to="/materi" className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border-[1.5px] border-[#5C7BE0] px-5 font-medium text-white hover:bg-white/10 active:scale-[.97]">Kembali ke peta</Link>
+      {!progress.passed.includes(n) && <p className="help relative text-center">Lulus kuis dengan skor {PASS_SCORE} atau lebih untuk membuka Level {Math.min(n + 1, 11)}.</p>}
+      <div className="relative mt-auto flex flex-col gap-2.5 pt-2">
+        <Link to={`/kuis/${n}`} className="btn quiz">Kerjakan kuis Level {n}</Link>
+        <Link to="/materi" className="btn2">Kembali ke peta</Link>
       </div>
-    </div>
+    </EndScreen>
   )
 }

@@ -49,7 +49,7 @@ function Lanjut({ n, uid, progress }: { n: number; uid: string; progress: Progre
         <div className="flex items-center gap-4">
           <Ring pct={pct} size={80} stroke={9} fg="#fff" track="rgba(255,255,255,.28)" text="#fff" label={`Progres Level ${n}: ${pct} persen`} />
           <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-wide opacity-90">LANJUTKAN BELAJAR</p>
+            <p className="text-sm font-extrabold opacity-90">Lanjutkan belajar</p>
             <h2 className="font-display text-xl font-bold leading-tight md:text-3xl">Level {n} · {lv.judul}</h2>
             <p className="mt-1 text-[15px] leading-snug opacity-95">{sub}</p>
           </div>
