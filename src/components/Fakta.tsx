@@ -8,7 +8,7 @@ export default function FaktaCard({ f, tall = false }: { f: Fakta; tall?: boolea
     <label className="flip block cursor-pointer" aria-label="Kartu fakta jaringan, tekan untuk membalik">
       <input type="checkbox" className="sr-only" />
       <div className="flip-in" style={{ height: tall ? 190 : 170 }}>
-        <div className="flip-face flex flex-col gap-2 rounded-[18px] border-[1.5px] border-line bg-white p-4">
+        <div className="flip-face flex flex-col gap-2 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-xp-soft text-xp"><Icon name="sparkle" size={20} sw={2.2} /></span>
             <span className="text-sm font-bold text-ink-soft">FAKTA JARINGAN · LEVEL {f.level}</span>

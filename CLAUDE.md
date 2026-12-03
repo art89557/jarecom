@@ -38,6 +38,8 @@ PWA belajar Jaringan Komputer. Baca README.md untuk perintah.
 - signUp mengirim `emailRedirectTo` = origin + /materi/1; URL ini wajib ada di Redirect URLs pengaturan Auth Supabase. Kirim ulang memakai auth.resend (jeda 60 detik di aplikasi). Email konfirmasi tetap wajib.
 
 ## Gaya
+- Gaya tebal ala Duolingo (v2.2): `.btn`, `.btn2`, `.card`, `.opt` punya alas bawah (box-shadow atau border-bottom 5px) dan turun saat ditekan; varian `.btn.quiz` dan `.btn.pass`; huruf pilihan memakai `.key`. Latar halaman putih (token `bg`), abu lembut `muted`. Mockup acuan: canvas Design "Jar'ecom tampilan baru ala Duolingo".
+- Jalur peta Materi disambung kabel (`Cable` di MapPage.tsx) yang mengukur posisi node bertanda `data-cable`.
 - Tanpa emoji; pakai ikon dari src/components/icons.tsx
 - Bahasa UI: Indonesia. Penamaan: "Level 1" sampai "Level 11", judul sesuai file materi.
 - Token warna di tailwind.config.js; teks bantu minimal 14 px; area sentuh minimal 44 px

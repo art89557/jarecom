@@ -44,18 +44,18 @@ function Lanjut({ n, uid, progress }: { n: number; uid: string; progress: Progre
   const to = kuis ? `/kuis/${n}` : `/materi/${n}`
   const cta = kuis ? 'Mulai kuis' : started ? 'Lanjut belajar' : 'Mulai belajar'
   return (
-    <section className={`flex flex-col gap-4 rounded-[22px] p-[18px] text-white md:flex-row md:items-center md:gap-7 md:p-7 ${kuis ? 'bg-quiz' : 'bg-primary'}`} aria-label="Lanjutkan belajar" data-tour="lanjut">
+    <section className={`flex flex-col gap-4 rounded-[22px] p-[18px] text-white md:flex-row md:items-center md:gap-7 md:p-7 ${kuis ? 'bg-quiz shadow-[0_6px_0_#5B1599]' : 'bg-primary shadow-[0_6px_0_#1B44C4]'}`} aria-label="Lanjutkan belajar" data-tour="lanjut">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex items-center gap-4">
           <Ring pct={pct} size={80} stroke={9} fg="#fff" track="rgba(255,255,255,.28)" text="#fff" label={`Progres Level ${n}: ${pct} persen`} />
           <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-wide opacity-90">LANJUTKAN BELAJAR</p>
+            <p className="text-sm font-extrabold opacity-90">Lanjutkan belajar</p>
             <h2 className="font-display text-xl font-bold leading-tight md:text-3xl">Level {n} · {lv.judul}</h2>
             <p className="mt-1 text-[15px] leading-snug opacity-95">{sub}</p>
           </div>
         </div>
         <Segs total={total} done={done} kuis={kuis} />
-        <Link to={to} className="on-color inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-7 text-base font-bold transition hover:shadow-[0_0_0_4px_rgba(255,255,255,.35)] active:scale-[.97] md:self-start md:min-w-[220px]" style={{ color: kuis ? '#7E22CE' : '#2457F5' }}>
+        <Link to={to} className="on-color inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-7 text-base font-bold transition shadow-[0_5px_0_rgba(15,27,45,.25)] active:translate-y-1 active:shadow-none md:self-start md:min-w-[220px]" style={{ color: kuis ? '#7E22CE' : '#2457F5' }}>
           <Icon name={kuis ? 'play' : 'arrow'} size={20} sw={2.4} />{cta}
         </Link>
       </div>
@@ -69,28 +69,44 @@ function Lanjut({ n, uid, progress }: { n: number; uid: string; progress: Progre
   )
 }
 
-/** Peta mini: 11 titik level (centang = lulus, biru = sedang dipelajari). Mengarah ke halaman Peta. */
+/** Peta level mini: jendela 5 level di sekitar level aktif, berupa titik tebal di atas rel.
+ * Rel biru sampai level aktif, abu-abu sesudahnya. Biru dengan centang = lulus, biru bercincin = sedang dipelajari (ungu jika kuis siap). */
 function MiniMap({ cur, kuis, progress }: { cur: number | null; kuis: boolean; progress: Progress }) {
-  const passed = progress.passed.length
-  return (
-    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-[1.5px] border-line bg-white p-4 transition hover:border-primary hover:shadow-md">
-      <div className="flex items-center justify-between gap-3">
-        <div><div className="font-display text-lg font-bold">Peta belajar</div><div className="help">{passed} dari 11 level lulus</div></div>
-        <span className="inline-flex items-center gap-1 text-[15px] font-semibold text-primary">Buka peta<Icon name="arrow" size={18} sw={2.2} /></span>
-      </div>
-      <ol className="relative mt-3 flex items-center justify-between py-2">
-        <span aria-hidden className="absolute left-3 right-3 top-1/2 h-1 -translate-y-1/2 rounded bg-line" />
-        {LEVELS.map((l) => {
+  const open = Math.min(11, progress.passed.length + 1) // level yang sudah terbuka
+  const focus = cur ?? 11
+  const start = Math.max(1, Math.min(focus - 2, 7)) // 5 titik: 1-5, ..., 7-11
+  // Satu baris titik + rel. HP: 5 titik di sekitar level aktif. Laptop: seluruh 11 level.
+  const rail = (list: typeof LEVELS, cls: string) => {
+    const reach = list.filter((l) => l.level <= focus).length // titik yang relnya sudah biru
+    const span = list.length - 1
+    return (
+      <ol className={`relative mt-3 items-center justify-between px-1 ${cls}`}>
+        <span aria-hidden className="absolute left-6 right-6 top-1/2 h-3 -translate-y-1/2 rounded-full bg-line" />
+        {reach > 1 && <span aria-hidden className="absolute left-6 top-1/2 h-3 -translate-y-1/2 rounded-full bg-primary" style={{ width: `calc((100% - 48px) * ${(reach - 1) / span})` }} />}
+        {list.map((l) => {
           const done = progress.passed.includes(l.level)
           const here = l.level === cur
-          const st = done ? 'lulus' : here ? (kuis ? 'kuis siap' : 'sedang dipelajari') : 'belum'
+          const st = done ? 'lulus' : here ? (kuis ? 'kuis siap' : 'sedang dipelajari') : 'terkunci'
+          const look = done ? 'bg-primary text-white shadow-[0_5px_0_#1B44C4]'
+            : here ? `${kuis ? 'bg-quiz shadow-[0_5px_0_#5B1599]' : 'bg-primary shadow-[0_5px_0_#1B44C4]'} text-white outline outline-[5px] outline-primary-soft`
+            : 'bg-[#E4E9F2] text-ink-soft shadow-[0_5px_0_#C9D1DE]'
           return (
-            <li key={l.level} aria-label={`Level ${l.level}, ${st}`} className={`relative flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold md:h-9 md:w-9 ${done ? 'bg-pass text-white' : here ? `node-act ${kuis ? 'bg-quiz' : 'bg-primary'} text-white` : 'border-2 border-[#C9D1DE] bg-[#E4E9F2] text-ink-soft'}`}>
-              {done ? <Icon name="check" size={14} sw={3.2} /> : <span className="hidden md:inline">{l.level}</span>}
+            <li key={l.level} aria-label={`Level ${l.level}, ${st}`} className={`relative flex h-11 w-11 items-center justify-center rounded-full text-[17px] font-extrabold ${look}`}>
+              {done ? <Icon name="check" size={20} sw={3.2} /> : l.level}
             </li>
           )
         })}
       </ol>
+    )
+  }
+  return (
+    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 pb-5 pt-3.5 transition hover:border-[#A9BEFB]" aria-label={`Peta level, ${open} dari 11 terbuka. Buka peta`}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-base font-extrabold">Peta level</span>
+        <span className="text-sm font-bold text-primary">{open} dari 11 terbuka</span>
+      </div>
+      {rail(LEVELS.slice(start - 1, start + 4), 'flex md:hidden')}
+      {rail(LEVELS, 'hidden md:flex')}
     </Link>
   )
 }
@@ -119,7 +135,8 @@ export default function Home() {
   const bd = latestBadge(progress) // level lencana terbaru
   const first = user?.name.split(' ')[0]
   // Rekomendasi: simulasi yang cocok dengan level aktif, dan misi lab berikutnya yang terbuka.
-  const sim: [string, string] | null = next === null ? null : next <= 2 ? ['ip-biner', 'IP Address dan Biner'] : next <= 4 ? ['perangkat', 'Hub vs Switch vs Router'] : next === 5 ? ['kabel', 'Kabel Straight vs Cross'] : ['subnet', 'Kalkulator Subnet']
+  // Susunan konten v2: kabel Level 1-2, OSI Level 3, perangkat Level 4 dan 8, IP Level 5, subnet Level 6-7 dan 9 ke atas.
+  const sim: [string, string] | null = next === null ? null : next <= 2 ? ['kabel', 'Kabel Straight vs Cross'] : next === 3 ? ['osi', 'OSI vs TCP/IP'] : next === 4 || next === 8 ? ['perangkat', 'Hub vs Switch vs Router'] : next === 5 ? ['ip-biner', 'IP Address dan Biner'] : ['subnet', 'Kalkulator Subnet']
   const ld = uid ? labDone(uid) : []
   const mis = MISSIONS.find((m) => !ld.includes(m.n) && labOpen(ld, m.n))
   return (
@@ -133,31 +150,31 @@ export default function Home() {
       <h2 className="mt-1 text-[20px] font-bold">Rekomendasi untukmu</h2>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {sim && (
-          <Link to={`/simulasi/${sim[0]}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to={`/simulasi/${sim[0]}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-primary-soft text-primary"><Icon name="sim" size={26} sw={2.2} /></span>
             <span className="min-w-0"><span className="block font-bold">Simulasi: {sim[1]}</span><span className="help block leading-snug">Cocok untuk Level {next}. Geser dan bandingkan sendiri.</span></span>
           </Link>
         )}
         {mis && (
-          <Link to={`/lab/${mis.n}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to={`/lab/${mis.n}`} state={fromHome} className="flex items-center gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-pass-soft text-pass"><Icon name="share" size={26} sw={2.2} /></span>
             <span className="min-w-0"><span className="block font-bold">Lab · Misi {mis.n}</span><span className="help block leading-snug">{mis.title}</span></span>
           </Link>
         )}
         {siap && (
-          <Link to="/kuis" className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to="/kuis" className="flex items-center gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[#EFE6FA] text-quiz"><Icon name="trophy" size={26} sw={2.2} /></span>
             <span className="min-w-0"><span className="block font-bold">Kuis siap</span><span className="help block leading-snug">Level {siap.level} bisa dikerjakan. +50 XP saat lulus.</span></span>
           </Link>
         )}
         {sisaEmas.length > 0 && (
-          <Link to="/kuis" className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to="/kuis" className="flex items-center gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-xp-soft text-[#B8860B]"><Icon name="star" size={26} sw={2.2} fill="#FACC15" /></span>
             <span className="min-w-0"><span className="block font-bold">Bintang emas tersisa</span><span className="help block leading-snug">Level {sisaEmas[0]} belum skor 100. Ulangi kuis untuk +20 XP.</span></span>
           </Link>
         )}
         {bd !== null && (
-          <Link to="/progres/lencana" className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+          <Link to="/progres/lencana" className="flex items-center gap-3 rounded-[18px] border-2 border-b-[5px] border-line bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
             <LevelBadge level={bd} state={badgeState(bd, progress)} size={48} />
             <span className="min-w-0"><span className="block font-bold">Lencana terbaru</span><span className="help block leading-snug">Level {bd}, {badgeState(bd, progress) === 'gold' ? 'emas' : 'lulus'}. Kamu punya {progress.passed.length} dari 11 lencana.</span></span>
           </Link>

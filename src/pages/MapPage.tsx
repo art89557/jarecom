@@ -1,5 +1,5 @@
 // Peta level: 11 banner level; level yang dibuka menampilkan jalur sub-topik dan kuis. Panel samping (desktop) berisi ringkasan.
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Pose } from '../components/ui'
 import { Link } from 'react-router-dom'
 import { LEVELS, type LevelContent } from '../content'
@@ -15,7 +15,7 @@ type Kind = 'done' | 'act' | 'next' | 'lock' | 'quiz' | 'quizOpen'
 // Gaya dasar node bulat, dan variasi warna per jenis (bayangan bawah memberi kesan tombol timbul).
 const BASE = 'relative flex h-[72px] w-[72px] items-center justify-center rounded-full transition duration-100'
 const KIND: Record<Kind, string> = {
-  done: 'bg-pass text-white shadow-[0_6px_0_#0A5A3C] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#0A5A3C]',
+  done: 'bg-primary text-white shadow-[0_6px_0_#1B44C4] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#1B44C4]',
   act: 'node-act bg-primary text-white shadow-[0_6px_0_#143AA8] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#143AA8]',
   next: 'border-[3px] border-[#B9C2D0] bg-white text-ink shadow-[0_6px_0_#DDE3EC] hover:-translate-y-0.5 active:translate-y-1',
   lock: 'cursor-not-allowed bg-[#E4E9F2] text-[#66738A] shadow-[0_6px_0_#C9D1DE]',
@@ -27,20 +27,23 @@ const KIND: Record<Kind, string> = {
 function Node({ kind, icon, to, label, aria, dx, onLock, extra }: { kind: Kind; icon: IconName; to?: string; label: string; aria: string; dx: number; onLock?: () => void; extra?: ReactNode }) {
   const cls = `${BASE} ${KIND[kind]}`
   const locked = kind === 'lock' || kind === 'quiz'
+  // Penanda untuk kabel jalur: kabel menuju node yang sudah bisa dibuka berwarna biru.
+  const cable = kind === 'done' || kind === 'act' || kind === 'quizOpen' ? 'on' : 'off'
   return (
     <li className="flex flex-col items-center gap-2" style={{ transform: `translateX(${dx}px)` }}>
       <div className="relative">
-        {kind === 'act' || kind === 'quizOpen' ? (
-          <span className="pop absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl border-2 border-primary bg-white px-3 py-1 text-sm font-bold tracking-wide text-primary after:absolute after:left-1/2 after:top-full after:-mt-1.5 after:h-3 after:w-3 after:-translate-x-1/2 after:rotate-45 after:border-b-2 after:border-r-2 after:border-primary after:bg-white">MULAI</span>
+        {/* Label MULAI ikut menjadi tautan, jadi mengetuk tulisannya sama dengan mengetuk node. Pembaca layar cukup membaca tautan utama. */}
+        {(kind === 'act' || kind === 'quizOpen') && !locked ? (
+          <Link to={to ?? '/materi'} tabIndex={-1} aria-hidden="true" className="pop absolute -top-10 left-1/2 z-[1] -translate-x-1/2 rounded-xl border-2 border-b-4 border-primary bg-white px-2.5 py-0.5 text-[13px] font-extrabold tracking-wide text-primary after:absolute after:left-1/2 after:top-full after:-mt-[5px] after:h-2.5 after:w-2.5 after:-translate-x-1/2 after:rotate-45 after:border-b-2 after:border-r-2 after:border-primary after:bg-white">MULAI</Link>
         ) : null}
         {locked ? (
-          <button type="button" className={cls} aria-label={aria} aria-disabled="true" onClick={onLock}><Icon name={icon} size={30} sw={2.4} /></button>
+          <button type="button" data-cable={cable} className={cls} aria-label={aria} aria-disabled="true" onClick={onLock}><Icon name={icon} size={30} sw={2.4} /></button>
         ) : (
-          <Link to={to ?? '/materi'} className={cls} aria-label={aria}><Icon name={icon} size={30} sw={2.4} /></Link>
+          <Link to={to ?? '/materi'} data-cable={cable} className={cls} aria-label={aria}><Icon name={icon} size={30} sw={2.4} /></Link>
         )}
         {extra}
       </div>
-      <span className={`w-[150px] text-center text-sm leading-snug ${kind === 'next' || locked ? 'font-medium text-ink-soft' : 'font-semibold text-[#3D4A5E]'}`}>{label}</span>
+      <span className={`max-w-[150px] rounded-lg bg-white px-2 text-center text-sm leading-snug ${kind === 'next' || locked ? 'font-medium text-ink-soft' : 'font-semibold text-[#3D4A5E]'}`}>{label}</span>
     </li>
   )
 }
@@ -48,9 +51,51 @@ function Node({ kind, icon, to, label, aria, dx, onLock, extra }: { kind: Kind; 
 // Pergeseran horizontal per node mengikuti gelombang sinus supaya jalur berkelok.
 const dxOf = (i: number) => Math.round(Math.sin(i * 1.15) * 54)
 
+/** Kabel jaringan yang menyambung node-node di jalur (gaya v2.2). Posisi node diukur dari halaman setelah tampil,
+ *  jadi kabel tetap pas walau label, peti fakta, atau ukuran teks berubah. Biru = menuju node yang sudah terbuka, abu-abu = belum. */
+function Cable({ host }: { host: React.RefObject<HTMLUListElement | null> }) {
+  const [segs, setSegs] = useState<{ d: string; on: boolean }[]>([])
+  const [size, setSize] = useState({ w: 0, h: 0 })
+  // Diukur setelah halaman tampil (useEffect), saat ref daftar sudah terpasang.
+  useEffect(() => {
+    const ul = host.current
+    if (!ul) return
+    const ukur = () => {
+      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1
+      const b = ul.getBoundingClientRect()
+      const pts = Array.from(ul.querySelectorAll<HTMLElement>('[data-cable]')).map((el) => {
+        const r = el.getBoundingClientRect()
+        return { x: (r.left + r.width / 2 - b.left) / z, y: (r.top + r.height / 2 - b.top) / z, on: el.dataset.cable === 'on' }
+      })
+      const out: { d: string; on: boolean }[] = []
+      for (let k = 0; k + 1 < pts.length; k++) {
+        const a = pts[k], c = pts[k + 1], my = (a.y + c.y) / 2
+        out.push({ d: `M${a.x} ${a.y} C${a.x} ${my} ${c.x} ${my} ${c.x} ${c.y}`, on: c.on })
+      }
+      setSize({ w: b.width / z, h: b.height / z }); setSegs(out)
+    }
+    ukur()
+    const ro = new ResizeObserver(ukur)
+    ro.observe(ul)
+    return () => ro.disconnect()
+  }, [host])
+  const on = segs.filter((g) => g.on).map((g) => g.d).join(' ')
+  const off = segs.filter((g) => !g.on).map((g) => g.d).join(' ')
+  return (
+    <svg aria-hidden="true" width={size.w} height={size.h} className="pointer-events-none absolute left-0 top-0" style={{ overflow: 'visible' }}>
+      <path d={off} fill="none" stroke="#C9D1DE" strokeWidth="14" strokeLinecap="round" />
+      <path d={off} fill="none" stroke="#E4E9F2" strokeWidth="7" strokeLinecap="round" />
+      <path d={off} fill="none" stroke="#C9D1DE" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 9" />
+      <path d={on} fill="none" stroke="#1B44C4" strokeWidth="14" strokeLinecap="round" />
+      <path d={on} fill="none" stroke="#5B83FF" strokeWidth="7" strokeLinecap="round" />
+      <path d={on} fill="none" stroke="#FFFFFF" strokeOpacity=".7" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 9" />
+    </svg>
+  )
+}
+
 /** Banner satu level (hijau selesai, biru aktif, abu terkunci). Bisa dibuka/ditutup untuk menampilkan jalurnya. */
 function Banner({ lv, state, right, onToggle, expanded }: { lv: LevelContent; state: 'done' | 'act' | 'lock'; right?: ReactNode; onToggle?: () => void; expanded?: boolean }) {
-  const bg = { done: 'bg-pass', act: 'bg-primary', lock: 'bg-[#5B6779]' }[state]
+  const bg = { done: 'bg-pass shadow-[0_5px_0_#0A5C3F]', act: 'bg-primary shadow-[0_5px_0_#1B44C4]', lock: 'bg-[#5B6779] shadow-[0_5px_0_#3F4A5A]' }[state]
   const tag = { done: 'SELESAI', act: 'AKTIF', lock: 'TERKUNCI' }[state]
   const ic: IconName = { done: 'check', act: 'book', lock: 'lock' }[state] as IconName
   const body = (
@@ -105,6 +150,7 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
     </span>
   )
   const items: ReactNode[] = []
+  const list = useRef<HTMLUListElement>(null)
   if (video) {
     const vdx = dxOf(items.length)
     items.push(
@@ -134,12 +180,12 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
       const cdx = dxOf(items.length)
       items.push(
         <li key="peti" className="flex flex-col items-center gap-2" style={{ transform: `translateX(${cdx}px)` }}>
-          <button type="button" aria-expanded={chest} aria-label={chestOpen ? 'Peti fakta jaringan, ketuk untuk membuka' : `Peti fakta jaringan, terbuka setelah sub-topik ${chestAt} selesai`}
+          <button type="button" data-cable={chestOpen ? 'on' : 'off'} aria-expanded={chest} aria-label={chestOpen ? 'Peti fakta jaringan, ketuk untuk membuka' : `Peti fakta jaringan, terbuka setelah sub-topik ${chestAt} selesai`}
             onClick={() => { if (chestOpen) { setChest(!chest); setMood(['menari', 'Fakta baru! Baca di bawah peti.']) } else setMood(['tidur', `Petinya terbuka setelah sub-topik ${chestAt} selesai.`]) }}
             className={`flex h-[68px] w-[80px] items-center justify-center rounded-2xl transition duration-100 ${chestOpen ? 'bg-[#FDE68A] text-[#92400E] shadow-[0_6px_0_#D4A017] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#D4A017]' : 'bg-[#FEF3C7] text-[#C9A45C] opacity-70 shadow-[0_6px_0_#EAD9A8]'}`}>
             <Icon name="chest" size={34} sw={2.2} />
           </button>
-          <span className="w-[150px] text-center text-sm font-semibold text-[#3D4A5E]">Peti fakta</span>
+          <span className="rounded-lg bg-white px-2 text-center text-sm font-semibold text-[#3D4A5E]">Peti fakta</span>
           {chest && chestOpen && <p className="pop w-[260px] rounded-2xl border-2 border-[#FDE68A] bg-[#FFFBEB] p-3 text-[15px] leading-snug"><b className="block text-sm text-[#92400E]">FAKTA · {fakta.judul}</b>{fakta.uraian.split(/(?<=[.!?])\s/)[0]}</p>}
         </li>
       )
@@ -151,7 +197,12 @@ function Path({ lv, progress, uid, onLock }: { lv: LevelContent; progress: Progr
       label={`Kuis Level ${n}`} aria={`Kuis Level ${n}, ${passed ? 'lulus' : quizOk ? 'siap dikerjakan' : 'terkunci sampai semua sub-topik selesai'}`}
       extra={nettyAt < 0 ? netty(qdx) : null} />
   )
-  return <ul className="flex flex-col items-center gap-9 pb-4 pt-12" aria-label={`Jalur Level ${n}`}>{items}</ul>
+  return (
+    <div className="relative">
+      <Cable host={list} />
+      <ul ref={list} className="relative flex flex-col items-center gap-9 pb-4 pt-16" aria-label={`Jalur Level ${n}`}>{items}</ul>
+    </div>
+  )
 }
 
 /** Panel samping desktop: XP dan level, ringkasan level aktif, daftar hadiah, dan lencana terbaru. */

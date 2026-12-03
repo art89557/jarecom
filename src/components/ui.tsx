@@ -79,3 +79,8 @@ export function Ring({ pct, size = 112, stroke = 12, fg = '#2457F5', track = 'va
 export const LevelPill = ({ children }: { children: ReactNode }) => (
   <span className="inline-flex items-center rounded-full bg-primary-soft px-3 py-1.5 text-sm font-bold text-[#1B46D1]">{children}</span>
 )
+
+/** Tab bersegmen bergaya tebal (Progres, Lab/Simulasi): wadah abu lembut, tab aktif berupa kartu putih beralas. */
+export const SEG_WRAP = 'flex gap-1.5 rounded-2xl bg-muted p-[5px]'
+export const segItem = (on: boolean) =>
+  `flex min-h-[46px] flex-1 items-center justify-center rounded-xl border-2 px-1.5 text-[15px] sm:px-3 transition ${on ? 'border-b-4 border-line bg-white font-extrabold text-primary' : 'border-transparent font-bold text-ink-soft hover:bg-white/60'}`

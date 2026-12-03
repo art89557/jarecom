@@ -4,22 +4,36 @@
 
 @layer base {
   html, body, #root { min-height: 100%; }
-  body { @apply bg-bg font-sans text-ink antialiased; font-size: 16px; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 16px; }
   h1, h2, h3 { @apply font-display; }
   :focus-visible { outline: 3px solid #0F1B2D; outline-offset: 2px; }
 }
 
 @layer components {
-  .btn { @apply inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl bg-primary px-5 text-base font-semibold text-white transition duration-150 hover:bg-primary-dark active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn2 { @apply inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border-[1.5px] border-line bg-white px-5 text-base font-semibold text-ink transition hover:border-primary active:scale-[.97]; }
-  .card { @apply rounded-[18px] border-[1.5px] border-line bg-white p-4; }
-  .field { @apply min-h-[52px] w-full rounded-xl border-[1.5px] border-line bg-white px-4 text-base outline-none transition hover:border-ink-soft focus:border-primary focus:ring-4 focus:ring-primary/20; }
+  /* Gaya tebal ala Duolingo (v2.2): tombol dan kartu punya "alas" di bawah; saat ditekan tombol turun ke alasnya. */
+  .btn { @apply inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl bg-primary px-5 text-base font-bold text-white transition duration-100 hover:bg-[#2F62FF] disabled:cursor-not-allowed disabled:opacity-50; box-shadow: 0 5px 0 #1B44C4; }
+  .btn:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 #1B44C4; }
+  .btn:disabled { box-shadow: 0 5px 0 #A9BEFB; }
+  .btn.quiz { @apply bg-quiz hover:bg-[#8B2FDB]; box-shadow: 0 5px 0 #5B1599; }
+  .btn.quiz:not(:disabled):active { box-shadow: 0 1px 0 #5B1599; }
+  .btn.pass { @apply bg-pass hover:bg-[#12895F]; box-shadow: 0 5px 0 #0A5C3F; }
+  .btn.pass:not(:disabled):active { box-shadow: 0 1px 0 #0A5C3F; }
+  .btn2 { @apply inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border-2 border-b-[5px] border-line bg-white px-5 text-base font-extrabold text-primary transition duration-100 hover:bg-muted; }
+  .btn2:active { transform: translateY(3px); border-bottom-width: 2px; }
+  .card { @apply rounded-[18px] border-2 border-b-[5px] border-line bg-white p-4; }
+  .field { @apply min-h-[52px] w-full rounded-2xl border-2 border-b-4 border-[#8A96A8] bg-white px-4 text-base outline-none transition hover:border-ink-soft focus:border-primary focus:ring-4 focus:ring-primary/20; }
   .field.err { @apply border-fail; }
-  .opt { @apply flex min-h-[56px] w-full items-center gap-3 rounded-xl border-[1.5px] border-line bg-white px-4 py-2.5 text-left text-base transition hover:border-primary hover:bg-[#F1F5FF]; }
-  .opt.sel { @apply border-primary bg-primary text-white hover:bg-primary; }
+  .opt { @apply flex min-h-[58px] w-full items-center gap-3 rounded-2xl border-2 border-b-[5px] border-line bg-white px-3.5 py-2 text-left text-base font-semibold transition duration-100 hover:bg-[#F1F5FF]; }
+  .opt:not(:disabled):active { transform: translateY(3px); border-bottom-width: 2px; }
+  .opt.sel { @apply border-primary bg-primary-soft text-primary-dark hover:bg-primary-soft; }
   .opt.ok { @apply border-pass bg-pass-soft font-semibold text-pass-ink; }
   .opt.no { @apply border-fail bg-fail-soft font-semibold text-fail-ink; animation: shake .4s; }
   .opt.dim { @apply opacity-55; }
+  /* Kotak huruf A/B/C/D di dalam pilihan jawaban. */
+  .key { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border-2 border-b-4 border-line bg-white text-sm font-extrabold text-ink-soft; }
+  .opt.sel .key { @apply border-primary-dark bg-primary text-white; }
+  .opt.ok .key { @apply border-pass bg-pass text-white; }
+  .opt.no .key { @apply border-fail bg-fail text-white; }
   .help { font-size: 14px; @apply text-ink-soft; }
   .link { @apply font-semibold text-primary underline-offset-2 hover:underline; }
 }
@@ -179,8 +193,10 @@
 .dark .border-\[\#9DB4F8\] { border-color: var(--dm68) }
 .dark .border-\[\#FDE68A\] { border-color: var(--dm69) }
 .dark .border-\[\#FCD34D\] { border-color: var(--dm70) }
-.dark .card, .dark .btn2, .dark .field, .dark .opt:not(.sel):not(.ok):not(.no) { background-color: var(--dm71) }
-.dark .card, .dark .btn2, .dark .field, .dark .opt:not(.sel):not(.ok):not(.no) { border-color: var(--dm72) }
+.dark .card, .dark .btn2, .dark .field, .dark .opt:not(.sel):not(.ok):not(.no), .dark .key { background-color: var(--dm71) }
+.dark .opt.sel { background-color: #1A2B57; color: #C7D5FF }
+.dark .bg-muted, .dark .hover\:bg-muted:hover { background-color: var(--dm1) }
+.dark .card, .dark .btn2, .dark .field, .dark .opt:not(.sel):not(.ok):not(.no), .dark .key { border-color: var(--dm72) }
 .dark .btn2, .dark .field { color: var(--dm73) }
 .dark .opt:not(.sel):not(.ok):not(.no):hover { background-color: var(--dm74) }
 .dark .opt.ok { background-color: var(--dm75) }

@@ -24,7 +24,7 @@ const TOTAL = INTRO.length + 1
 
 /** Gambar slide perkenalan: jalur level dengan lencana, atau topologi Lab. */
 function IntroArt({ art }: { art: 'level' | 'lab' }) {
-  if (art === 'lab') return <div className="paper w-full max-w-[300px] rounded-[22px] border-[1.5px] border-line bg-white p-4"><div className="aspect-[4/3]"><LabThumb n={3} t="open" /></div></div>
+  if (art === 'lab') return <div className="paper w-full max-w-[300px] rounded-[22px] border-2 border-b-[5px] border-line bg-white p-4"><div className="aspect-[4/3]"><LabThumb n={3} t="open" /></div></div>
   return (
     <div className="flex items-end justify-center gap-3" aria-hidden="true">
       <div className="flex flex-col items-center gap-1"><LevelBadge level={1} state="gold" size={76} /><span className="text-sm font-semibold text-ink-soft">Level 1</span></div>
@@ -116,7 +116,7 @@ export function Splash() {
           {CONTOH.opsi.map((o, i) => (
             <button key={o} type="button" role="radio" aria-checked={pick === i} disabled={ok && i !== pick} onClick={() => { if (!ok) setPick(i) }}
               className={`opt min-h-[56px] ${pick === i ? (i === CONTOH.benar ? 'ok' : 'no') : ok ? 'dim' : ''}`}>
-              <span className="font-semibold">{'ABC'[i]}.</span><span className="flex-1">{o}</span>
+              <span className="key">{'ABC'[i]}</span><span className="flex-1">{o}</span>
               {pick === i && (i === CONTOH.benar
                 ? <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="check" size={20} sw={2.8} />Benar</span>
                 : <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold"><Icon name="x" size={20} sw={2.8} />Belum tepat</span>)}
@@ -259,10 +259,11 @@ export function Login() {
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Field id="email" label="Email" type="email" value={email} set={setEmail} auto="email" bad={!!err && !belum} />
         <Field id="pw" label="Kata sandi" reveal value={pw} set={setPw} auto="current-password" err={err && !belum ? err : undefined} />
+        <Link to="/lupa" className="link -my-1 min-h-[44px] self-end leading-[44px]">Lupa kata sandi?</Link>
         <button className="btn" disabled={busy || !email || !pw}>{busy ? 'Memproses…' : 'Masuk'}</button>
-        <Link to="/lupa" className="link self-center min-h-[44px] leading-[44px]">Lupa kata sandi?</Link>
       </form>
-      <p className="text-center text-base">Belum punya akun? <Link to="/daftar" className="link">Daftar</Link></p>
+      <div className="flex items-center gap-3 text-sm font-bold text-ink-soft"><span className="h-0.5 flex-1 bg-line" />Belum punya akun?<span className="h-0.5 flex-1 bg-line" /></div>
+      <Link to="/daftar" className="btn2">Buat akun baru</Link>
     </AuthFrame>
   )
 }
@@ -313,7 +314,8 @@ export function Register() {
       {wide && <div className="shrink-0"><Netty pose="menunjuk" size={180} label="Netty menunjuk ke formulir" /></div>}
       <div className="flex w-full max-w-[440px] flex-col gap-5">
         <Back to="/" />
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-1.5 text-center md:items-start md:text-left">
+          {!wide && <Netty pose="senang" size={104} label="Netty senang" />}
           <h1 className="text-[30px] font-bold tracking-tight">Buat akun</h1>
           <p className="text-ink-soft">Progres belajarmu disimpan di akun ini, jadi bisa dilanjutkan dari HP atau laptop.</p>
         </div>
@@ -326,7 +328,7 @@ export function Register() {
           <ErrorMsg>{umum}</ErrorMsg>
           <button className="btn" disabled={busy}>{busy ? 'Membuat akun…' : 'Daftar'}</button>
         </form>
-        <p className="text-center text-base">Sudah punya akun? <Link to="/masuk" className="link">Masuk</Link></p>
+        <Link to="/masuk" className="btn2">Saya sudah punya akun</Link>
       </div>
     </main>
   )
@@ -338,17 +340,27 @@ export function CekEmail() {
   const h1 = useRef<HTMLHeadingElement>(null)
   useEffect(() => { h1.current?.focus() }, [])
   if (!st?.email) return <Navigate to="/daftar" replace />
-  const langkah = ['Buka aplikasi email', 'Cari email dari Jar’ecom (cek juga folder Spam)', 'Ketuk Konfirmasi email']
+  // Tiga langkah: akun sudah dibuat (selesai), buka email (sekarang), konfirmasi (berikutnya).
+  const langkah: [string, string, 'done' | 'now' | 'next'][] = [
+    ['Akun dibuat', 'Nama dan email sudah tersimpan.', 'done'],
+    ['Buka email dari Jar’ecom', 'Cek juga folder Spam atau Promosi.', 'now'],
+    ['Ketuk Konfirmasi email', 'Kamu langsung masuk ke Level 1.', 'next']
+  ]
+  const look = { done: 'border-pass bg-pass-soft text-pass', now: 'border-primary bg-primary-soft text-primary', next: 'border-[#8A96A8] bg-muted text-ink-soft' }
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col justify-center gap-5 px-6 pb-8 pt-10">
-      <div className="flex justify-center"><Netty pose="menunjuk" size={120} label="Netty menunjuk ke langkah di bawah" /></div>
-      <section className="card flex flex-col gap-4 p-5">
-        <h1 ref={h1} tabIndex={-1} className="text-[28px] font-bold tracking-tight outline-none">Cek email kamu</h1>
-        <p className="leading-relaxed">Kami mengirim tautan konfirmasi ke <b className="[overflow-wrap:anywhere]">{st.email}</b>. Buka tautan itu untuk langsung mulai Level 1.</p>
-        <ol className="flex flex-col gap-3">
-          {langkah.map((l, k) => (
-            <li key={l} className="flex items-center gap-3 text-base">
-              <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[15px] font-bold text-[#1B46D1]">{k + 1}</span>{l}
+      <div className="flex flex-col items-center gap-2 text-center">
+        <span aria-hidden className="flex h-[88px] w-[104px] items-center justify-center rounded-[20px] border-[3px] border-b-[7px] border-primary bg-primary-soft text-primary"><Icon name="mail" size={46} sw={2.2} /></span>
+        <h1 ref={h1} tabIndex={-1} className="mt-2 text-[28px] font-bold tracking-tight outline-none">Cek email kamu</h1>
+        <p className="leading-relaxed text-[#33415A]">Tautan konfirmasi dikirim ke<br /><b className="text-ink [overflow-wrap:anywhere]">{st.email}</b></p>
+      </div>
+      <section className="card flex flex-col gap-4 p-4">
+        <ol className="flex flex-col">
+          {langkah.map(([t, sub, k], i) => (
+            <li key={t} className={`flex items-start gap-3 py-3 ${i ? 'border-t-2 border-[#EEF1F6]' : 'pt-0'}`}>
+              <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 text-base font-extrabold ${look[k]}`}>{k === 'done' ? <Icon name="check" size={18} sw={3.2} /> : i + 1}</span>
+              <span><b className={`block text-base ${k === 'next' ? 'text-ink-soft' : ''}`}>{t}</b><span className="help leading-snug">{sub}</span></span>
+              <span className="sr-only">{k === 'done' ? ', selesai' : k === 'now' ? ', langkah sekarang' : ''}</span>
             </li>
           ))}
         </ol>
@@ -384,8 +396,11 @@ export function Forgot() {
         </div>
       ) : (
         <>
-          <h1 className="text-[30px] font-bold tracking-tight">Lupa kata sandi</h1>
-          <p className="text-ink-soft">Masukkan email akunmu. Kami kirim tautan untuk mengatur ulang kata sandi.</p>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <span aria-hidden className="flex h-[96px] w-[96px] items-center justify-center rounded-[28px] border-[3px] border-b-[7px] border-primary bg-primary-soft text-primary"><Icon name="lock" size={48} sw={2.2} /></span>
+            <h1 className="mt-2 text-[30px] font-bold tracking-tight">Lupa kata sandi</h1>
+            <p className="text-ink-soft">Tulis email akunmu. Kami kirim tautan untuk membuat kata sandi baru.</p>
+          </div>
           <form onSubmit={submit} noValidate className="flex flex-col gap-4">
             <Field id="email" label="Email" type="email" value={email} set={setEmail} auto="email" err={err || undefined} />
             <button className="btn" disabled={!email}>Kirim tautan</button>
