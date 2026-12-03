@@ -158,7 +158,7 @@ export function QuizList() {
         ))}
       </div>
       {shown.length === 0 ? <p className="help py-6 text-center">Belum ada kuis di filter ini.</p> : (
-        <ul className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((n) => <li key={n}><QuizCard n={n} onOpen={setSheet} /></li>)}
         </ul>
       )}

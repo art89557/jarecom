@@ -305,10 +305,10 @@ function Mission() {
           {m.table && (
             <div>
               <h3 className="text-[16px] font-bold">Addressing Table <span className="text-[14px] font-medium text-ink-soft">· tabel alamat</span></h3>
-              <div className="mt-1.5 overflow-x-auto">
+              <div className="mt-1.5">
                 <table className="w-full text-left text-[14px]">
                   <thead><tr className="text-ink-soft"><th className="py-1 pr-2 font-semibold">Perangkat</th><th className="py-1 font-semibold">IP, Mask, Gateway</th></tr></thead>
-                  <tbody>{m.table.map((r, i) => <tr key={i} className="border-t border-[#E6EAF1] align-top"><td className="py-1.5 pr-2"><b>{r.dev}</b><br /><span className="text-ink-soft">{r.iface}</span></td><td className="py-1.5 font-mono">{r.ip}<br /><span className="text-ink-soft">{r.mask}</span>{r.gw !== '-' && <><br /><span className="font-sans">GW </span>{r.gw}</>}</td></tr>)}</tbody>
+                  <tbody>{m.table.map((r, i) => <tr key={i} className="border-t border-[#E6EAF1] align-top"><td className="py-1.5 pr-2"><b>{r.dev}</b><br /><span className="text-ink-soft">{r.iface}</span></td><td className="py-1.5 font-mono [overflow-wrap:anywhere]">{r.ip}<br /><span className="text-ink-soft">{r.mask}</span>{r.gw !== '-' && <><br /><span className="font-sans">GW </span>{r.gw}</>}</td></tr>)}</tbody>
                 </table>
               </div>
             </div>
@@ -416,7 +416,7 @@ function Mission() {
                 <button key={k} type="button" data-tour={k === 'conn' ? 'lab-kabel' : undefined} aria-pressed={cat === k} onClick={() => setCat(k)} className={`min-h-[44px] rounded-xl px-1.5 text-[13px] font-extrabold leading-tight sm:shrink-0 sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:text-[14px] ${cat === k ? 'bg-ink text-white' : 'bg-muted text-[#33415A]'}`}>{t}</button>
               ))}
             </div>
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 lg:flex-wrap">
+            <div className="flex flex-wrap gap-2">
               {cat === 'network' && (['router', 'switch', 'hub'] as DevType[]).filter((t) => (t !== 'router' || show.router) && (t !== 'hub' || show.hub)).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}
               {cat === 'end' && (['pc', 'laptop'] as DevType[]).map((t) => <PaletteBtn key={t} on={tool === 'place' && placeType === t} onClick={() => pick('place', t)} t={t} />)}
               {cat === 'conn' && ([['auto', 'Automatic', 'Pilih jenis otomatis'], ['straight', 'Copper Straight-Through', 'Kabel lurus'], ['cross', 'Copper Cross-Over', 'Kabel silang']] as const).filter(([k]) => k === 'auto' || show.manual).map(([k, t, sub]) => (

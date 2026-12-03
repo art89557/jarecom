@@ -80,7 +80,7 @@ export default function Shell() {
   }, [pathname])
   const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? ''
   const wide = /^\/lab\/\d+/.test(pathname) // area kerja lab butuh layar lebar
-  const chip = 'inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border-2 border-b-4 border-line bg-white px-2 text-[14px] font-extrabold sm:gap-1.5 sm:px-2.5 sm:text-[15px]'
+  const chip = 'inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border-2 border-b-4 border-line bg-white px-1.5 text-[13px] font-extrabold min-[390px]:px-2 min-[390px]:text-[14px] sm:gap-1.5 sm:px-2.5 sm:text-[15px]'
   // Gaya tautan menu: biru saat aktif.
   const on = (to: string, isActive: boolean) => isActive || (to === '/lab' && pathname.startsWith('/simulasi')) // Lab juga aktif di tab Simulasi
   const cls = (to: string) => ({ isActive }: { isActive: boolean }) => (on(to, isActive) ? 'border-2 border-[#A9BEFB] bg-primary-soft text-primary font-extrabold' : 'border-2 border-transparent text-ink hover:bg-muted')
@@ -97,16 +97,16 @@ export default function Shell() {
         <div className="flex-1" />
         <div className="flex justify-center pb-2"><Netty pose="halo" size={72} lines={[`Halo, ${user?.name.split(' ')[0] ?? 'teman'}!`, 'Aku temani belajar ya.', 'Jangan lupa istirahat sebentar.']} side="atas" /></div>
       </aside>
-      <main id="isi" ref={main} tabIndex={-1} className={`min-w-0 flex-1 px-5 pt-8 outline-none md:px-10 md:pb-10 ${wide ? 'pb-6' : 'pb-28'}`}>
+      <main id="isi" ref={main} tabIndex={-1} className={`min-w-0 flex-1 px-5 pt-8 outline-none [overflow-wrap:break-word] md:px-10 md:pb-10 ${wide ? 'pb-6' : 'pb-28'}`}>
         <div className={`sticky top-0 z-30 -mx-5 -mt-8 mb-3 flex min-h-[64px] items-center border-b-2 px-5 transition-colors md:-mx-10 md:px-10 border-line bg-bg/95 backdrop-blur`}>
           <div className={`mx-auto flex w-full items-center gap-3 ${wide ? 'max-w-[1180px]' : 'max-w-5xl'}`}>
             {/* Judul bagian tampil di laptop. Di HP bar atas hanya berisi tiga kartu ringkasan dan avatar, seperti mockup. */}
             <span className="hidden min-w-0 flex-1 truncate font-display text-[22px] font-bold md:block">{title}</span>
             <div className="flex min-w-0 flex-1 justify-between gap-1.5 md:flex-none md:justify-end md:gap-2" aria-label="Ringkasan belajar" data-tour="bar">
               {/* Kartu statistik kecil bergaya tebal (alas bawah), sama dengan tombol dan kartu lain. */}
-              <span className={chip + ' text-primary'}><Ic name="globe" size={18} sw={2.4} />Level {levelLabel(progress)}</span>
-              <span className={chip + ' text-xp'}><Ic name="zap" size={18} sw={2.2} fill="#F5B301" />{progress.xp} XP</span>
-              <span className={chip + ' text-pass-ink'}><Ic name="award" size={18} sw={2.4} />{progress.passed.length} / 11<span className="sr-only"> lencana</span></span>
+              <span className={chip + ' text-primary [&>svg]:max-[359px]:hidden'}><Ic name="globe" size={16} sw={2.4} />Level {levelLabel(progress)}</span>
+              <span className={chip + ' text-xp [&>svg]:max-[359px]:hidden'}><Ic name="zap" size={16} sw={2.2} fill="#F5B301" />{progress.xp} XP</span>
+              <span className={chip + ' text-pass-ink [&>svg]:max-[359px]:hidden'}><Ic name="award" size={16} sw={2.4} />{progress.passed.length}/11<span className="sr-only"> lencana</span></span>
             </div>
             <AccountMenu name={user?.name ?? ''} level={levelLabel(progress)} xp={progress.xp} onSignOut={async () => { await signOut(); nav('/masuk') }} />
           </div>

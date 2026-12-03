@@ -76,7 +76,7 @@ export function SimPage() {
   return (
     <div className="flex flex-col gap-4">
       <Back to="/simulasi">Simulasi</Back>
-      <h1 className="text-[24px] font-bold tracking-tight md:text-[28px]">{s.title} <span className="ml-1 align-middle text-[14px] font-semibold text-ink-soft">{s.level}</span></h1>
+      <div><p className="text-sm font-extrabold text-ink-soft">Simulasi · {s.level}</p><h1 className="text-[24px] font-bold leading-tight tracking-tight md:text-[28px]">{s.title}</h1></div>
       {body[s.slug]}
       <Recap slug={s.slug} />
     </div>
@@ -140,22 +140,52 @@ const Card = ({ title, children, className = '' }: { title?: string; children: R
 /** Tombol pilihan (segmented). */
 function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-2xl bg-[#E4E9F2] p-1">
-      {options.map(([k, t]) => <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={`min-h-[44px] rounded-xl px-3.5 text-[14px] font-semibold ${value === k ? 'bg-white text-ink shadow-sm' : 'text-ink-soft'}`}>{t}</button>)}
+    <div role="group" aria-label={label} className="flex w-full gap-1.5 rounded-2xl bg-muted p-[5px] sm:inline-flex sm:w-auto">
+      {options.map(([k, t]) => <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={`min-h-[44px] flex-1 rounded-xl border-2 px-2.5 text-[14px] leading-tight sm:flex-none sm:px-3.5 ${value === k ? 'border-b-4 border-line bg-white font-extrabold text-primary' : 'border-transparent font-bold text-ink-soft'}`}>{t}</button>)}
     </div>
   )
 }
 
+/** True jika layar sempit (HP). Gambar simulasi memakai tata letak rapat supaya tidak perlu digeser. */
+function useNarrow(): boolean {
+  const q = '(max-width: 639px)'
+  const [n, setN] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
+  useEffect(() => {
+    const m = matchMedia(q); const f = () => setN(m.matches)
+    m.addEventListener('change', f); return () => m.removeEventListener('change', f)
+  }, [])
+  return n
+}
+
 /** Tabel perbandingan sederhana. */
 function Compare({ head, rows }: { head: string[]; rows: string[][] }) {
+  // Laptop: tabel biasa. HP: tiap baris jadi kartu kecil (judul baris, lalu nilai tiap kolom), jadi tidak perlu digeser.
+  const cols = head.slice(1)
   return (
-    // tabIndex + role region: di layar sempit tabel bisa digeser dengan keyboard (WCAG: wilayah gulir harus bisa difokus).
-    <div className="overflow-x-auto rounded-lg" tabIndex={0} role="region" aria-label="Tabel perbandingan, bisa digeser ke samping">
-      <table className="w-full min-w-[520px] text-left text-[15px]">
-        <thead><tr>{head.map((h) => <th key={h} className="bg-primary-soft px-3 py-2 font-bold first:rounded-l-lg last:rounded-r-lg">{h}</th>)}</tr></thead>
+    <>
+      <table className="hidden w-full text-left text-[15px] sm:table">
+        <thead><tr>{head.map((h, i) => <th key={i} className="bg-primary-soft px-3 py-2 font-bold first:rounded-l-lg last:rounded-r-lg">{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-[#E6EAF1] align-top">{r.map((c, j) => <td key={j} className={`px-3 py-2 ${j === 0 ? 'font-semibold' : 'text-[#33415A]'}`}>{c}</td>)}</tr>)}</tbody>
       </table>
-    </div>
+      <dl className="flex flex-col gap-2 sm:hidden">
+        {rows.map((r, i) => cols.length === 1 ? (
+          <div key={i} className="flex flex-col gap-0.5 rounded-xl bg-muted px-3 py-2.5">
+            <dt className="text-sm font-bold text-ink-soft">{r[0]}</dt><dd className="text-[15px] font-semibold leading-snug">{r[1]}</dd>
+          </div>
+        ) : (
+          <div key={i} className="overflow-hidden rounded-xl border-2 border-line">
+            <dt className="bg-primary-soft px-3 py-2 text-[15px] font-bold">{r[0]}</dt>
+            <dd className="flex flex-col">
+              {cols.map((h, j) => (
+                <span key={j} className="flex gap-3 border-t-2 border-[#EEF1F6] px-3 py-2 text-[15px] leading-snug first:border-t-0">
+                  <b className="w-[38%] shrink-0 text-ink-soft">{h}</b><span className="min-w-0 flex-1 text-[#33415A]">{r[j + 1]}</span>
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
   )
 }
 
@@ -175,23 +205,27 @@ function Kabel() {
   const [pin, setPin] = useState<number | null>(0)
   const right = mode === 'straight' ? T568B : T568A
   const to = (i: number) => right.indexOf(T568B[i]) // pin kanan untuk kabel di pin kiri i
-  const y = (i: number) => 46 + i * 30
+  const narrow = useNarrow()
+  // HP: gambar lebih sempit dan tinggi (ujung B lebih dekat, pin lebih besar) supaya muat tanpa digeser.
+  const W = narrow ? 340 : 640, BX = W - 100, GAP = narrow ? 40 : 30, PH = narrow ? 32 : 24
+  const y = (i: number) => 46 + i * GAP
+  const H = y(7) + 30
   const ROLE_R = (j: number) => ROLE[j]
   return (
     <div className="flex flex-col gap-4">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Seg label="Jenis kabel" value={mode} onChange={(v) => { setMode(v); setPin(0) }} options={[['straight', 'Straight-Through (B ke B)'], ['cross', 'Cross-Over (B ke A)']]} />
+          <Seg label="Jenis kabel" value={mode} onChange={(v) => { setMode(v); setPin(0) }} options={[['straight', 'Straight-Through'], ['cross', 'Cross-Over']]} />
           <p className="text-[14px] text-ink-soft">Klik nomor pin untuk menelusuri kabelnya.</p>
         </div>
-        <div className="mt-3 overflow-x-auto"><svg viewBox="0 0 640 300" className="w-full min-w-[560px]" role="group" aria-label={`Kabel ${mode === 'straight' ? 'straight-through' : 'cross-over'}: ${T568B.map((_, i) => `pin ${i + 1} ke pin ${to(i) + 1}`).join(', ')}`}>
+        <div className="mt-3"><svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="group" aria-label={`Kabel ${mode === 'straight' ? 'straight-through' : 'cross-over'}: ${T568B.map((_, i) => `pin ${i + 1} ke pin ${to(i) + 1}`).join(', ')}`}>
           <text x="70" y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F172A">Ujung A · T568B</text>
-          <text x="570" y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F172A">Ujung B · {mode === 'straight' ? 'T568B' : 'T568A'}</text>
-          <rect x="40" y="32" width="60" height="252" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
-          <rect x="540" y="32" width="60" height="252" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+          <text x={BX + 30} y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F172A">Ujung B · {mode === 'straight' ? 'T568B' : 'T568A'}</text>
+          <rect x="40" y="32" width="60" height={H - 46} rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+          <rect x={BX} y="32" width="60" height={H - 46} rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
           {T568B.map((w, i) => {
             const j = to(i), on = pin === null || pin === i
-            const d = `M100 ${y(i)} C 300 ${y(i)}, 340 ${y(j)}, 540 ${y(j)}`
+            const d = `M100 ${y(i)} C ${100 + (BX - 100) * 0.45} ${y(i)}, ${100 + (BX - 100) * 0.55} ${y(j)}, ${BX} ${y(j)}`
             const [c] = COLOR[w], white = w.startsWith('w')
             return (
               <g key={w} opacity={on ? 1 : 0.15} style={{ transition: 'opacity .2s' }}>
@@ -203,11 +237,11 @@ function Kabel() {
           })}
           {T568B.map((w, i) => (
             <g key={'l' + i} role="button" tabIndex={0} aria-label={`Pin ${i + 1} ujung A, ${COLOR[w][1]}`} onClick={() => setPin(pin === i ? null : i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPin(pin === i ? null : i) } }} style={{ cursor: 'pointer' }}>
-              <rect x="44" y={y(i) - 12} width="52" height="24" rx="6" fill={pin === i ? '#2457F5' : '#FFFFFF'} stroke="#94A3B8" />
+              <rect x="44" y={y(i) - PH / 2} width="52" height={PH} rx="6" fill={pin === i ? '#2457F5' : '#FFFFFF'} stroke="#94A3B8" />
               <text x="70" y={y(i) + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill={pin === i ? '#FFFFFF' : '#0F172A'}>{i + 1}</text>
             </g>
           ))}
-          {right.map((_, j) => <g key={'r' + j}><rect x="544" y={y(j) - 12} width="52" height="24" rx="6" fill={pin !== null && to(pin) === j ? '#2457F5' : '#FFFFFF'} stroke="#94A3B8" /><text x="570" y={y(j) + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill={pin !== null && to(pin) === j ? '#FFFFFF' : '#0F172A'}>{j + 1}</text></g>)}
+          {right.map((_, j) => <g key={'r' + j}><rect x={BX + 4} y={y(j) - PH / 2} width="52" height={PH} rx="6" fill={pin !== null && to(pin) === j ? '#2457F5' : '#FFFFFF'} stroke="#94A3B8" /><text x={BX + 30} y={y(j) + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill={pin !== null && to(pin) === j ? '#FFFFFF' : '#0F172A'}>{j + 1}</text></g>)}
         </svg></div>
         {pin !== null && (
           <p className="mt-2 rounded-xl bg-[#EEF2FF] px-3.5 py-3 text-[15px] text-[#1E3A8A]" aria-live="polite">
@@ -292,7 +326,7 @@ function Osi() {
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <div className="grid grid-cols-[1fr_1fr] gap-x-3 gap-y-0 md:grid-cols-[1fr_1fr_1.3fr] md:gap-x-5">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-2 sm:gap-x-3 gap-y-0 md:grid-cols-[1fr_1fr_1.3fr] md:gap-x-5">
           <p className="pb-2 text-[14px] font-bold uppercase tracking-wider text-ink-soft">Model OSI (7)</p>
           <p className="pb-2 text-[14px] font-bold uppercase tracking-wider text-ink-soft">TCP/IP (4)</p>
           <div className="row-span-[8] hidden md:block">
@@ -375,7 +409,11 @@ function Perangkat() {
     raf.current = requestAnimationFrame(tick)
   }
 
-  const pos = (id: string) => PCS.find((p) => p.id === id)!
+  const narrow = useNarrow()
+  // HP: PC dirapatkan ke tengah dan gambar lebih tinggi, supaya muat tanpa digeser dan tulisan tetap terbaca.
+  const pcs = narrow ? PCS.map((p) => ({ ...p, x: p.x < 320 ? 60 : 300, y: p.y < 180 ? 60 : 320 })) : PCS
+  const ctr = narrow ? { x: 180, y: 190 } : CENTER
+  const pos = (id: string) => pcs.find((p) => p.id === id)!
   const env = (a: { x: number; y: number }, b: { x: number; y: number }, t: number, k: string, grey = false) => {
     const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t
     return <g key={k} transform={`translate(${x - 14} ${y - 10})`}><rect width="28" height="20" rx="4" fill={grey ? '#94A3B8' : '#2457F5'} /><path d="M3 4l11 8 11-8" fill="none" stroke="#fff" strokeWidth="2" /></g>
@@ -383,24 +421,27 @@ function Perangkat() {
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <div className="flex flex-wrap items-center gap-3">
-          <Seg label="Perangkat pusat" value={box} onChange={setBox} options={[['hub', 'Hub'], ['switch', 'Switch'], ['router', 'Router']]} />
+        <div className="grid grid-cols-2 items-center gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+          <div className="col-span-2 sm:col-span-1"><Seg label="Perangkat pusat" value={box} onChange={setBox} options={[['hub', 'Hub'], ['switch', 'Switch'], ['router', 'Router']]} /></div>
           <label className="flex items-center gap-2 text-[15px] font-semibold">Dari
-            <select value={src} onChange={(e) => { setSrc(e.target.value); if (e.target.value === dst) setDst(PCS.find((p) => p.id !== e.target.value)!.id) }} className="min-h-[44px] rounded-xl border-2 border-line bg-white px-2">{PCS.map((p) => <option key={p.id}>{p.id}</option>)}</select>
+            <select value={src} onChange={(e) => { setSrc(e.target.value); if (e.target.value === dst) setDst(PCS.find((p) => p.id !== e.target.value)!.id) }} className="min-h-[44px] flex-1 rounded-xl border-2 border-b-4 border-line bg-white px-2 sm:flex-none">{PCS.map((p) => <option key={p.id}>{p.id}</option>)}</select>
           </label>
           <label className="flex items-center gap-2 text-[15px] font-semibold">Ke
-            <select value={dst} onChange={(e) => setDst(e.target.value)} className="min-h-[44px] rounded-xl border-2 border-line bg-white px-2">{PCS.filter((p) => p.id !== src).map((p) => <option key={p.id}>{p.id}</option>)}</select>
+            <select value={dst} onChange={(e) => setDst(e.target.value)} className="min-h-[44px] flex-1 rounded-xl border-2 border-b-4 border-line bg-white px-2 sm:flex-none">{PCS.filter((p) => p.id !== src).map((p) => <option key={p.id}>{p.id}</option>)}</select>
           </label>
-          <button type="button" onClick={() => send(false)} className="btn w-auto px-5">Kirim paket</button>
-          <button type="button" onClick={() => send(true)} className="min-h-[52px] rounded-2xl border-2 border-line px-4 font-semibold">Kirim broadcast</button>
+          <button type="button" onClick={() => send(false)} className="btn px-3 sm:w-auto sm:px-5">Kirim paket</button>
+          <button type="button" onClick={() => send(true)} className="btn2 px-3 sm:w-auto">Kirim broadcast</button>
         </div>
-        <div className="mt-3 overflow-x-auto"><svg viewBox="0 0 640 360" className="w-full min-w-[520px]" role="img" aria-label={`${box} dengan empat PC. ${run ? `Penerima: ${run.recv.map((r) => 'PC ' + r).join(', ')}` : ''}`}>
-          {box === 'router' && <><rect x="20" y="20" width="200" height="320" rx="16" fill="#EFF6FF" /><rect x="420" y="20" width="200" height="320" rx="16" fill="#FFF7ED" />
+        <div className="mt-3"><svg viewBox={narrow ? '0 0 360 380' : '0 0 640 360'} className="w-full" role="img" aria-label={`${box} dengan empat PC. ${run ? `Penerima: ${run.recv.map((r) => 'PC ' + r).join(', ')}` : ''}`}>
+          {box === 'router' && (narrow ? <><rect x="8" y="12" width="120" height="356" rx="16" fill="#EFF6FF" /><rect x="232" y="12" width="120" height="356" rx="16" fill="#FFF7ED" />
+            <text x="68" y="186" textAnchor="middle" fontSize="13" fill="#1E3A8A" fontWeight="700">Jaringan 1</text><text x="68" y="203" textAnchor="middle" fontSize="12" fill="#1E3A8A">192.168.1.0/24</text>
+            <text x="292" y="186" textAnchor="middle" fontSize="13" fill="#9A3412" fontWeight="700">Jaringan 2</text><text x="292" y="203" textAnchor="middle" fontSize="12" fill="#9A3412">192.168.2.0/24</text></>
+            : <><rect x="20" y="20" width="200" height="320" rx="16" fill="#EFF6FF" /><rect x="420" y="20" width="200" height="320" rx="16" fill="#FFF7ED" />
             <text x="120" y="190" textAnchor="middle" fontSize="14" fill="#1E3A8A" fontWeight="700">Jaringan 1</text><text x="120" y="208" textAnchor="middle" fontSize="14" fill="#1E3A8A">192.168.1.0/24</text>
-            <text x="520" y="190" textAnchor="middle" fontSize="14" fill="#9A3412" fontWeight="700">Jaringan 2</text><text x="520" y="208" textAnchor="middle" fontSize="14" fill="#9A3412">192.168.2.0/24</text></>}
-          {PCS.map((p) => <line key={p.id} x1={p.x} y1={p.y} x2={CENTER.x} y2={CENTER.y} stroke="#0F172A" strokeWidth="2.5" />)}
-          <g transform={`translate(${CENTER.x - 42} ${CENTER.y - 26})`}><rect width="84" height="52" rx="12" fill="#E8EEFE" stroke="#2457F5" strokeWidth="2.5" /><text x="42" y="32" textAnchor="middle" fontSize="15" fontWeight="700" fill="#1B44C4">{box === 'hub' ? 'Hub' : box === 'switch' ? 'Switch' : 'Router'}</text></g>
-          {PCS.map((p) => {
+            <text x="520" y="190" textAnchor="middle" fontSize="14" fill="#9A3412" fontWeight="700">Jaringan 2</text><text x="520" y="208" textAnchor="middle" fontSize="14" fill="#9A3412">192.168.2.0/24</text></>)}
+          {pcs.map((p) => <line key={p.id} x1={p.x} y1={p.y} x2={ctr.x} y2={ctr.y} stroke="#0F172A" strokeWidth="2.5" />)}
+          <g transform={`translate(${ctr.x - 42} ${ctr.y - 26})`}><rect width="84" height="52" rx="12" fill="#E8EEFE" stroke="#2457F5" strokeWidth="2.5" /><text x="42" y="32" textAnchor="middle" fontSize="15" fontWeight="700" fill="#1B44C4">{box === 'hub' ? 'Hub' : box === 'switch' ? 'Switch' : 'Router'}</text></g>
+          {pcs.map((p) => {
             const got = !!run && run.t >= 2 && run.recv.includes(p.id), mine = got && (run!.bc || p.id === dst)
             return (
               <g key={p.id} transform={`translate(${p.x - 36} ${p.y - 28})`}>
@@ -409,8 +450,8 @@ function Perangkat() {
                 <text x="36" y="44" textAnchor="middle" fontSize="13" fill={p.id === src ? '#fff' : '#475569'}>{box === 'router' ? `.${NET[p.id]}.${p.id.charCodeAt(0) - 54}` : p.id === src ? 'pengirim' : got ? (mine ? 'diterima' : 'dibuang') : ''}</text>
               </g>)
           })}
-          {run && run.t < 1 && env(pos(src), CENTER, run.t, 'in')}
-          {run && run.t >= 1 && run.t < 2 && run.recv.map((r) => env(CENTER, pos(r), run.t - 1, r, !run.bc && r !== dst))}
+          {run && run.t < 1 && env(pos(src), ctr, run.t, 'in')}
+          {run && run.t >= 1 && run.t < 2 && run.recv.map((r) => env(ctr, pos(r), run.t - 1, r, !run.bc && r !== dst))}
         </svg></div>
         <p className="mt-2 min-h-[48px] rounded-xl bg-[#EEF2FF] px-3.5 py-3 text-[15px] text-[#1E3A8A]" aria-live="polite">{run ? run.note : 'Pilih perangkat pusat, PC pengirim dan tujuan, lalu tekan Kirim paket.'}</p>
         {box === 'switch' && <p className="help mt-2">Tabel MAC switch: {Object.keys(mac).length ? Object.keys(mac).sort().map((k) => `PC ${k}`).join(', ') : 'masih kosong'}</p>}
@@ -448,7 +489,7 @@ function IpBiner() {
     <div className="flex flex-col gap-4">
       <Card>
         <p className="text-center font-mono text-[28px] font-bold md:text-[34px]" aria-live="polite">{o.join('.')}</p>
-        <p className="text-center font-mono text-[15px] text-ink-soft md:text-[17px]">{o.map((x) => x.toString(2).padStart(8, '0')).join('.')}</p>
+        <p className="text-center font-mono text-[14px] leading-relaxed text-ink-soft [overflow-wrap:anywhere] md:text-[17px]">{o.map((x, i) => <span key={i} className="inline-block">{x.toString(2).padStart(8, '0')}{i < 3 ? '.' : ''}</span>)}</p>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {o.map((x, i) => (
             <fieldset key={i} className="rounded-xl bg-muted p-3">
@@ -475,7 +516,7 @@ function IpBiner() {
       <Card title="Keterangan alamat ini">
         <Compare head={['', 'Nilai']} rows={[['Kelas', info.cls], ['Subnet mask bawaan', info.mask], ['Jenis', info.priv ? 'IP privat (hanya di jaringan lokal)' : 'IP publik / khusus'], ['Rentang IP privat', '10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16']]} />
         <div className="mt-3 flex flex-wrap gap-2">
-          {([[10, 0, 0, 1], [172, 16, 5, 4], [192, 168, 1, 10], [8, 8, 8, 8], [127, 0, 0, 1]] as number[][]).map((v) => <button key={v.join('.')} type="button" onClick={() => setO(v)} className="min-h-[44px] rounded-xl border-2 border-line px-3 font-mono text-[14px] font-semibold">{v.join('.')}</button>)}
+          {([[10, 0, 0, 1], [172, 16, 5, 4], [192, 168, 1, 10], [8, 8, 8, 8], [127, 0, 0, 1]] as number[][]).map((v) => <button key={v.join('.')} type="button" onClick={() => setO(v)} className="min-h-[44px] rounded-xl border-2 border-b-4 border-line px-3 font-mono text-[14px] font-semibold">{v.join('.')}</button>)}
         </div>
       </Card>
     </div>

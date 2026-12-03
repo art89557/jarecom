@@ -35,10 +35,10 @@ export function LabList() {
           <span className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={MISSIONS.length} aria-valuenow={done.length} aria-label="Misi lab selesai"><span className="block h-full rounded-full bg-primary" style={{ width: `${(done.length / MISSIONS.length) * 100}%` }} /></span>
         </div>
       </div>
-      <div role="tablist" aria-label="Kelompok misi" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div role="tablist" aria-label="Kelompok misi" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {tabs.map(([k, t]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`min-h-[44px] shrink-0 rounded-xl border-2 border-b-4 px-4 text-[15px] font-bold transition active:translate-y-[2px] active:border-b-2 ${tab === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink-soft hover:border-[#A9BEFB]'}`}>{t}</button>
+            className={`min-h-[48px] rounded-xl border-2 border-b-4 px-2 text-[14px] font-bold leading-tight transition first:col-span-2 sm:shrink-0 sm:px-4 sm:text-[15px] sm:first:col-span-1 active:translate-y-[2px] active:border-b-2 ${tab === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink-soft hover:border-[#A9BEFB]'}`}>{t}</button>
         ))}
       </div>
       {GROUPS.filter(([g]) => tab === 'semua' || g === tab).map(([g, gt]) => (

@@ -83,4 +83,4 @@ export const LevelPill = ({ children }: { children: ReactNode }) => (
 /** Tab bersegmen bergaya tebal (Progres, Lab/Simulasi): wadah abu lembut, tab aktif berupa kartu putih beralas. */
 export const SEG_WRAP = 'flex gap-1.5 rounded-2xl bg-muted p-[5px]'
 export const segItem = (on: boolean) =>
-  `flex min-h-[46px] flex-1 items-center justify-center rounded-xl border-2 px-3 text-[15px] transition ${on ? 'border-b-4 border-line bg-white font-extrabold text-primary' : 'border-transparent font-bold text-ink-soft hover:bg-white/60'}`
+  `flex min-h-[46px] flex-1 items-center justify-center rounded-xl border-2 px-1.5 text-[15px] sm:px-3 transition ${on ? 'border-b-4 border-line bg-white font-extrabold text-primary' : 'border-transparent font-bold text-ink-soft hover:bg-white/60'}`

@@ -70,7 +70,7 @@ export function VideoMateri({ data, mulai, onSelesai, selesai }: { data: V; mula
           </video>
         )}
       {!gagal && (
-        <nav aria-label="Bab video" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <nav aria-label="Bab video" className="flex flex-wrap gap-2">
           {data.bab.map((b, i) => (
             <button
               key={b.t}
@@ -78,7 +78,7 @@ export function VideoMateri({ data, mulai, onSelesai, selesai }: { data: V; mula
               onClick={() => lompat(b.t)}
               aria-current={i === aktif ? 'true' : undefined}
               aria-label={`Lompat ke ${fmtDetik(b.t)}: ${b.judul}`}
-              className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border px-3 text-left text-sm font-semibold ${i === aktif ? 'border-primary bg-primary-soft text-[#1B46D1]' : 'border-line bg-white text-ink hover:bg-primary-soft'}`}
+              className={`flex min-h-[44px] max-w-full items-center gap-2 rounded-xl border-2 border-b-4 px-3 text-left text-sm font-bold ${i === aktif ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink hover:bg-primary-soft'}`}
             >
               <span className="tabular-nums text-ink-soft">{fmtDetik(b.t)}</span>
               <span className="max-w-[220px] truncate">{b.judul}</span>

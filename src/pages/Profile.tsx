@@ -126,7 +126,7 @@ export default function Profile() {
             <div className="flex items-center justify-between"><h2 className="text-[17px] font-extrabold">Etalase lencana</h2><Link to="/progres/lencana" className="inline-flex min-h-[44px] items-center gap-1 text-[15px] font-semibold text-primary hover:underline">Lihat semua<Icon name="arrow" size={18} sw={2.2} /></Link></div>
             <div className="flex justify-between gap-2">
               {slots.map((s, i) => (
-                <div key={i} className="flex flex-1 flex-col items-center gap-1 text-center"><LevelBadge level={Math.min(s.n, 11)} state={s.cap === 'Berikutnya' ? 'off' : badgeState(s.n, progress)} size={84} /><span className="text-sm font-semibold">{s.cap}</span></div>
+                <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center"><LevelBadge level={Math.min(s.n, 11)} state={s.cap === 'Berikutnya' ? 'off' : badgeState(s.n, progress)} size={76} /><span className="text-sm font-semibold">{s.cap}</span></div>
               ))}
             </div>
           </section>
