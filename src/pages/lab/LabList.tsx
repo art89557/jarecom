@@ -10,6 +10,9 @@ import { GROUPS, MISSIONS, labDone, labOpen } from '../../lib/lab'
 
 // ---------------------------------------------------------------- Daftar misi
 
+/** Nama pendek kelompok untuk filter di HP. */
+const SHORT_G: Record<string, string> = { semua: 'Semua', topologi: 'Topologi', perangkat: 'Kabel', ip: 'IP', proyek: 'Proyek' }
+
 /** Halaman /lab: kartu enam misi, terbuka berurutan. */
 export function LabList() {
   const { user } = useApp()
@@ -35,10 +38,13 @@ export function LabList() {
           <span className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={MISSIONS.length} aria-valuenow={done.length} aria-label="Misi lab selesai"><span className="block h-full rounded-full bg-primary" style={{ width: `${(done.length / MISSIONS.length) * 100}%` }} /></span>
         </div>
       </div>
-      <div role="tablist" aria-label="Kelompok misi" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      {/* Filter kelompok dalam satu baris: di HP pakai nama pendek (nama lengkap tetap dibacakan), di laptop nama lengkap. */}
+      <div role="tablist" aria-label="Kelompok misi" className="flex gap-1.5 sm:flex-wrap sm:gap-2">
         {tabs.map(([k, t]) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`min-h-[48px] rounded-xl border-2 border-b-4 px-2 text-[14px] font-bold leading-tight transition first:col-span-2 sm:shrink-0 sm:px-4 sm:text-[15px] sm:first:col-span-1 active:translate-y-[2px] active:border-b-2 ${tab === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink-soft hover:border-[#A9BEFB]'}`}>{t}</button>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} aria-label={t} title={t} onClick={() => setTab(k)}
+            className={`min-h-[44px] min-w-[44px] flex-auto whitespace-nowrap rounded-xl border-2 border-b-4 px-1.5 text-[13px] font-bold leading-tight transition sm:flex-none active:translate-y-[2px] active:border-b-2 min-[390px]:text-[14px] sm:shrink-0 sm:px-4 sm:text-[15px] ${tab === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-ink-soft hover:border-[#A9BEFB]'}`}>
+            <span aria-hidden className="sm:hidden">{SHORT_G[k] ?? t}</span><span aria-hidden className="hidden sm:inline">{t}</span>
+          </button>
         ))}
       </div>
       {GROUPS.filter(([g]) => tab === 'semua' || g === tab).map(([g, gt]) => (
