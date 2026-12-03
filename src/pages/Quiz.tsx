@@ -148,10 +148,13 @@ export function QuizList() {
           )}
         </section>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Filter kuis">
+      {/* Empat filter dalam satu baris tanpa digeser: nama di atas, jumlah di bawah. Di layar lebar keduanya sebaris. */}
+      <div className="grid grid-cols-[1fr_1fr_1fr_1.45fr] gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="tablist" aria-label="Filter kuis">
         {filters.map(([k, t]) => (
           <button key={k} type="button" role="tab" aria-selected={filter === k} onClick={() => setFilter(k)}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-4 text-[15px] font-bold transition active:translate-y-[2px] active:border-b-2 ${filter === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-[#3D4A5E] hover:border-[#A9BEFB]'}`}>{t} <span>{counts[k]}</span></button>
+            className={`inline-flex min-h-[56px] flex-col items-center justify-center whitespace-nowrap rounded-xl border-2 border-b-4 px-1 text-center text-[14px] font-bold leading-tight transition active:translate-y-[2px] active:border-b-2 sm:min-h-[44px] sm:flex-row sm:gap-1.5 sm:px-4 sm:text-[15px] ${filter === k ? 'border-[#A9BEFB] bg-primary-soft text-primary' : 'border-line bg-white text-[#3D4A5E] hover:border-[#A9BEFB]'}`}>
+            <span>{t}</span><span className="text-[13px] font-extrabold opacity-70 sm:text-[15px] sm:opacity-100">{counts[k]}</span>
+          </button>
         ))}
       </div>
       {shown.length === 0 ? <p className="help py-6 text-center">Belum ada kuis di filter ini.</p> : (
