@@ -100,13 +100,15 @@ function MiniMap({ cur, kuis, progress }: { cur: number | null; kuis: boolean; p
     )
   }
   return (
-    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 pb-5 pt-3.5 transition hover:border-[#A9BEFB]" aria-label={`Peta level, ${open} dari 11 terbuka. Buka peta`}>
+    <Link to="/materi" data-tour="peta" className="block rounded-[18px] border-2 border-b-[5px] border-line bg-white px-4 pb-5 pt-3.5 transition hover:border-[#A9BEFB]">
       <div className="flex items-center justify-between gap-3">
         <span className="text-base font-extrabold">Peta level</span>
         <span className="text-sm font-bold text-primary">{open} dari 11 terbuka</span>
       </div>
-      {rail(LEVELS.slice(start - 1, start + 4), 'flex md:hidden')}
-      {rail(LEVELS, 'hidden md:flex')}
+      <div aria-hidden="true">
+        {rail(LEVELS.slice(start - 1, start + 4), 'flex md:hidden')}
+        {rail(LEVELS, 'hidden md:flex')}
+      </div>
     </Link>
   )
 }

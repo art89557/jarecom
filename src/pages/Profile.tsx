@@ -118,7 +118,7 @@ export default function Profile() {
             <div className="min-w-0 flex-1">
               <div className="truncate font-display text-[24px] font-bold leading-tight">{name}</div>
               <div className="truncate text-sm opacity-90">{user?.email}</div>
-              <div className="mt-2 flex flex-wrap gap-1.5"><span className="rounded-full bg-white/20 px-2.5 py-1 text-[13px] font-extrabold">Level {levelLabel(progress)}</span><span className="rounded-full bg-[#FEF3C7] px-2.5 py-1 text-[13px] font-extrabold text-[#B45309]">{progress.xp} XP</span></div>
+              <div className="mt-2 flex flex-wrap gap-1.5"><span className="rounded-full bg-black/20 px-2.5 py-1 text-[13px] font-extrabold">Level {levelLabel(progress)}</span><span className="xp-chip rounded-full bg-[#FEF3C7] px-2.5 py-1 text-[13px] font-extrabold text-[#B45309]">{progress.xp} XP</span></div>
             </div>
           </section>
 
