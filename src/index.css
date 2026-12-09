@@ -208,6 +208,10 @@
 .dark .bg-bg\/95 { background-color: rgb(11 18 32 / .95) }
 /* Tombol putih di atas kartu berwarna (biru/ungu) tetap putih di mode gelap. */
 .dark .on-color { background-color: #fff; }
+.dark .on-color.text-quiz { color: #7E22CE }
+.dark .on-color.text-primary { color: #2457F5 }
+/* Chip XP di kartu biru Profil tetap kuning terang di mode gelap. */
+.dark .xp-chip { background-color: #FEF3C7; color: #92400E }
 .dark { --ring-track: #2A3850 }
 .dark .text-\[\#8E1B21\] { color: #FCA5A5 }
 .dark .border-\[\#C0262D\] { border-color: #F87171 }
